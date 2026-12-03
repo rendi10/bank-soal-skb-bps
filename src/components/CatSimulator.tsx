@@ -253,9 +253,7 @@ export function CatSimulator({
                 </div>
               </div>
               <p className="mt-2.5 text-xs text-slate-600">
-                Pembanding skor CAT 2024 Anda (290/400 = 72,5) pada skema 100% CAT memberi nilai
-                akhir <strong>74,264</strong>; target aman papan atas umumnya di kisaran{" "}
-                <strong>78,8+</strong> (SKB ≥ 80).
+                Ubah angka SKD di atas sesuai skor Anda untuk melihat simulasi nilai integrasi akhir.
               </p>
             </div>
 

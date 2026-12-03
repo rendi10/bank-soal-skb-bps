@@ -13,7 +13,7 @@ export const STUDY_NOTES: StudyNote[] = [
     category: "statistika-dasar",
     title: "Statistika Dasar, Skala Data & Indeks",
     summary:
-      "Bagian termudah untuk mengunci poin maksimal bagi lulusan Matematika. Fokus pada sifat aljabar rata-rata/varians serta perbedaan skala pengukuran.",
+      "Fokus pada pemahaman sifat aljabar rata-rata dan varians, perbedaan skala pengukuran, serta konsep angka indeks.",
     keyPoints: [
       {
         heading: "4 Skala Pengukuran (NOIR)",

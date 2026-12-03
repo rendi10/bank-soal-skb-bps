@@ -1,16 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import {
-  Bookmark,
-  CheckCircle2,
-  Clock,
-  Play,
-  RotateCcw,
-  Sparkles,
-  Target,
-  TrendingUp,
-} from "lucide-react";
+import { Bookmark, Clock, Play, RotateCcw } from "lucide-react";
 import { ALL_QUESTIONS } from "@/data/questions";
 import {
   deleteQuestionById,
@@ -48,14 +39,12 @@ export function AppShell() {
   const supabaseReady = isSupabaseConfigured();
   const [activeTab, setActiveTab] = useState<AppTab>("dashboard");
   const [questions, setQuestions] = useState<Question[]>(ALL_QUESTIONS);
-  const [dataSource, setDataSource] = useState<"supabase" | "local">("local");
   const [userId, setUserId] = useState<string | null>(null);
   const [userEmail, setUserEmail] = useState<string | null>(null);
   const [attempts, setAttempts] = useState<ExamAttempt[]>([]);
   const [states, setStates] = useState<Record<string, UserQuestionState>>({});
   const [loading, setLoading] = useState(true);
 
-  // Active exam session state
   const [session, setSession] = useState<{
     mode: ExamMode;
     questions: Question[];
@@ -70,7 +59,6 @@ export function AppShell() {
       loadUserProgress(uid),
     ]);
     setQuestions(qRes.questions);
-    setDataSource(qRes.source);
     setAttempts(pRes.attempts);
     setStates(pRes.states);
   };
@@ -156,7 +144,6 @@ export function AppShell() {
     const bookmarkedCount = Object.values(states).filter(
       (s) => s.isBookmarked
     ).length;
-    const latestCat = attempts.find((a) => a.mode === "cat-simulasi") ?? attempts[0];
     const bestScale100 =
       attempts.length > 0
         ? Math.max(...attempts.map((a) => Number(a.scale100)))
@@ -167,7 +154,6 @@ export function AppShell() {
       practicedCount: answeredList.length,
       wrongCount,
       bookmarkedCount,
-      latestCat,
       bestScale100,
     };
   }, [attempts, questions.length, states]);
@@ -181,15 +167,13 @@ export function AppShell() {
           setActiveTab(tab);
         }}
         userEmail={userEmail}
-        dataSource={dataSource}
-        supabaseReady={supabaseReady}
         onSignOut={handleSignOut}
       />
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 sm:px-6 py-6 sm:py-8">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 sm:px-6 py-6 sm:py-8">
         {loading ? (
           <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-500">
-            Memuat Bank Soal SKB Statistisi BPS...
+            Memuat soal...
           </div>
         ) : session ? (
           <CatSimulator
@@ -217,21 +201,16 @@ export function AppShell() {
           />
         ) : activeTab === "dashboard" ? (
           <div className="space-y-6">
-            {/* Hero Banner */}
-            <div className="rounded-2xl bg-gradient-to-br from-sky-950 via-sky-900 to-teal-800 p-6 sm:p-8 text-white shadow-sm">
-              <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-                <div className="max-w-2xl">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-sky-100">
-                    <Sparkles className="w-3.5 h-3.5" />
-                    Fokus CPNS 2026 • Statistisi Ahli Pertama BPS (100% CAT)
-                  </span>
-                  <h1 className="mt-3 text-2xl sm:text-3xl font-extrabold tracking-tight">
-                    Latihan &amp; Simulasi CAT SKB BPS
+            {/* Clean Hero Card */}
+            <section className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
+              <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+                <div className="max-w-xl">
+                  <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+                    Latihan SKB Statistisi BPS
                   </h1>
-                  <p className="mt-2 text-sm text-sky-100 leading-relaxed">
-                    Disusun sesuai kisi-kisi resmi KemenPANRB: Kemampuan Umum (Statistika
-                    Dasar, Probabilitas, Inferensial) dan Kemampuan Khusus BPS (Teknik
-                    Sampling, 8 Fase GSBPM, UU 16/1997, SDI &amp; Indikator Makro).
+                  <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                    {statsSummary.totalBank} soal pilihan ganda dengan pembahasan,
+                    simulasi CAT 90 menit, dan ringkasan materi uji.
                   </p>
                 </div>
 
@@ -239,109 +218,78 @@ export function AppShell() {
                   <button
                     type="button"
                     onClick={() => startCatSimulation(80)}
-                    className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-sky-950 shadow-sm hover:bg-sky-50 transition"
+                    className="inline-flex items-center gap-2 rounded-xl bg-sky-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sky-800 transition"
                   >
                     <Play className="w-4 h-4 fill-current" />
-                    Simulasi Full 80 Soal (90 Menit)
+                    Simulasi 80 Soal
                   </button>
                   <button
                     type="button"
                     onClick={() => startCatSimulation(30)}
-                    className="inline-flex items-center gap-2 rounded-xl bg-white/15 border border-white/25 px-4 py-3 text-sm font-semibold text-white hover:bg-white/20 transition"
+                    className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition"
                   >
                     <Clock className="w-4 h-4" />
-                    Sprint 30 Soal
+                    Latihan 30 Soal
                   </button>
                 </div>
               </div>
-            </div>
 
-            {/* KPI Cards */}
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                <div className="text-xs font-semibold text-slate-500 uppercase">
-                  Total Bank Soal
+              {/* Compact Progress Strip */}
+              <div className="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-slate-600">
+                <div className="flex flex-wrap items-center gap-4">
+                  <span>
+                    Dikerjakan:{" "}
+                    <strong className="text-slate-900">
+                      {statsSummary.practicedCount}/{statsSummary.totalBank} soal
+                    </strong>
+                  </span>
+                  {statsSummary.bestScale100 !== null && (
+                    <span>
+                      Skor terbaik:{" "}
+                      <strong className="text-sky-900">
+                        {statsSummary.bestScale100.toFixed(1)} / 100
+                      </strong>
+                    </span>
+                  )}
                 </div>
-                <div className="mt-1.5 text-2xl font-extrabold text-slate-900">
-                  {statsSummary.totalBank} Soal
-                </div>
-                <div className="mt-1 text-xs text-slate-500">
-                  Sudah dikerjakan: {statsSummary.practicedCount} soal unik
+
+                <div className="flex flex-wrap gap-2">
+                  {statsSummary.wrongCount > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => startReviewFocus("wrong")}
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" />
+                      Ulangi Salah ({statsSummary.wrongCount})
+                    </button>
+                  )}
+                  {statsSummary.bookmarkedCount > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => startReviewFocus("bookmarked")}
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-800 hover:bg-amber-100"
+                    >
+                      <Bookmark className="w-3.5 h-3.5" />
+                      Ditandai ({statsSummary.bookmarkedCount})
+                    </button>
+                  )}
                 </div>
               </div>
-
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                <div className="text-xs font-semibold text-slate-500 uppercase">
-                  Skor Terbaik (Skala 100)
-                </div>
-                <div className="mt-1.5 text-2xl font-extrabold text-sky-900">
-                  {statsSummary.bestScale100 !== null
-                    ? statsSummary.bestScale100.toFixed(1)
-                    : "Belum ada"}
-                </div>
-                <div className="mt-1 text-xs text-slate-500">
-                  Target aman papan atas: ≥ 80,0
-                </div>
-              </div>
-
-              <button
-                type="button"
-                disabled={statsSummary.wrongCount === 0}
-                onClick={() => startReviewFocus("wrong")}
-                className="text-left rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-rose-300 transition disabled:opacity-75"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-slate-500 uppercase">
-                    Perlu Diulang (Salah)
-                  </span>
-                  <RotateCcw className="w-4 h-4 text-rose-500" />
-                </div>
-                <div className="mt-1.5 text-2xl font-extrabold text-rose-700">
-                  {statsSummary.wrongCount} Soal
-                </div>
-                <div className="mt-1 text-xs text-slate-500">
-                  {statsSummary.wrongCount > 0
-                    ? "Klik untuk latih ulang soal salah"
-                    : "Belum ada soal salah tercatat"}
-                </div>
-              </button>
-
-              <button
-                type="button"
-                disabled={statsSummary.bookmarkedCount === 0}
-                onClick={() => startReviewFocus("bookmarked")}
-                className="text-left rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-amber-300 transition disabled:opacity-75"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-slate-500 uppercase">
-                    Soal Ditandai
-                  </span>
-                  <Bookmark className="w-4 h-4 text-amber-500" />
-                </div>
-                <div className="mt-1.5 text-2xl font-extrabold text-amber-700">
-                  {statsSummary.bookmarkedCount} Soal
-                </div>
-                <div className="mt-1 text-xs text-slate-500">
-                  {statsSummary.bookmarkedCount > 0
-                    ? "Klik untuk ulas soal bertanda"
-                    : "Tandai soal sulit saat latihan"}
-                </div>
-              </button>
-            </div>
+            </section>
 
             {/* Category Cards */}
-            <div>
+            <section>
               <div className="flex items-center justify-between mb-3">
-                <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                  <Target className="w-5 h-5 text-sky-900" />
-                  Latihan Fokus Per Bab Kisi-Kisi
+                <h2 className="text-base font-bold text-slate-900">
+                  Pilih Bab Latihan
                 </h2>
                 <button
                   type="button"
                   onClick={() => setActiveTab("notes")}
                   className="text-xs font-semibold text-sky-900 hover:underline"
                 >
-                  Baca Rangkuman Materi →
+                  Baca Ringkasan Materi →
                 </button>
               </div>
               <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -361,76 +309,54 @@ export function AppShell() {
                       className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm flex flex-col justify-between"
                     >
                       <div>
-                        <div className="flex items-center justify-between gap-2">
-                          <span
-                            className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
-                              cat.group === "Kemampuan Khusus BPS"
-                                ? "bg-teal-50 text-teal-800 border border-teal-200"
-                                : "bg-sky-50 text-sky-800 border border-sky-200"
-                            }`}
-                          >
-                            {cat.group}
-                          </span>
-                          <span className="text-xs font-semibold text-slate-500">
-                            {catQs.length} soal
-                          </span>
+                        <div className="flex items-center justify-between gap-2 text-xs text-slate-500">
+                          <span className="font-medium text-sky-800">{cat.group}</span>
+                          <span>{catQs.length} soal</span>
                         </div>
-                        <h3 className="mt-2.5 text-base font-bold text-slate-900">
+                        <h3 className="mt-2 text-base font-bold text-slate-900">
                           {cat.label}
                         </h3>
-                        <p className="mt-1 text-xs text-slate-600 leading-relaxed">
+                        <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
                           {cat.description}
-                        </p>
-                        <p className="mt-2 text-[11px] font-medium text-sky-900">
-                          {cat.targetNote}
                         </p>
                       </div>
 
                       <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
                         <span className="text-xs text-slate-500">
-                          {acc !== null
-                            ? `Akurasi terakhir: ${acc}% (${correct}/${answered})`
-                            : "Belum dikerjakan"}
+                          {acc !== null ? `Benar ${correct}/${answered} (${acc}%)` : "Siap dipelajari"}
                         </span>
                         <button
                           type="button"
                           onClick={() => startCategoryPractice(cat.id)}
-                          className="rounded-lg bg-sky-900 px-3 py-1.5 text-xs font-bold text-white hover:bg-sky-800"
+                          className="rounded-lg bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-sky-900 transition"
                         >
-                          Mulai Bab
+                          Mulai
                         </button>
                       </div>
                     </div>
                   );
                 })}
               </div>
-            </div>
+            </section>
 
-            {/* Recent Attempts */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-              <h2 className="text-base font-bold text-slate-900 flex items-center gap-2 mb-3">
-                <TrendingUp className="w-4 h-4 text-sky-900" />
-                Riwayat Sesi Terakhir
-              </h2>
-              {attempts.length === 0 ? (
-                <p className="text-sm text-slate-500">
-                  Belum ada riwayat sesi. Mulai simulasi CAT atau latihan per bab untuk
-                  mencatat progres nilai.
-                </p>
-              ) : (
+            {/* Recent Attempts (only shown once user has attempts) */}
+            {attempts.length > 0 && (
+              <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm">
+                <h2 className="text-base font-bold text-slate-900 mb-3">
+                  Riwayat Latihan Terakhir
+                </h2>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs sm:text-sm">
                     <thead>
                       <tr className="border-b border-slate-200 text-slate-500">
-                        <th className="py-2 pr-4">Waktu</th>
-                        <th className="py-2 pr-4">Mode</th>
-                        <th className="py-2 pr-4">Benar</th>
-                        <th className="py-2 pr-4">Skor Mentah</th>
-                        <th className="py-2 pr-4">Skala 100</th>
+                        <th className="py-2 pr-4 font-medium">Waktu</th>
+                        <th className="py-2 pr-4 font-medium">Sesi</th>
+                        <th className="py-2 pr-4 font-medium">Benar</th>
+                        <th className="py-2 pr-4 font-medium">Nilai (Skala 100)</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
-                      {attempts.slice(0, 10).map((a) => (
+                      {attempts.slice(0, 8).map((a) => (
                         <tr key={a.id}>
                           <td className="py-2.5 pr-4 text-slate-600">
                             {new Date(a.createdAt).toLocaleString("id-ID", {
@@ -443,73 +369,62 @@ export function AppShell() {
                           <td className="py-2.5 pr-4 font-medium text-slate-800">
                             {a.mode === "cat-simulasi"
                               ? "Simulasi CAT"
-                              : a.categoryFilter || a.mode}
+                              : CATEGORIES.find((c) => c.id === a.categoryFilter)?.shortLabel ||
+                                "Review Fokus"}
                           </td>
                           <td className="py-2.5 pr-4">
                             {a.correctCount}/{a.totalQuestions}
                           </td>
-                          <td className="py-2.5 pr-4 font-semibold">
-                            {a.rawScore}/{a.maxScore}
-                          </td>
-                          <td className="py-2.5 pr-4">
-                            <span className="inline-flex items-center gap-1 font-bold text-sky-900">
-                              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                              {Number(a.scale100).toFixed(1)}
-                            </span>
+                          <td className="py-2.5 pr-4 font-bold text-sky-900">
+                            {Number(a.scale100).toFixed(1)}
                           </td>
                         </tr>
                       ))}
                     </tbody>
                   </table>
                 </div>
-              )}
-            </div>
+              </section>
+            )}
           </div>
         ) : activeTab === "cat" ? (
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm max-w-3xl mx-auto space-y-5">
-            <h2 className="text-xl font-bold text-slate-900">
-              Pilih Paket Simulasi CAT BKN
-            </h2>
-            <p className="text-sm text-slate-600">
-              Sesuai KepmenPANRB No. 674/2026: durasi CAT SKB adalah 90 menit (80 soal
-              dominan hitungan atau 100 soal umum), nilai benar +5, salah/kosong 0,
-              tanpa passing grade.
-            </p>
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm max-w-2xl mx-auto space-y-5">
+            <div>
+              <h2 className="text-xl font-bold text-slate-900">Simulasi CAT BKN</h2>
+              <p className="mt-1 text-sm text-slate-600">
+                Durasi 90 menit untuk 80 soal. Setiap jawaban benar bernilai +5 poin, salah
+                atau kosong 0 poin.
+              </p>
+            </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="rounded-xl border border-sky-200 bg-sky-50/70 p-5 flex flex-col justify-between">
+              <div className="rounded-xl border border-slate-200 p-5 flex flex-col justify-between">
                 <div>
-                  <h3 className="font-bold text-sky-950">
-                    Tryout Full CAT (80 Soal)
-                  </h3>
+                  <h3 className="font-bold text-slate-900">Paket Penuh (80 Soal)</h3>
                   <p className="mt-1 text-xs text-slate-600">
-                    Waktu 90 menit, campuran seluruh 6 bab kisi-kisi resmi, hasil &amp;
-                    integrasi SKD 423 tampil di akhir ujian.
+                    90 menit, soal acak dari seluruh bab, hasil dan pembahasan muncul di
+                    akhir.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => startCatSimulation(80)}
-                  className="mt-4 w-full rounded-xl bg-sky-900 py-2.5 text-sm font-bold text-white hover:bg-sky-800"
+                  className="mt-4 w-full rounded-xl bg-sky-900 py-2.5 text-sm font-semibold text-white hover:bg-sky-800"
                 >
-                  Mulai 80 Soal (90 Menit)
+                  Mulai 80 Soal
                 </button>
               </div>
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-5 flex flex-col justify-between">
+              <div className="rounded-xl border border-slate-200 p-5 flex flex-col justify-between">
                 <div>
-                  <h3 className="font-bold text-slate-900">
-                    Latihan Cepat (30 Soal Acak)
-                  </h3>
+                  <h3 className="font-bold text-slate-900">Latihan Cepat (30 Soal)</h3>
                   <p className="mt-1 text-xs text-slate-600">
-                    Waktu 35 menit, cocok untuk latihan harian sebelum tidur atau di sela
-                    aktivitas.
+                    35 menit, cocok untuk latihan rutin harian.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => startCatSimulation(30)}
-                  className="mt-4 w-full rounded-xl bg-slate-800 py-2.5 text-sm font-bold text-white hover:bg-slate-700"
+                  className="mt-4 w-full rounded-xl border border-slate-300 bg-white py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50"
                 >
-                  Mulai 30 Soal (35 Menit)
+                  Mulai 30 Soal
                 </button>
               </div>
             </div>
@@ -517,7 +432,7 @@ export function AppShell() {
         ) : activeTab === "practice" ? (
           <div className="space-y-4">
             <h2 className="text-xl font-bold text-slate-900">
-              Latihan Per Bab (Bisa Cek Pembahasan Langsung)
+              Latihan Per Bab (Dengan Pembahasan Langsung)
             </h2>
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {CATEGORIES.map((cat) => {
@@ -528,18 +443,16 @@ export function AppShell() {
                     className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm flex flex-col justify-between"
                   >
                     <div>
-                      <span className="text-[11px] font-semibold uppercase text-sky-700">
-                        {cat.group}
-                      </span>
+                      <span className="text-xs font-medium text-sky-800">{cat.group}</span>
                       <h3 className="mt-1 text-base font-bold text-slate-900">
                         {cat.label}
                       </h3>
-                      <p className="mt-1.5 text-xs text-slate-600">{cat.description}</p>
+                      <p className="mt-1 text-xs text-slate-600">{cat.description}</p>
                     </div>
                     <button
                       type="button"
                       onClick={() => startCategoryPractice(cat.id)}
-                      className="mt-4 w-full rounded-xl bg-sky-900 py-2 text-xs font-bold text-white hover:bg-sky-800"
+                      className="mt-4 w-full rounded-xl bg-slate-900 py-2 text-xs font-semibold text-white hover:bg-sky-900"
                     >
                       Latihan ({count} Soal)
                     </button>
@@ -560,9 +473,8 @@ export function AppShell() {
         ) : (
           <AdminManager
             questions={questions}
-            dataSource={dataSource}
             userId={userId}
-            supabaseReady={supabaseReady}
+            requiresLogin={supabaseReady}
             onSaveQuestions={async (newQs) => {
               const res = await saveQuestionsBatch(newQs, userId);
               if (res.ok) await refreshData(userId);

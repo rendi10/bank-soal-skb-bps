@@ -3,12 +3,11 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { ArrowLeft, Cloud, Lock, Mail } from "lucide-react";
-import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
+import { ArrowLeft, Lock, Mail } from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
 
 export default function LoginPage() {
   const router = useRouter();
-  const configured = isSupabaseConfigured();
   const [mode, setMode] = useState<"login" | "register">("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -21,7 +20,7 @@ export default function LoginPage() {
     if (!supabase) {
       setMsg({
         ok: false,
-        text: "Supabase belum dikonfigurasi di .env.local / Vercel Environment Variables.",
+        text: "Layanan login sedang tidak tersedia. Anda tetap bisa langsung berlatih tanpa masuk.",
       });
       return;
     }
@@ -34,7 +33,7 @@ export default function LoginPage() {
         password,
       });
       if (error) {
-        setMsg({ ok: false, text: error.message });
+        setMsg({ ok: false, text: "Email atau kata sandi belum sesuai." });
       } else {
         router.push("/");
         router.refresh();
@@ -49,7 +48,7 @@ export default function LoginPage() {
       } else {
         setMsg({
           ok: true,
-          text: "Akun berhasil dibuat! Cek email untuk konfirmasi (atau langsung masuk jika konfirmasi email dimatikan di Supabase).",
+          text: "Akun berhasil dibuat. Silakan cek email Anda untuk mengaktifkan akun.",
         });
       }
     }
@@ -64,39 +63,18 @@ export default function LoginPage() {
           className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900 mb-6"
         >
           <ArrowLeft className="w-4 h-4" />
-          Kembali ke Bank Soal
+          Kembali ke Beranda
         </Link>
 
         <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
-          <div className="flex items-center gap-2.5 mb-4">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-900 text-white font-bold text-sm">
-              BPS
-            </div>
-            <div>
-              <h1 className="text-lg font-bold text-slate-900">
-                {mode === "login" ? "Masuk ke Supabase Cloud" : "Buat Akun Belajar"}
-              </h1>
-              <p className="text-xs text-slate-500">
-                Sinkronkan riwayat nilai CAT, bookmark soal, dan bank soal custom.
-              </p>
-            </div>
+          <div className="mb-5">
+            <h1 className="text-xl font-bold text-slate-900">
+              {mode === "login" ? "Masuk Akun" : "Buat Akun Baru"}
+            </h1>
+            <p className="mt-1 text-sm text-slate-500">
+              Simpan riwayat skor simulasi dan soal yang Anda tandai.
+            </p>
           </div>
-
-          {!configured && (
-            <div className="mb-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-950 space-y-1.5">
-              <div className="font-bold flex items-center gap-1.5">
-                <Cloud className="w-4 h-4 text-amber-700" />
-                Supabase Belum Dihubungkan
-              </div>
-              <p>
-                Aplikasi tetap bisa dipakai 100% di mode lokal tanpa login. Untuk
-                mengaktifkan login &amp; database cloud, buat proyek Supabase lalu isi{" "}
-                <code>NEXT_PUBLIC_SUPABASE_URL</code> dan{" "}
-                <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> di file{" "}
-                <code>.env.local</code> (atau Vercel Env Vars).
-              </p>
-            </div>
-          )}
 
           {msg && (
             <div
@@ -130,7 +108,7 @@ export default function LoginPage() {
 
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">
-                Password
+                Kata Sandi
               </label>
               <div className="relative">
                 <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
@@ -148,14 +126,14 @@ export default function LoginPage() {
 
             <button
               type="submit"
-              disabled={loading || !configured}
-              className="w-full rounded-xl bg-sky-900 py-2.5 text-sm font-bold text-white hover:bg-sky-800 disabled:opacity-50"
+              disabled={loading}
+              className="w-full rounded-xl bg-sky-900 py-2.5 text-sm font-semibold text-white hover:bg-sky-800 disabled:opacity-50"
             >
               {loading
                 ? "Memproses..."
                 : mode === "login"
                 ? "Masuk"
-                : "Daftar Akun Baru"}
+                : "Daftar"}
             </button>
           </form>
 
@@ -166,7 +144,7 @@ export default function LoginPage() {
                 <button
                   type="button"
                   onClick={() => setMode("register")}
-                  className="font-bold text-sky-900 hover:underline"
+                  className="font-semibold text-sky-900 hover:underline"
                 >
                   Daftar di sini
                 </button>
@@ -177,7 +155,7 @@ export default function LoginPage() {
                 <button
                   type="button"
                   onClick={() => setMode("login")}
-                  className="font-bold text-sky-900 hover:underline"
+                  className="font-semibold text-sky-900 hover:underline"
                 >
                   Masuk di sini
                 </button>

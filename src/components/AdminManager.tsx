@@ -1,15 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
-import {
-  CloudUpload,
-  Download,
-  PlusCircle,
-  Search,
-  Trash2,
-  Upload,
-} from "lucide-react";
-import { ALL_QUESTIONS } from "@/data/questions";
+import { Download, PlusCircle, Search, Trash2, Upload } from "lucide-react";
 import {
   CATEGORIES,
   type Difficulty,
@@ -19,9 +12,8 @@ import {
 
 interface AdminManagerProps {
   questions: Question[];
-  dataSource: "supabase" | "local";
   userId: string | null;
-  supabaseReady: boolean;
+  requiresLogin: boolean;
   onSaveQuestions: (newQuestions: Question[]) => Promise<{ ok: boolean; message: string }>;
   onDeleteQuestion: (id: string) => Promise<{ ok: boolean; message: string }>;
 }
@@ -37,7 +29,7 @@ const TEMPLATE_JSON = JSON.stringify(
       options: ["Opsi A", "Opsi B", "Opsi C", "Opsi D", "Opsi E"],
       correctIndex: 0,
       explanation: "Tuliskan pembahasan singkat jawaban yang benar.",
-      reference: "Modul BPS",
+      reference: "Referensi materi",
     },
   ],
   null,
@@ -46,9 +38,8 @@ const TEMPLATE_JSON = JSON.stringify(
 
 export function AdminManager({
   questions,
-  dataSource,
   userId,
-  supabaseReady,
+  requiresLogin,
   onSaveQuestions,
   onDeleteQuestion,
 }: AdminManagerProps) {
@@ -58,8 +49,8 @@ export function AdminManager({
   const [busy, setBusy] = useState(false);
   const [search, setSearch] = useState("");
   const [catFilter, setCatFilter] = useState<string>("all");
+  const [showImport, setShowImport] = useState(false);
 
-  // Form tambah 1 soal
   const [category, setCategory] = useState<QuestionCategory>("gsbpm");
   const [subtopic, setSubtopic] = useState("");
   const [difficulty, setDifficulty] = useState<Difficulty>("sedang");
@@ -74,23 +65,16 @@ export function AdminManager({
   const [correctIndex, setCorrectIndex] = useState<0 | 1 | 2 | 3 | 4>(0);
   const [explanation, setExplanation] = useState("");
   const [reference, setReference] = useState("");
-
-  // Import JSON
   const [jsonText, setJsonText] = useState("");
 
-  const handleSyncSeed = async () => {
-    setBusy(true);
-    const res = await onSaveQuestions(ALL_QUESTIONS);
-    setStatusMsg({ ok: res.ok, text: res.message });
-    setBusy(false);
-  };
+  const locked = requiresLogin && !userId;
 
   const handleAddSingle = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!subtopic.trim() || !questionText.trim() || options.some((o) => !o.trim())) {
       setStatusMsg({
         ok: false,
-        text: "Lengkapi subtopik, teks soal, dan kelima opsi A–E terlebih dahulu.",
+        text: "Lengkapi subtopik, teks soal, dan kelima pilihan jawaban.",
       });
       return;
     }
@@ -103,11 +87,14 @@ export function AdminManager({
       question: questionText.trim(),
       options: options.map((o) => o.trim()) as Question["options"],
       correctIndex,
-      explanation: explanation.trim() || "Pembahasan belum diisi.",
+      explanation: explanation.trim() || "-",
       reference: reference.trim() || undefined,
     };
     const res = await onSaveQuestions([newQ]);
-    setStatusMsg({ ok: res.ok, text: res.message });
+    setStatusMsg({
+      ok: res.ok,
+      text: res.ok ? "Soal baru berhasil ditambahkan." : res.message,
+    });
     if (res.ok) {
       setSubtopic("");
       setQuestionText("");
@@ -122,7 +109,7 @@ export function AdminManager({
     try {
       const parsed = JSON.parse(jsonText) as Question[];
       if (!Array.isArray(parsed) || parsed.length === 0) {
-        setStatusMsg({ ok: false, text: "JSON harus berupa array berisi minimal 1 soal." });
+        setStatusMsg({ ok: false, text: "Data harus berisi minimal 1 soal." });
         return;
       }
       for (const item of parsed) {
@@ -148,11 +135,14 @@ export function AdminManager({
         explanation: item.explanation || "-",
       }));
       const res = await onSaveQuestions(normalized);
-      setStatusMsg({ ok: res.ok, text: res.message });
+      setStatusMsg({
+        ok: res.ok,
+        text: res.ok ? `${normalized.length} soal berhasil diimpor.` : res.message,
+      });
       if (res.ok) setJsonText("");
       setBusy(false);
     } catch {
-      setStatusMsg({ ok: false, text: "JSON tidak valid. Periksa tanda kutip dan koma." });
+      setStatusMsg({ ok: false, text: "Format JSON belum sesuai." });
     }
   };
 
@@ -174,54 +164,55 @@ export function AdminManager({
     const matchText =
       !term ||
       q.question.toLowerCase().includes(term) ||
-      q.subtopic.toLowerCase().includes(term) ||
-      q.id.toLowerCase().includes(term);
+      q.subtopic.toLowerCase().includes(term);
     return matchCat && matchText;
   });
 
   return (
     <div className="space-y-6">
-      {/* Status & Cloud Sync */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 className="text-lg font-bold text-slate-900">
-              Kelola Bank Soal ({questions.length} Soal Aktif)
+              Kelola Bank Soal ({questions.length} Soal)
             </h2>
-            <p className="text-xs text-slate-600 mt-1">
-              Sumber data aktif:{" "}
-              <strong>
-                {dataSource === "supabase" ? "Supabase Database" : "Bawaan + Browser Lokal"}
-              </strong>
-              {supabaseReady && !userId
-                ? " · Login dulu jika ingin menulis/sync soal langsung ke Supabase."
-                : ""}
+            <p className="text-xs text-slate-500 mt-0.5">
+              {locked ? (
+                <>
+                  Silakan{" "}
+                  <Link href="/login" className="font-semibold text-sky-900 underline">
+                    masuk akun
+                  </Link>{" "}
+                  terlebih dahulu untuk menambah atau mengubah soal.
+                </>
+              ) : (
+                "Tambahkan soal baru, impor beberapa soal sekaligus, atau kelola daftar soal."
+              )}
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => setShowImport((v) => !v)}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+            >
+              <Upload className="w-4 h-4" />
+              {showImport ? "Tutup Impor" : "Impor Massal"}
+            </button>
             <button
               type="button"
               onClick={handleExport}
               className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
             >
               <Download className="w-4 h-4" />
-              Ekspor JSON
-            </button>
-            <button
-              type="button"
-              disabled={busy || (supabaseReady && !userId)}
-              onClick={handleSyncSeed}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-sky-900 px-4 py-2 text-xs font-bold text-white hover:bg-sky-800 disabled:opacity-50"
-            >
-              <CloudUpload className="w-4 h-4" />
-              {supabaseReady ? "Sync 80 Soal Bawaan ke Supabase" : "Simpan 80 Soal Lokal"}
+              Unduh Backup
             </button>
           </div>
         </div>
 
         {statusMsg && (
           <div
-            className={`mt-4 rounded-xl border px-4 py-3 text-sm ${
+            className={`mt-4 rounded-xl border px-4 py-2.5 text-xs font-medium ${
               statusMsg.ok
                 ? "border-emerald-200 bg-emerald-50 text-emerald-900"
                 : "border-rose-200 bg-rose-50 text-rose-900"
@@ -232,11 +223,42 @@ export function AdminManager({
         )}
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        {/* Form Tambah 1 Soal */}
+      {showImport && (
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="text-base font-bold text-slate-900">
+              Impor Soal Massal
+            </h3>
+            <button
+              type="button"
+              onClick={() => setJsonText(TEMPLATE_JSON)}
+              className="text-xs font-semibold text-sky-900 hover:underline"
+            >
+              Lihat Contoh Format
+            </button>
+          </div>
+          <textarea
+            rows={10}
+            value={jsonText}
+            onChange={(e) => setJsonText(e.target.value)}
+            placeholder='[{"id":"custom-01","category":"gsbpm", ...}]'
+            className="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono text-xs"
+          />
+          <button
+            type="button"
+            disabled={busy || !jsonText.trim() || locked}
+            onClick={handleImportJson}
+            className="rounded-xl bg-sky-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sky-800 disabled:opacity-50"
+          >
+            Impor Sekarang
+          </button>
+        </div>
+      )}
+
+      <div className="grid gap-6 lg:grid-cols-12">
         <form
           onSubmit={handleAddSingle}
-          className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-3.5"
+          className="lg:col-span-5 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm space-y-3.5 h-fit"
         >
           <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
             <PlusCircle className="w-4 h-4 text-sky-900" />
@@ -246,7 +268,7 @@ export function AdminManager({
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-600 mb-1">
-                Kategori Kisi-Kisi
+                Kategori
               </label>
               <select
                 value={category}
@@ -262,7 +284,7 @@ export function AdminManager({
             </div>
             <div>
               <label className="block text-xs font-semibold text-slate-600 mb-1">
-                Tingkat Kesulitan
+                Kesulitan
               </label>
               <select
                 value={difficulty}
@@ -278,7 +300,7 @@ export function AdminManager({
 
           <input
             type="text"
-            placeholder="Subtopik (misal: GSBPM Fase Collect)"
+            placeholder="Subtopik (misal: Metode Sampling)"
             value={subtopic}
             onChange={(e) => setSubtopic(e.target.value)}
             className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
@@ -286,7 +308,7 @@ export function AdminManager({
 
           <textarea
             rows={3}
-            placeholder="Teks pertanyaan..."
+            placeholder="Tulis pertanyaan..."
             value={questionText}
             onChange={(e) => setQuestionText(e.target.value)}
             className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
@@ -300,12 +322,12 @@ export function AdminManager({
                   name="correctIdx"
                   checked={correctIndex === idx}
                   onChange={() => setCorrectIndex(idx as 0 | 1 | 2 | 3 | 4)}
-                  title={`Jadikan opsi ${letter} sebagai kunci`}
+                  title={`Kunci jawaban ${letter}`}
                 />
                 <span className="text-xs font-bold w-4">{letter}.</span>
                 <input
                   type="text"
-                  placeholder={`Jawaban opsi ${letter}`}
+                  placeholder={`Opsi ${letter}`}
                   value={options[idx]}
                   onChange={(e) => {
                     const next = [...options] as Question["options"];
@@ -328,7 +350,7 @@ export function AdminManager({
 
           <input
             type="text"
-            placeholder="Referensi (opsional, misal: UU 16/1997 Pasal 21)"
+            placeholder="Referensi (opsional)"
             value={reference}
             onChange={(e) => setReference(e.target.value)}
             className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"
@@ -336,110 +358,73 @@ export function AdminManager({
 
           <button
             type="submit"
-            disabled={busy || (supabaseReady && !userId)}
-            className="w-full rounded-xl bg-sky-900 py-2.5 text-sm font-bold text-white hover:bg-sky-800 disabled:opacity-50"
+            disabled={busy || locked}
+            className="w-full rounded-xl bg-sky-900 py-2.5 text-sm font-semibold text-white hover:bg-sky-800 disabled:opacity-50"
           >
             Simpan Soal
           </button>
         </form>
 
-        {/* Bulk Import JSON */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm flex flex-col justify-between space-y-3">
-          <div>
-            <div className="flex items-center justify-between gap-2 mb-2">
-              <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                <Upload className="w-4 h-4 text-sky-900" />
-                Impor Massal (JSON)
-              </h3>
-              <button
-                type="button"
-                onClick={() => setJsonText(TEMPLATE_JSON)}
-                className="text-xs font-semibold text-sky-800 hover:underline"
-              >
-                Isi Contoh Format
-              </button>
-            </div>
-            <p className="text-xs text-slate-500 mb-3">
-              Tempel array JSON berisi daftar soal untuk langsung menambahkan puluhan
-              soal sekaligus ke database.
-            </p>
-            <textarea
-              rows={13}
-              value={jsonText}
-              onChange={(e) => setJsonText(e.target.value)}
-              placeholder='[{"id":"custom-01","category":"gsbpm", ...}]'
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono text-xs"
-            />
-          </div>
-          <button
-            type="button"
-            disabled={busy || !jsonText.trim() || (supabaseReady && !userId)}
-            onClick={handleImportJson}
-            className="w-full rounded-xl bg-emerald-700 py-2.5 text-sm font-bold text-white hover:bg-emerald-800 disabled:opacity-50"
-          >
-            Impor Soal JSON
-          </button>
-        </div>
-      </div>
-
-      {/* Daftar Soal */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-          <h3 className="text-base font-bold text-slate-900">
-            Daftar Bank Soal ({filtered.length})
-          </h3>
-          <div className="flex flex-wrap gap-2">
-            <div className="relative">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
-              <input
-                type="text"
-                placeholder="Cari soal / subtopik..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="rounded-xl border border-slate-300 pl-9 pr-3 py-1.5 text-xs"
-              />
-            </div>
-            <select
-              value={catFilter}
-              onChange={(e) => setCatFilter(e.target.value)}
-              className="rounded-xl border border-slate-300 px-3 py-1.5 text-xs bg-white"
-            >
-              <option value="all">Semua Kategori</option>
-              {CATEGORIES.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.shortLabel}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        <div className="max-h-96 overflow-y-auto divide-y divide-slate-100">
-          {filtered.map((q) => (
-            <div key={q.id} className="py-3 flex items-start justify-between gap-3">
-              <div>
-                <div className="flex flex-wrap items-center gap-2 text-xs mb-1">
-                  <span className="font-mono text-slate-400">{q.id}</span>
-                  <span className="rounded bg-slate-100 px-2 py-0.5 font-semibold text-slate-700">
-                    {q.subtopic}
-                  </span>
-                </div>
-                <p className="text-sm text-slate-800 line-clamp-2">{q.question}</p>
+        <div className="lg:col-span-7 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h3 className="text-base font-bold text-slate-900">
+              Daftar Soal ({filtered.length})
+            </h3>
+            <div className="flex flex-wrap gap-2">
+              <div className="relative">
+                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2" />
+                <input
+                  type="text"
+                  placeholder="Cari soal..."
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  className="rounded-xl border border-slate-300 pl-9 pr-3 py-1.5 text-xs"
+                />
               </div>
-              <button
-                type="button"
-                disabled={busy}
-                onClick={async () => {
-                  const res = await onDeleteQuestion(q.id);
-                  setStatusMsg({ ok: res.ok, text: res.message });
-                }}
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600 shrink-0"
-                title="Hapus soal"
+              <select
+                value={catFilter}
+                onChange={(e) => setCatFilter(e.target.value)}
+                className="rounded-xl border border-slate-300 px-3 py-1.5 text-xs bg-white"
               >
-                <Trash2 className="w-4 h-4" />
-              </button>
+                <option value="all">Semua Bab</option>
+                {CATEGORIES.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.shortLabel}
+                  </option>
+                ))}
+              </select>
             </div>
-          ))}
+          </div>
+
+          <div className="max-h-[520px] overflow-y-auto divide-y divide-slate-100">
+            {filtered.map((q) => (
+              <div key={q.id} className="py-3 flex items-start justify-between gap-3">
+                <div>
+                  <div className="text-xs font-semibold text-sky-900 mb-0.5">
+                    {q.subtopic}
+                  </div>
+                  <p className="text-sm text-slate-800 line-clamp-2">{q.question}</p>
+                </div>
+                {!locked && (
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={async () => {
+                      const res = await onDeleteQuestion(q.id);
+                      setStatusMsg({
+                        ok: res.ok,
+                        text: res.ok ? "Soal berhasil dihapus." : res.message,
+                      });
+                    }}
+                    className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600 shrink-0"
+                    title="Hapus soal"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </div>

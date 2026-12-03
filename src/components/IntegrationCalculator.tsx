@@ -19,10 +19,10 @@ export function IntegrationCalculator() {
   const totalFinal = skdContribution + skbContribution;
 
   const presets = [
-    { label: "Sama dgn CAT 2024 (58/80)", q: 58 },
-    { label: "Target Aman +6 soal (64/80)", q: 64 },
-    { label: "Papan Atas +10 soal (68/80)", q: 68 },
-    { label: "Top Score (72/80)", q: 72 },
+    { label: "Skala 70 (56/80)", q: 56 },
+    { label: "Skala 75 (60/80)", q: 60 },
+    { label: "Skala 80 (64/80)", q: 64 },
+    { label: "Skala 85 (68/80)", q: 68 },
   ];
 
   return (
@@ -46,7 +46,7 @@ export function IntegrationCalculator() {
           <div className="space-y-4">
             <div>
               <label className="block text-sm font-semibold text-slate-700 mb-1">
-                Skor SKD (Default: 423 dari CPNS 2024)
+                Skor SKD (Maksimal 550)
               </label>
               <input
                 type="number"

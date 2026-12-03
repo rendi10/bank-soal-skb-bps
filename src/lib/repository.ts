@@ -335,11 +335,11 @@ export async function saveQuestionsBatch(
         .from(TABLES.questions)
         .upsert(payload, { onConflict: "id" });
       if (error) {
-        return { ok: false, message: `Gagal simpan ke Supabase: ${error.message}` };
+        return { ok: false, message: `Gagal menyimpan soal: ${error.message}` };
       }
       return {
         ok: true,
-        message: `${newQuestions.length} soal berhasil disinkronkan ke Supabase.`,
+        message: `${newQuestions.length} soal berhasil disimpan.`,
       };
     }
   }
@@ -351,7 +351,7 @@ export async function saveQuestionsBatch(
   writeJson(LS_CUSTOM_QUESTIONS_KEY, Array.from(map.values()));
   return {
     ok: true,
-    message: `${newQuestions.length} soal disimpan ke penyimpanan lokal browser.`,
+    message: `${newQuestions.length} soal berhasil disimpan.`,
   };
 }
 
@@ -364,12 +364,12 @@ export async function deleteQuestionById(
     if (supabase) {
       const { error } = await supabase.from(TABLES.questions).delete().eq("id", id);
       if (error) return { ok: false, message: error.message };
-      return { ok: true, message: "Soal dihapus dari Supabase." };
+      return { ok: true, message: "Soal berhasil dihapus." };
     }
   }
 
   const existing = readJson<Question[]>(LS_CUSTOM_QUESTIONS_KEY, []);
   const filtered = existing.filter((q) => q.id !== id);
   writeJson(LS_CUSTOM_QUESTIONS_KEY, filtered);
-  return { ok: true, message: "Soal custom dihapus dari browser." };
+  return { ok: true, message: "Soal berhasil dihapus." };
 }

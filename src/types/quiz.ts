@@ -52,9 +52,8 @@ export interface CategoryMeta {
   id: QuestionCategory;
   label: string;
   shortLabel: string;
-  group: "Kemampuan Umum" | "Kemampuan Khusus BPS";
+  group: "Kemampuan Umum" | "Kemampuan Khusus";
   description: string;
-  targetNote: string;
 }
 
 export const CATEGORIES: CategoryMeta[] = [
@@ -63,47 +62,41 @@ export const CATEGORIES: CategoryMeta[] = [
     label: "Statistika Dasar & Deskriptif",
     shortLabel: "Stat. Dasar",
     group: "Kemampuan Umum",
-    description: "Skala pengukuran, pemusatan & dispersi, penyajian data, dan angka indeks.",
-    targetNote: "Poin wajib S-1 Matematika — target akurasi ≥ 90%.",
+    description: "Skala data, pemusatan, penyebaran, penyajian grafik, dan angka indeks.",
   },
   {
     id: "probabilitas",
     label: "Probabilitas & Distribusi Peluang",
     shortLabel: "Probabilitas",
     group: "Kemampuan Umum",
-    description: "Peluang bersyarat/Bayes, Binomial, Poisson, Normal, ekspektasi & varians.",
-    targetNote: "Keunggulan utama S-1 Matematika untuk soal hitungan cepat.",
+    description: "Peluang dasar, Teorema Bayes, Binomial, Poisson, dan Normal baku.",
   },
   {
     id: "inferensial",
     label: "Statistika Inferensial & Regresi",
     shortLabel: "Inferensial",
     group: "Kemampuan Umum",
-    description: "Estimasi parameter, uji hipotesis (z, t, chi-square, ANOVA), korelasi & regresi.",
-    targetNote: "Pahami konsep p-value, derajat bebas, dan asumsi OLS/ANOVA.",
+    description: "Selang kepercayaan, uji hipotesis, ANOVA, korelasi, dan regresi linear.",
   },
   {
     id: "sampling",
     label: "Desain Survei & Teknik Sampling",
     shortLabel: "Sampling",
-    group: "Kemampuan Khusus BPS",
-    description: "SRS, stratified, cluster, systematic, ukuran sampel, weighting & margin of error.",
-    targetNote: "Jantung pekerjaan Statistisi BPS — sering keluar teori maupun hitungan.",
+    group: "Kemampuan Khusus",
+    description: "Metode penarikan sampel probabilitas, ukuran sampel, dan penimbang.",
   },
   {
     id: "gsbpm",
     label: "Siklus Statistik (GSBPM) & Pengolahan",
     shortLabel: "GSBPM",
-    group: "Kemampuan Khusus BPS",
-    description: "8 fase GSBPM, PAPI/CAPI/CAWI, editing, coding, imputasi, cleaning & diseminasi.",
-    targetNote: "Wajib dihafal urutannya — materi khusus yang jarang ada di kuliah Matematika.",
+    group: "Kemampuan Khusus",
+    description: "8 fase proses bisnis statistik, moda pendataan, validasi, dan diseminasi.",
   },
   {
     id: "regulasi-indikator",
-    label: "Regulasi (UU 16/1997, SDI) & Indikator BPS",
+    label: "Regulasi Statistik & Indikator Makro",
     shortLabel: "Regulasi & Indikator",
-    group: "Kemampuan Khusus BPS",
-    description: "UU Statistik 16/1997, Perpres 39/2019 SDI, SIRuSa, IHK, PDB, TPT, Gini, Kemiskinan & IPM.",
-    targetNote: "Sumber poin cepat untuk menyaingi lulusan S-1 Statistika.",
+    group: "Kemampuan Khusus",
+    description: "UU Statistik, Satu Data Indonesia, kemiskinan, inflasi, TPT, Gini, dan IPM.",
   },
 ];
