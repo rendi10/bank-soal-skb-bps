@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bank Soal SKB Statistisi Ahli Pertama BPS 2026
 
-## Getting Started
+Aplikasi Next.js (App Router + TypeScript + Tailwind CSS) + Supabase untuk persiapan **SKB CAT BKN Statistisi Ahli Pertama BPS 2026**, siap dijalankan di lokal maupun di-deploy ke **Vercel**.
 
-First, run the development server:
+## Fitur Utama
+- **80 Soal Bawaan + Pembahasan Lengkap** sesuai kisi-kisi resmi KemenPANRB/BPS:
+  - *Kemampuan Umum:* Statistika Dasar, Probabilitas & Distribusi, Statistika Inferensial & Regresi.
+  - *Kemampuan Khusus BPS:* Desain Survei & Teknik Sampling, 8 Fase GSBPM & Pengolahan Data, UU No. 16/1997, Satu Data Indonesia (SDI), SIRuSa & Indikator Makro BPS.
+- **Simulasi CAT BKN Full (80 Soal / 90 Menit) & Sprint (30 Soal / 35 Menit):** lengkap dengan penanda Ragu-ragu, navigasi nomor, skor mentah (`+5/0`), konversi skala 100, serta simulasi **Nilai Akhir Integrasi (40% SKD + 60% SKB)**.
+- **Mode Latihan Per Bab, Review Salah, & Bookmark:** mendukung cek pembahasan langsung per soal.
+- **Rangkuman Materi Khas BPS** + **Kalkulator Integrasi SKD+SKB**.
+- **Kelola Soal (`/admin` via tab Kelola Soal):** tambah soal manual, impor JSON massal, ekspor JSON, dan sinkronisasi 1-klik ke Supabase.
+- **Mode Ganda (Cloud Supabase / Lokal Browser):** berjalan otomatis meski `.env.local` belum diisi.
 
+---
+
+## Cara Menjalankan di Lokal
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
+Buka `http://localhost:3000`.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Cara Menghubungkan Supabase & Deploy ke Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **Buat Proyek Supabase** di [supabase.com](https://supabase.com).
+2. **Jalankan Skema & Seed SQL:**
+   - Buka **SQL Editor** di dashboard Supabase.
+   - Jalankan isi file [`supabase/schema.sql`](./supabase/schema.sql) untuk membuat tabel ber-prefix (`bps_skb_questions`, `bps_skb_exam_attempts`, `bps_skb_user_question_states`) beserta kebijakan RLS agar aman digabung di 1 database dengan proyek lain.
+   - Jalankan isi file [`supabase/seed.sql`](./supabase/seed.sql) untuk mengisi seluruh 80 soal awal.
+3. **Isi Environment Variables:**
+   - Salin `.env.example` menjadi `.env.local` untuk pengujian lokal:
+     ```env
+     NEXT_PUBLIC_SUPABASE_URL=https://xxxx.supabase.co
+     NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJ...
+     ```
+   - *(Opsional untuk Auth cepat)* Di Supabase **Authentication → Providers → Email**, Anda dapat mematikan *Confirm email* jika ingin login langsung setelah daftar tanpa verifikasi email.
+4. **Deploy ke Vercel:**
+   - Push folder ini ke GitHub/GitLab/Bitbucket (atau impor lewat Vercel CLI).
+   - Di **Vercel Project Settings → Environment Variables**, tambahkan `NEXT_PUBLIC_SUPABASE_URL` dan `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+   - Klik **Deploy**.
