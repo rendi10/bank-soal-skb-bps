@@ -602,4 +602,165 @@ export const QUESTIONS_UMUM: Question[] = [
       "Margin of Error (MOE) = z · (σ / √n), artinya MOE berbanding terbalik dengan √n. Agar MOE menjadi 1/2 kali semula, √n harus menjadi 2 kali semula, sehingga n harus diperbesar 2² = 4 kali lipat.",
     reference: "Presisi Estimasi & Ukuran Sampel",
   },
+  {
+    id: "stat-13",
+    category: "statistika-dasar",
+    subtopic: "Simpangan Kuartil",
+    difficulty: "mudah",
+    question:
+      "Diberikan data terurut: 10, 14, 18, 22, 26, 30, 34. Nilai simpangan kuartil (jangkauan semi-interkuartil) dari data tersebut adalah...",
+    options: ["4", "6", "8", "12", "16"],
+    correctIndex: 2,
+    explanation:
+      "Dengan n = 7, Q₁ berada pada data ke-(7+1)/4 = 2 yaitu 14, dan Q₃ berada pada data ke-3(7+1)/4 = 6 yaitu 30. Simpangan kuartil Qd = (Q₃ − Q₁) / 2 = (30 − 14) / 2 = 8.",
+    reference: "Ukuran Penyebaran Kuartil",
+  },
+  {
+    id: "stat-14",
+    category: "statistika-dasar",
+    subtopic: "Rata-rata Harmonik",
+    difficulty: "sedang",
+    question:
+      "Seorang petugas survei menempuh perjalanan pulang-pergi pada rute yang sama: saat berangkat berkecepatan rata-rata 40 km/jam dan saat pulang 60 km/jam. Rata-rata kecepatan keseluruhan perjalanan (rata-rata harmonik) adalah...",
+    options: ["45 km/jam", "48 km/jam", "50 km/jam", "52 km/jam", "54 km/jam"],
+    correctIndex: 1,
+    explanation:
+      "Untuk jarak tempuh yang sama, rata-rata kecepatan menggunakan rata-rata harmonik: H = 2ab / (a + b) = (2 × 40 × 60) / (40 + 60) = 4.800 / 100 = 48 km/jam.",
+    reference: "Ukuran Pemusatan Laju",
+  },
+  {
+    id: "stat-15",
+    category: "statistika-dasar",
+    subtopic: "Sifat Pergeseran Data",
+    difficulty: "mudah",
+    question:
+      "Apabila seluruh nilai dalam suatu gugus data numerik ditambah dengan konstanta positif 15, maka ukuran statistik di bawah ini yang NILAINYA TETAP (tidak berubah) adalah...",
+    options: [
+      "Mean dan Median",
+      "Modus dan Kuartil Pertama",
+      "Simpangan Baku dan Varians",
+      "Median dan Desil Ke-8",
+      "Nilai Minimum dan Maksimum",
+    ],
+    correctIndex: 2,
+    explanation:
+      "Menambah seluruh observasi dengan konstanta c hanya menggeser pusat/posisi data (Mean, Median, Modus, Kuartil, Min, Maks ikut bertambah c), tetapi jarak antar-titik data tidak berubah sehingga Simpangan Baku, Varians, Range, dan IQR bernilai tetap.",
+    reference: "Sifat Ukuran Lokasi vs Dispersi",
+  },
+  {
+    id: "prob-14",
+    category: "probabilitas",
+    subtopic: "Distribusi Sampling Rata-rata",
+    difficulty: "sedang",
+    question:
+      "Suatu populasi memiliki rata-rata μ = 60 dan simpangan baku σ = 12. Jika diambil sampel acak berukuran n = 36 dan diperoleh rata-rata sampel X̄ = 63, maka skor Z untuk rata-rata sampel tersebut adalah...",
+    options: ["0,25", "1,00", "1,25", "1,50", "2,00"],
+    correctIndex: 3,
+    explanation:
+      "Standard error rata-rata sampel SE = σ / √n = 12 / √36 = 12 / 6 = 2. Maka Z = (X̄ − μ) / SE = (63 − 60) / 2 = 3 / 2 = 1,50.",
+    reference: "Distribusi Sampling Mean",
+  },
+  {
+    id: "prob-15",
+    category: "probabilitas",
+    subtopic: "Peluang Komplemen",
+    difficulty: "mudah",
+    question:
+      "Dua sistem verifikasi data bekerja secara independen dengan peluang masing-masing gagal sebesar 0,2 dan 0,3. Peluang bahwa MINIMAL SATU sistem berhasil melakukan verifikasi adalah...",
+    options: ["0,06", "0,50", "0,56", "0,88", "0,94"],
+    correctIndex: 4,
+    explanation:
+      "Gunakan hukum komplemen: P(minimal 1 berhasil) = 1 − P(keduanya gagal) = 1 − (0,2 × 0,3) = 1 − 0,06 = 0,94.",
+    reference: "Peluang Komplemen Kejadian Bebas",
+  },
+  {
+    id: "prob-16",
+    category: "probabilitas",
+    subtopic: "Ekspektasi Peubah Seragam Diskrit",
+    difficulty: "mudah",
+    question:
+      "Sebuah dadu setimbang bermata 1 hingga 6 dilempar satu kali. Nilai harapan (ekspektasi matematis) dari mata dadu yang muncul adalah...",
+    options: ["3,0", "3,2", "3,5", "4,0", "4,5"],
+    correctIndex: 2,
+    explanation:
+      "Setiap angka 1..6 memiliki peluang 1/6, sehingga E(X) = (1 + 2 + 3 + 4 + 5 + 6) / 6 = 21 / 6 = 3,5.",
+    reference: "Ekspektasi Distribusi Seragam Diskrit",
+  },
+  {
+    id: "inf-14",
+    category: "inferensial",
+    subtopic: "Rancangan Acak Lengkap (RAL)",
+    difficulty: "sedang",
+    question:
+      "Dalam rancangan percobaan (Design of Experiment), Rancangan Acak Lengkap (RAL / Completely Randomized Design) paling tepat dipilih ketika...",
+    options: [
+      "Unit percobaan memiliki dua sumber keragaman heterogen yang saling tegak lurus",
+      "Unit percobaan relatif homogen dan hanya menguji satu faktor perlakuan",
+      "Data tidak berdistribusi normal dan berskala nominal",
+      "Variabel prediktor mengalami multikolinearitas tinggi",
+      "Jumlah perlakuan selalu lebih banyak daripada unit percobaan",
+    ],
+    correctIndex: 1,
+    explanation:
+      "RAL digunakan apabila kondisi seluruh satuan percobaan bersifat homogen (seragam) dan hanya menguji satu faktor perlakuan, sehingga pengacakan dilakukan langsung pada seluruh unit tanpa pengelompokan (blocking).",
+    reference: "Kisi-kisi KemenPANRB: Rancangan Percobaan",
+  },
+  {
+    id: "inf-15",
+    category: "inferensial",
+    subtopic: "Rancangan Acak Kelompok (RAK)",
+    difficulty: "sulit",
+    question:
+      "Sebuah percobaan menggunakan Rancangan Acak Kelompok (RAK / RCBD) untuk menguji p = 4 perlakuan dengan k = 5 kelompok/blok (total 20 unit percobaan). Derajat bebas galat (error) pada tabel ANOVA RAK tersebut adalah...",
+    options: ["3", "4", "12", "15", "19"],
+    correctIndex: 2,
+    explanation:
+      "Pada RAK, total df = pk − 1 = 19, dengan df perlakuan = p − 1 = 3, df kelompok = k − 1 = 4, dan df galat = (p − 1)(k − 1) = (4 − 1)(5 − 1) = 3 × 4 = 12.",
+    reference: "Rancangan Percobaan: RAK",
+  },
+  {
+    id: "inf-16",
+    category: "inferensial",
+    subtopic: "Komponen Deret Waktu (Time Series)",
+    difficulty: "mudah",
+    question:
+      "Pola pergerakan data deret waktu (time series) yang berulang secara periodik dalam rentang satu tahun kalender, seperti lonjakan harga komoditas setiap menjelang Hari Raya atau musim panen, merupakan komponen...",
+    options: [
+      "Tren sekuler (Secular Trend)",
+      "Variasi musiman (Seasonal Variation)",
+      "Variasi siklis (Cyclical Variation)",
+      "Gerakan acak (Irregular)",
+      "Stasioneritas ragam",
+    ],
+    correctIndex: 1,
+    explanation:
+      "Komponen Musiman (Seasonal) adalah pola fluktuasi teratur yang berulang dalam periode 1 tahun atau kurang (harian, bulanan, triwulanan). Siklis berlangsung jangka panjang multi-tahun (>1 tahun) terkait siklus bisnis/ekonomi.",
+    reference: "Analisis Deret Waktu (Time Series)",
+  },
+  {
+    id: "inf-17",
+    category: "inferensial",
+    subtopic: "Peramalan Moving Average",
+    difficulty: "mudah",
+    question:
+      "Diketahui data indeks produksi bulanan berturut-turut untuk bulan 1 sampai 5 adalah: 10, 12, 14, 16, 18. Menggunakan metode Simple Moving Average 3-periode (MA-3), nilai ramalan untuk bulan ke-6 adalah...",
+    options: ["14", "15", "16", "17", "18"],
+    correctIndex: 2,
+    explanation:
+      "Metode MA-3 mengambil rata-rata 3 periode terakhir (bulan ke-3, ke-4, ke-5): (14 + 16 + 18) / 3 = 48 / 3 = 16.",
+    reference: "Metode Peramalan Deret Waktu",
+  },
+  {
+    id: "inf-18",
+    category: "inferensial",
+    subtopic: "Uji Autokorelasi Durbin-Watson",
+    difficulty: "sedang",
+    question:
+      "Dalam regresi data deret waktu menggunakan uji Durbin-Watson (DW) yang bernilai antara 0 hingga 4, indikasi bahwa model terbebas dari masalah autokorelasi residual adalah apabila nilai statistik DW berada di sekitar...",
+    options: ["0", "0,5", "1,0", "2,0", "4,0"],
+    correctIndex: 3,
+    explanation:
+      "Statistik Durbin-Watson mendekati 2 (DW ≈ 2(1 − ρ) saat ρ ≈ 0) menandakan tidak ada autokorelasi. Nilai mendekati 0 mengindikasikan autokorelasi positif, sedangkan mendekati 4 mengindikasikan autokorelasi negatif.",
+    reference: "Diagnostik Regresi Deret Waktu",
+  },
 ];

@@ -756,4 +756,151 @@ export const QUESTIONS_KHUSUS: Question[] = [
       "Pasal 8 UU No. 16 Tahun 1997 menetapkan sensus dilaksanakan sekurang-kurangnya sekali dalam 10 tahun meliputi Sensus Penduduk (tahun berakhiran 0), Sensus Pertanian (tahun berakhiran 3), dan Sensus Ekonomi (tahun berakhiran 6).",
     reference: "UU No. 16 Tahun 1997 Pasal 8",
   },
+  {
+    id: "samp-15",
+    category: "sampling",
+    subtopic: "Ukuran Sampel Proporsi Maksimum",
+    difficulty: "sedang",
+    question:
+      "Dalam menghitung ukuran sampel untuk mengestimasi proporsi populasi n₀ = z²·p(1 − p) / e², apabila nilai proporsi p populasi sama sekali belum diketahui, pendekatan konservatif yang memberikan ukuran sampel paling aman/maksimum adalah menetapkan p sebesar...",
+    options: ["0,10", "0,25", "0,50", "0,75", "0,90"],
+    correctIndex: 2,
+    explanation:
+      "Hasil kali p(1 − p) mencapai nilai maksimum sebesar 0,25 tepat saat p = 0,50, sehingga menghasilkan ukuran sampel terbesar dan paling aman ketika tidak ada informasi awal tentang proporsi populasi.",
+    reference: "Estimasi Proporsi & Ukuran Sampel",
+  },
+  {
+    id: "samp-16",
+    category: "sampling",
+    subtopic: "Penyesuaian Non-Respons Ukuran Sampel",
+    difficulty: "sedang",
+    question:
+      "Hasil perhitungan ukuran sampel efektif menghasilkan kebutuhan bersih n = 360 responden. Jika pengalaman lapangan memperkirakan tingkat respons (response rate) hanya 90%, jumlah responden yang harus ditarik sebagai sampel awal adalah...",
+    options: ["324", "360", "396", "400", "450"],
+    correctIndex: 3,
+    explanation:
+      "Untuk menjaga jumlah akhir tetap memenuhi 360 responden dengan response rate r = 0,90, ukuran sampel awal disesuaikan menjadi n_awal = 360 / 0,90 = 400 responden.",
+    reference: "Perencanaan Lapangan Survei",
+  },
+  {
+    id: "samp-17",
+    category: "sampling",
+    subtopic: "Snowball Sampling",
+    difficulty: "mudah",
+    question:
+      "Ketika meneliti populasi tersembunyi (hidden population) yang tidak tercatat dalam kerangka sampel manapun, peneliti memulai wawancara dari beberapa informan awal lalu meminta rekomendasi responden lain yang memiliki karakteristik sama. Teknik ini disebut...",
+    options: [
+      "Systematic Sampling",
+      "Snowball Sampling",
+      "Cluster Sampling",
+      "Stratified Sampling",
+      "PPS Sampling",
+    ],
+    correctIndex: 1,
+    explanation:
+      "Snowball Sampling adalah metode non-probabilitas berantai di mana responden awal merekomendasikan kenalan dengan karakteristik serupa hingga jumlah sampel tercukupi, umum dipakai pada populasi yang tidak memiliki sampling frame.",
+    reference: "Metode Sampling Non-Probabilitas",
+  },
+  {
+    id: "gsbpm-15",
+    category: "gsbpm",
+    subtopic: "Perbedaan KBLI dan KBJI",
+    difficulty: "mudah",
+    question:
+      "Dalam proses pengkodean (coding) hasil pencacahan SAKERNAS atau Sensus Ekonomi, perbedaan fungsi antara KBLI dan KBJI di BPS adalah...",
+    options: [
+      "KBLI untuk jenis pekerjaan/jabatan individu, KBJI untuk sektor usaha",
+      "KBLI untuk klasifikasi lapangan usaha/industri, KBJI untuk klasifikasi jenis pekerjaan/okupasi",
+      "KBLI hanya dipakai untuk pertanian, KBJI hanya untuk pegawai negeri",
+      "KBLI dan KBJI merupakan nama lain dari kode pos wilayah",
+      "KBLI dipakai pada fase Disseminate, KBJI pada fase Evaluate",
+    ],
+    correctIndex: 1,
+    explanation:
+      "KBLI (Klasifikasi Baku Lapangan Usaha Indonesia) mengklasifikasikan aktivitas ekonomi/unit usaha (misal pertanian, industri makanan, perdagangan), sedangkan KBJI (Klasifikasi Baku Jabatan Indonesia) mengklasifikasikan jenis pekerjaan individu (misal guru, statistisi, akuntan).",
+    reference: "Standar Klasifikasi Statistik BPS",
+  },
+  {
+    id: "gsbpm-16",
+    category: "gsbpm",
+    subtopic: "Moda CATI",
+    difficulty: "mudah",
+    question:
+      "Metode pengumpulan data survei di mana pewawancara menghubungi responden melalui sambungan telepon dari pusat wawancara sambil langsung memasukkan jawaban ke sistem komputer disebut...",
+    options: ["PAPI", "CAPI", "CATI", "CAWI", "Kompromin"],
+    correctIndex: 2,
+    explanation:
+      "CATI (Computer-Assisted Telephone Interviewing) adalah wawancara jarak jauh via telepon yang dipandu dan langsung direkam ke sistem komputer.",
+    reference: "GSBPM Fase 4: Collect",
+  },
+  {
+    id: "gsbpm-17",
+    category: "gsbpm",
+    subtopic: "Cek Ketersediaan Data Eksisting",
+    difficulty: "sedang",
+    question:
+      "Sebelum memutuskan melakukan survei lapangan yang berbiaya besar, tim statistisi terlebih dahulu menelusuri apakah data yang dibutuhkan sudah tersedia dari survei sebelumnya atau catatan administrasi instansi lain. Pada GSBPM, langkah ini berada pada fase...",
+    options: [
+      "Specify Needs",
+      "Design",
+      "Build",
+      "Process",
+      "Disseminate",
+    ],
+    correctIndex: 0,
+    explanation:
+      "Pada fase ke-1 GSBPM (Specify Needs), terdapat sub-proses Check data availability untuk memeriksa apakah kebutuhan informasi sudah dapat dipenuhi oleh data eksisting sebelum masuk ke tahap perancangan survei baru.",
+    reference: "GSBPM Fase 1: Check Data Availability",
+  },
+  {
+    id: "reg-15",
+    category: "regulasi-indikator",
+    subtopic: "Pendataan Potensi Desa (PODES)",
+    difficulty: "mudah",
+    question:
+      "Kegiatan pendataan rutin BPS yang unit pencacahannya adalah wilayah administrasi setingkat desa/kelurahan untuk memotret keberadaan infrastruktur jalan, fasilitas pendidikan, kesehatan, dan kerawanan bencana adalah...",
+    options: ["SAKERNAS", "SUSENAS", "PODES", "SUPAS", "IHK"],
+    correctIndex: 2,
+    explanation:
+      "PODES (Pendataan Potensi Desa) mengumpulkan data kewilayahan hingga tingkat desa/kelurahan di seluruh Indonesia mengenai ketersediaan infrastruktur, pelayanan dasar, sosial ekonomi, serta potensi desa.",
+    reference: "Kegiatan Statistik Utama BPS",
+  },
+  {
+    id: "reg-16",
+    category: "regulasi-indikator",
+    subtopic: "PDRB ADHB untuk Struktur Ekonomi",
+    difficulty: "sedang",
+    question:
+      "Apabila pemerintah daerah ingin mengetahui seberapa besar persentase kontribusi (pangsa/struktur) sektor industri pengolahan terhadap total ekonomi provinsi pada tahun berjalan, data yang tepat digunakan adalah...",
+    options: [
+      "PDRB Atas Dasar Harga Berlaku (ADHB)",
+      "PDRB Atas Dasar Harga Konstan (ADHK)",
+      "Indeks Harga Konsumen (IHK)",
+      "Rasio Gini Daerah",
+      "Tingkat Pengangguran Terbuka",
+    ],
+    correctIndex: 0,
+    explanation:
+      "Distribusi/struktur persentase antar-lapangan usaha pada tahun berjalan mencerminkan nilai ekonomi aktual saat ini sehingga dihitung dari PDRB Atas Dasar Harga Berlaku (ADHB). Sebaliknya, laju pertumbuhan ekonomi antar-waktu dihitung menggunakan PDRB ADHK.",
+    reference: "Neraca Regional & PDRB BPS",
+  },
+  {
+    id: "reg-17",
+    category: "regulasi-indikator",
+    subtopic: "Indeks Kedalaman Kemiskinan (P₁)",
+    difficulty: "sulit",
+    question:
+      "Dalam keluarga indeks kemiskinan Foster-Greer-Thorbecke yang dipublikasikan BPS, ukuran yang menggambarkan rata-rata kesenjangan pengeluaran setiap penduduk miskin terhadap garis kemiskinan (bukan sekadar persentase jumlah orang miskin) adalah...",
+    options: [
+      "Headcount Index (P₀)",
+      "Indeks Kedalaman Kemiskinan / Poverty Gap Index (P₁)",
+      "Indeks Pembangunan Manusia (IPM)",
+      "Rasio Ketergantungan",
+      "Tingkat Partisipasi Angkatan Kerja (TPAK)",
+    ],
+    correctIndex: 1,
+    explanation:
+      "Pada ukuran kemiskinan BPS: P₀ (Headcount Index) mengukur persentase penduduk di bawah Garis Kemiskinan; P₁ (Indeks Kedalaman Kemiskinan / Poverty Gap) mengukur rata-rata jarak pengeluaran penduduk miskin dari Garis Kemiskinan; dan P₂ (Indeks Keparahan) mengukur ketimpangan antar-penduduk miskin.",
+    reference: "Statistik Kemiskinan BPS",
+  },
 ];

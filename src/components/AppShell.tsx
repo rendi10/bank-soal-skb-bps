@@ -99,14 +99,14 @@ export function AppShell() {
     await refreshData(null);
   };
 
-  const startCatSimulation = (count: 80 | 30) => {
+  const startCatSimulation = (count: 100 | 80 | 30) => {
     const picked = shuffleArray(questions).slice(0, Math.min(count, questions.length));
     setSession({
       mode: "cat-simulasi",
       questions: picked,
       categoryFilter: null,
       instantFeedback: false,
-      durationMinutes: count === 80 ? 90 : 35,
+      durationMinutes: count === 30 ? 35 : 90,
     });
   };
 
@@ -387,21 +387,20 @@ export function AppShell() {
             )}
           </div>
         ) : activeTab === "cat" ? (
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm max-w-2xl mx-auto space-y-5">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm max-w-3xl mx-auto space-y-5">
             <div>
               <h2 className="text-xl font-bold text-slate-900">Simulasi CAT BKN</h2>
               <p className="mt-1 text-sm text-slate-600">
-                Durasi 90 menit untuk 80 soal. Setiap jawaban benar bernilai +5 poin, salah
-                atau kosong 0 poin.
+                Durasi 90 menit (80 soal dominan hitungan atau 100 soal umum). Setiap
+                jawaban benar bernilai +5 poin, salah atau kosong 0 poin.
               </p>
             </div>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-3">
               <div className="rounded-xl border border-slate-200 p-5 flex flex-col justify-between">
                 <div>
-                  <h3 className="font-bold text-slate-900">Paket Penuh (80 Soal)</h3>
+                  <h3 className="font-bold text-slate-900">Paket 80 Soal</h3>
                   <p className="mt-1 text-xs text-slate-600">
-                    90 menit, soal acak dari seluruh bab, hasil dan pembahasan muncul di
-                    akhir.
+                    90 menit, format dominan hitungan BKN, pembahasan tampil di akhir.
                   </p>
                 </div>
                 <button
@@ -414,9 +413,24 @@ export function AppShell() {
               </div>
               <div className="rounded-xl border border-slate-200 p-5 flex flex-col justify-between">
                 <div>
-                  <h3 className="font-bold text-slate-900">Latihan Cepat (30 Soal)</h3>
+                  <h3 className="font-bold text-slate-900">Paket 100 Soal</h3>
                   <p className="mt-1 text-xs text-slate-600">
-                    35 menit, cocok untuk latihan rutin harian.
+                    90 menit, seluruh 100 soal acak dalam satu simulasi penuh.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => startCatSimulation(100)}
+                  className="mt-4 w-full rounded-xl bg-slate-900 py-2.5 text-sm font-semibold text-white hover:bg-slate-800"
+                >
+                  Mulai 100 Soal
+                </button>
+              </div>
+              <div className="rounded-xl border border-slate-200 p-5 flex flex-col justify-between">
+                <div>
+                  <h3 className="font-bold text-slate-900">Latihan 30 Soal</h3>
+                  <p className="mt-1 text-xs text-slate-600">
+                    35 menit, cocok untuk latihan cepat harian.
                   </p>
                 </div>
                 <button

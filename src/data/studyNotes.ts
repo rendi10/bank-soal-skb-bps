@@ -5,200 +5,396 @@ export interface StudyNote {
   title: string;
   summary: string;
   keyPoints: { heading: string; detail: string }[];
+  formulas?: { name: string; formula: string; note: string }[];
+  comparisonTable?: {
+    title: string;
+    headers: string[];
+    rows: string[][];
+  };
+  workedExample?: {
+    problem: string;
+    steps: string[];
+    answer: string;
+  };
   quickTraps: string[];
 }
 
 export const STUDY_NOTES: StudyNote[] = [
   {
     category: "statistika-dasar",
-    title: "Statistika Dasar, Skala Data & Indeks",
+    title: "Statistika Dasar, Skala Data, Ukuran Sebaran & Angka Indeks",
     summary:
-      "Fokus pada pemahaman sifat aljabar rata-rata dan varians, perbedaan skala pengukuran, serta konsep angka indeks.",
+      "Modul fondasi yang mencakup 4 skala pengukuran (NOIR), ukuran pemusatan (termasuk data berkelompok & rata-rata harmonik/ukur), sifat aljabar penyebaran, deteksi pencilan, hingga indeks harga ekonomi.",
     keyPoints: [
       {
-        heading: "4 Skala Pengukuran (NOIR)",
+        heading: "1. Empat Skala Pengukuran (NOIR)",
         detail:
-          "Nominal (kategori tanpa urutan: jenis kelamin, kode wilayah), Ordinal (bertingkat tanpa jarak sama: tingkat kepuasan, ranking), Interval (jarak sama, nol tidak mutlak: suhu °C, tahun), Rasio (nol mutlak, bisa dibandingkan kelipatan: pendapatan, berat, umur).",
+          "Nominal hanya membedakan kategori (jenis kelamin, kode provinsi); Ordinal memiliki urutan tetapi jaraknya tidak sama (ranking, tingkat kepuasan); Interval memiliki jarak satuan seragam tanpa nol mutlak (suhu °C, tahun kalender); Rasio memiliki nol mutlak sehingga kelipatan sah dibandingkan (pendapatan, berat, usia).",
       },
       {
-        heading: "Transformasi Linear Y = aX + b",
+        heading: "2. Transformasi Linear Y = aX + b",
         detail:
-          "Mean(Y) = a·Mean(X) + b. Namun ukuran penyebaran tidak terpengaruh pergeseran b: SD(Y) = |a|·SD(X) dan Var(Y) = a²·Var(X).",
+          "Penambahan konstanta b menggeser ukuran lokasi (Mean, Median, Modus, Kuartil ikut bertambah b), namun tidak mengubah ukuran penyebaran (Range, IQR, Simpangan Baku, Varians). Pengalian konstanta a mengubah SD menjadi |a|·SD(X) dan Varians menjadi a²·Var(X).",
       },
       {
-        heading: "Bentuk Kemencengan (Skewness)",
+        heading: "3. Kemencengan Distribusi (Skewness)",
         detail:
-          "Menceng kanan (positif): Modus < Median < Mean. Simetris: Mean = Median = Modus. Menceng kiri (negatif): Mean < Median < Modus.",
+          "Menceng kanan (positif, misal distribusi pendapatan): Modus < Median < Mean. Simetris: Mean = Median = Modus. Menceng kiri (negatif): Mean < Median < Modus.",
       },
       {
-        heading: "Angka Indeks Harga",
+        heading: "4. Angka Indeks Harga Tertimbang",
         detail:
-          "Laspeyres memakai bobot kuantitas tahun dasar (Q₀); Paasche memakai kuantitas tahun berjalan (Qₜ); Fisher Ideal = √(Laspeyres × Paasche).",
+          "Indeks Laspeyres menggunakan kuantitas tahun dasar (Q₀) sebagai bobot (cenderung bias ke atas saat harga naik); Indeks Paasche menggunakan kuantitas tahun berjalan (Qₜ); Indeks Fisher Ideal = √(Laspeyres × Paasche).",
       },
     ],
+    formulas: [
+      {
+        name: "Varians Sampel (s²)",
+        formula: "s² = Σ(xᵢ − x̄)² / (n − 1)",
+        note: "Pembagi (n − 1) agar tak bias; varians populasi memakai pembagi N.",
+      },
+      {
+        name: "Koefisien Variasi (CV)",
+        formula: "CV = (s / x̄) × 100%",
+        note: "Membandingkan keragaman dua variabel dengan satuan atau skala berbeda.",
+      },
+      {
+        name: "Median Data Berkelompok",
+        formula: "Me = b + [((n/2 − F) / fₘ) × p]",
+        note: "b = tepi bawah kelas median, F = frek. kumulatif sebelumnya, p = panjang kelas.",
+      },
+      {
+        name: "Pagar Pencilan Tukey",
+        formula: "Batas Bawah = Q₁ − 1,5·IQR | Batas Atas = Q₃ + 1,5·IQR",
+        note: "IQR = Q₃ − Q₁; Simpangan Kuartil (Qd) = (Q₃ − Q₁) / 2.",
+      },
+      {
+        name: "Rata-rata Ukur & Harmonik",
+        formula: "G = √(a·b) | H = 2ab / (a + b)",
+        note: "G dipakai untuk laju pertumbuhan/rasio indeks; H untuk rata-rata laju/kecepatan.",
+      },
+    ],
+    comparisonTable: {
+      title: "Perbandingan Cepat Skala Pengukuran (NOIR)",
+      headers: ["Skala", "Urutan", "Jarak Sama", "Nol Mutlak", "Contoh Variabel"],
+      rows: [
+        ["Nominal", "Tidak", "Tidak", "Tidak", "Jenis kelamin, kode wilayah, agama"],
+        ["Ordinal", "Ya", "Tidak", "Tidak", "Pendidikan (SD/SMP/SMA), tingkat kepuasan"],
+        ["Interval", "Ya", "Ya", "Tidak", "Suhu (°C / °F), skor IQ, tahun"],
+        ["Rasio", "Ya", "Ya", "Ya", "Pengeluaran, jumlah penduduk, luas panen"],
+      ],
+    },
+    workedExample: {
+      problem:
+        "Diketahui data X memiliki rata-rata 10 dan simpangan baku 3. Hitung rata-rata dan varians dari Y = 2X + 5.",
+      steps: [
+        "Mean(Y) = 2 × Mean(X) + 5 = 2(10) + 5 = 25.",
+        "Penambahan +5 tidak memengaruhi simpangan baku, hanya faktor kali 2: SD(Y) = |2| × 3 = 6.",
+        "Varians(Y) = SD(Y)² = 6² = 36.",
+      ],
+      answer: "Rata-rata Y = 25 dan Varians Y = 36.",
+    },
     quickTraps: [
       "Jangan tertukar antara varians populasi (pembagi N) dengan varians sampel (pembagi n − 1).",
-      "Koefisien Variasi (CV = s / x̄ × 100%) dipakai membandingkan sebaran dua data yang satuannya berbeda.",
+      "Jika semua data ditambah konstanta k, simpangan baku dan varians tetap sama (tidak ikut bertambah k).",
     ],
   },
   {
     category: "probabilitas",
-    title: "Probabilitas, Bayes & Distribusi Peluang",
+    title: "Probabilitas, Teorema Bayes, Distribusi & Teorema Limit Pusat",
     summary:
-      "Soal CAT sering menguji distribusi diskrit (Binomial, Poisson, Hipergeometrik), Normal baku Z, serta Teorema Bayes sederhana.",
+      "Mencakup hukum peluang, Bayes, sifat PDF kontinu, distribusi diskrit utama (Binomial, Poisson, Hipergeometrik), transformasi Z Normal, hingga distribusi sampling rata-rata.",
     keyPoints: [
       {
-        heading: "Teorema Bayes & Kejadian Bebas",
+        heading: "1. Kejadian Saling Bebas vs Saling Lepas",
         detail:
-          "Jika A dan B saling bebas: P(A ∩ B) = P(A)·P(B), dan P(A ∪ B) = P(A) + P(B) − P(A ∩ B). Jika saling lepas (mutually exclusive): P(A ∩ B) = 0.",
+          "Saling bebas (independen): P(A ∩ B) = P(A)·P(B), dan P(A ∪ B) = P(A) + P(B) − P(A ∩ B). Saling lepas (mutually exclusive): A dan B tak mungkin terjadi bersamaan sehingga P(A ∩ B) = 0.",
       },
       {
-        heading: "Distribusi Diskrit Kunci",
+        heading: "2. Teorema Bayes & Peluang Komplemen",
         detail:
-          "Binomial(n, p): E(X) = np, Var(X) = np(1−p) [pengambilan dengan pengembalian]. Hipergeometrik [tanpa pengembalian]. Poisson(λ): E(X) = Var(X) = λ [kejadian langka per interval].",
+          "Bayes: P(Aᵢ | B) = P(B | Aᵢ)·P(Aᵢ) / Σ P(B | Aⱼ)·P(Aⱼ). Untuk soal 'minimal 1 sukses' pada percobaan independen, jauh lebih cepat memakai komplemen: 1 − P(semuanya gagal).",
       },
       {
-        heading: "Aljabar Ekspektasi & Varians",
+        heading: "3. Sifat PDF Kontinu & Teorema Limit Pusat",
         detail:
-          "Untuk X, Y independen: E(aX ± bY) = aE(X) ± bE(Y), tetapi Var(aX ± bY) = a²Var(X) + b²Var(Y) — tanda minus tetap menjadi plus pada varians!",
-      },
-      {
-        heading: "Transformasi Z Normal Baku",
-        detail:
-          "Z = (X − μ) / σ. Jika yang ditanya adalah rata-rata sampel X̄ berukuran n, gunakan simpangan baku X̄: Z = (X̄ − μ) / (σ / √n).",
+          "Fungsi padat peluang kontinu f(x) harus memenuhi f(x) ≥ 0 dan ∫ f(x) dx = 1 (peluang tepat satu titik P(X = c) selalu 0). Menurut Central Limit Theorem (CLT), untuk n besar, rata-rata sampel X̄ mendekati Normal(μ, σ²/n).",
       },
     ],
+    formulas: [
+      {
+        name: "Distribusi Binomial(n, p)",
+        formula: "P(X = k) = C(n, k)·pᵏ·(1 − p)ⁿ⁻ᵏ | Mean = np | Var = np(1 − p)",
+        note: "Untuk n percobaan independen atau pengambilan DENGAN pengembalian.",
+      },
+      {
+        name: "Distribusi Poisson(λ)",
+        formula: "P(X = k) = (λᵏ · e⁻λ) / k! | Mean = λ | Var = λ",
+        note: "Ciri khas: nilai harapan dan varians keduanya sama dengan λ.",
+      },
+      {
+        name: "Aljabar Ekspektasi & Varians",
+        formula: "Var(aX ± bY) = a²Var(X) + b²Var(Y)",
+        note: "Berlaku bila X dan Y independen (tanda minus tetap menjadi plus).",
+      },
+      {
+        name: "Z-Score Individu vs Rata-rata Sampel",
+        formula: "Z = (X − μ) / σ  |  Z_sampel = (X̄ − μ) / (σ / √n)",
+        note: "Perhatikan apakah soal menanyakan 1 individu atau rata-rata dari n sampel.",
+      },
+    ],
+    comparisonTable: {
+      title: "Kapan Memilih Distribusi Diskrit?",
+      headers: ["Distribusi", "Ciri Khas Kejadian", "Mean", "Varians"],
+      rows: [
+        ["Binomial", "n percobaan tetap, peluang p konstan (dengan pengembalian)", "np", "np(1 − p)"],
+        ["Hipergeometrik", "Populasi terbatas N, pengambilan TANPA pengembalian", "n(K/N)", "n(K/N)(1 − K/N)(N−n)/(N−1)"],
+        ["Poisson", "Banyak kejadian langka per satuan waktu/luas", "λ", "λ"],
+        ["Geometrik", "Banyak percobaan hingga sukses pertama terjadi", "1/p", "(1 − p)/p²"],
+      ],
+    },
+    workedExample: {
+      problem:
+        "Mesin 1 memasok 60% produksi (cacat 2%) dan Mesin 2 memasok 40% (cacat 3%). Diambil 1 barang cacat, berapa peluang berasal dari Mesin 1?",
+      steps: [
+        "P(Cacat ∩ M1) = 0,60 × 0,02 = 0,012.",
+        "P(Cacat ∩ M2) = 0,40 × 0,03 = 0,012.",
+        "Total P(Cacat) = 0,012 + 0,012 = 0,024 → P(M1 | Cacat) = 0,012 / 0,024 = 0,50.",
+      ],
+      answer: "Peluang berasal dari Mesin 1 adalah 0,50 (50%).",
+    },
     quickTraps: [
-      "Var(X − Y) = Var(X) + Var(Y) bila X, Y independen — BUKAN dikurang!",
-      "Sifat PDF kontinu f(x): luas total ∫ f(x) dx = 1 dan P(X = c) tepat satu titik selalu bernilai 0.",
+      "Var(3X − 2Y) = 9·Var(X) + 4·Var(Y), BUKAN dikurang!",
+      "Pengambilan sampel dari populasi kecil tanpa pengembalian memakai Hipergeometrik, bukan Binomial.",
     ],
   },
   {
     category: "inferensial",
-    title: "Uji Hipotesis, ANOVA & Regresi OLS",
+    title: "Inferensial, ANOVA, Regresi, Rancangan Percobaan & Deret Waktu",
     summary:
-      "Fokus pada interpretasi p-value, penentuan derajat bebas (df), uji klasik OLS, serta padanan non-parametriknya.",
+      "Mencakup uji hipotesis, selang kepercayaan, regresi OLS, non-parametrik, Rancangan Percobaan (RAL, RAK, Faktorial), serta dasar Deret Waktu (Time Series).",
     keyPoints: [
       {
-        heading: "Keputusan Uji Hipotesis",
+        heading: "1. Uji Hipotesis, P-Value & Galat I/II",
         detail:
-          "Tolak H₀ jika p-value ≤ α (atau |statistik hitung| > titik kritis). Galat Tipe I (α) = menolak H₀ yang benar. Galat Tipe II (β) = gagal menolak H₀ yang salah. Power = 1 − β.",
+          "Tolak H₀ jika p-value ≤ α. Galat Tipe I (α) = menolak H₀ padahal benar; Galat Tipe II (β) = gagal menolak H₀ padahal salah; Kuasa uji (Power) = 1 − β.",
       },
       {
-        heading: "Derajat Bebas (df) Populer",
+        heading: "2. Diagnostik Asumsi Klasik OLS",
         detail:
-          "Uji t 1 sampel: n−1. Uji t 2 sampel ragam sama: n₁ + n₂ − 2. Chi-square kontingensi r×c: (r−1)(c−1). ANOVA k kelompok, total N: df_between = k−1, df_within = N−k.",
+          "Multikolinearitas (korelasi antar-prediktor tinggi → VIF > 10 / Tolerance < 0,1); Heteroskedastisitas (ragam galat tidak konstan → uji Glejser / Breusch-Pagan); Autokorelasi (korelasi galat antar-waktu → uji Durbin-Watson; DW ≈ 2 berarti bebas autokorelasi, mendekati 0 positif, mendekati 4 negatif).",
       },
       {
-        heading: "Regresi & Diagnostik Asumsi OLS",
+        heading: "3. Rancangan Percobaan (RAL vs RAK)",
         detail:
-          "R² = r² menunjukkan proporsi variasi Y yang dijelaskan model. Multikolinearitas dicek via VIF (>10 bermasalah); Heteroskedastisitas via Glejser/Breusch-Pagan; Autokorelasi via Durbin-Watson.",
+          "RAL (Rancangan Acak Lengkap / CRD) dipakai bila unit percobaan homogen dan hanya ada 1 faktor perlakuan (df galat = N − p). RAK (Rancangan Acak Kelompok / RCBD) dipakai bila unit heterogen dalam 1 arah sehingga dikelompokkan dalam k blok (df perlakuan = p − 1, df kelompok = k − 1, df galat = (p − 1)(k − 1)). Rancangan Faktorial menguji efek utama dan interaksi ≥ 2 faktor sekaligus.",
       },
       {
-        heading: "Padanan Uji Non-Parametrik",
+        heading: "4. Deret Waktu (Time Series)",
         detail:
-          "2 sampel independen → Mann-Whitney U. 2 sampel berpasangan → Wilcoxon Signed-Rank. >2 sampel independen → Kruskal-Wallis. >2 sampel berpasangan → Friedman.",
+          "Terdiri atas 4 komponen: Tren (arah jangka panjang), Musiman/Seasonal (fluktuasi berulang dalam ≤ 1 tahun, misal Ramadan/panen), Siklis/Cyclical (gelombang multi-tahun), dan Acak/Irregular. Peramalan sederhana memakai Moving Average (rata-rata k periode terakhir) atau Exponential Smoothing.",
       },
     ],
+    formulas: [
+      {
+        name: "Statistik Uji Z & Selang Kepercayaan",
+        formula: "Z = (x̄ − μ₀) / (σ / √n)  |  CI = x̄ ± z_(α/2) · (σ / √n)",
+        note: "Memperkecil MOE menjadi 1/2 kali menuntut ukuran sampel n menjadi 4× lipat.",
+      },
+      {
+        name: "Derajat Bebas (df) Populer",
+        formula: "t 2-sampel: n₁+n₂−2 | Chi-Sq: (r−1)(c−1) | ANOVA: k−1 & N−k",
+        note: "Pada regresi sederhana, uji t slope: t = b₁ / SE(b₁) dan R² = r².",
+      },
+      {
+        name: "Derajat Bebas RAK (p perlakuan, k blok)",
+        formula: "df_P = p − 1  |  df_Blok = k − 1  |  df_Galat = (p − 1)(k − 1)",
+        note: "Total df = p·k − 1 = df_P + df_Blok + df_Galat.",
+      },
+    ],
+    comparisonTable: {
+      title: "Padanan Uji Parametrik vs Non-Parametrik",
+      headers: ["Desain Perbandingan", "Uji Parametrik (Normal)", "Uji Non-Parametrik"],
+      rows: [
+        ["2 Kelompok Independen", "Independent t-test", "Mann-Whitney U"],
+        ["2 Kelompok Berpasangan", "Paired t-test", "Wilcoxon Signed-Rank"],
+        ["> 2 Kelompok Independen", "One-Way ANOVA", "Kruskal-Wallis"],
+        ["> 2 Kelompok Berpasangan / Blok", "Repeated Measures / RAK", "Friedman"],
+        ["Korelasi 2 Variabel", "Pearson r", "Spearman ρ / Kendall τ"],
+      ],
+    },
+    workedExample: {
+      problem:
+        "Diketahui korelasi Pearson r = −0,80 dan pada RAK ada 4 perlakuan dengan 5 kelompok blok. Berapa R² dan df galat RAK?",
+      steps: [
+        "Koefisien determinasi R² = r² = (−0,80)² = 0,64 (64%).",
+        "df galat RAK = (p − 1)(k − 1) = (4 − 1)(5 − 1) = 3 × 4 = 12.",
+      ],
+      answer: "R² = 0,64 (64%) dan df galat RAK = 12.",
+    },
     quickTraps: [
-      "Memperkecil Margin of Error menjadi 1/2-nya menuntut ukuran sampel n menjadi 4× lipat (karena MOE ∝ 1/√n).",
-      "Korelasi negatif kuat (misal r = −0,85) tetap menghasilkan R² tinggi (0,7225).",
+      "Nilai Durbin-Watson (DW) yang ideal bebas autokorelasi adalah mendekati 2, bukan 0.",
+      "Musiman (Seasonal) periodenya berulang dalam 1 tahun; fluktuasi ekonomi multi-tahun masuk komponen Siklis.",
     ],
   },
   {
     category: "sampling",
-    title: "Desain Survei & Teknik Sampling BPS",
+    title: "Desain Survei, Teknik Sampling BPS & Penentuan Ukuran Sampel",
     summary:
-      "Materi inti metodologi survei BPS: perbedaan sampling probabilitas vs non-probabilitas, rumus Slovin/proporsi, serta konsep sampling error vs non-sampling error.",
+      "Materi metodologi inti survei BPS: sampling probabilitas vs non-probabilitas, Slovin, PPS & Blok Sensus, FPC, Alokasi Neyman, penimbang (weighting), serta error survei.",
     keyPoints: [
       {
-        heading: "Sampling Probabilitas (Resmi untuk Inferensi)",
+        heading: "1. Sampling Probabilitas vs Non-Probabilitas",
         detail:
-          "Simple Random Sampling (SRS — butuh kerangka sampel lengkap), Stratified Sampling (populasi heterogen dibagi strata homogen), Cluster Sampling (populasi luas dibagi klaster wilayah/blok sensus, lalu ambil acak klaster), Systematic Sampling (interval k = N/n).",
+          "Inferensi resmi wajib memakai probability sampling (SRS, Stratified, Cluster, Systematic, Multistage/PPS) karena peluang terpilih πᵢ > 0 dan diketahui. Non-probability (Purposive, Quota, Convenience, Snowball untuk populasi tersembunyi/tanpa kerangka sampel) tidak sah untuk estimasi parameter secara ketat.",
       },
       {
-        heading: "Sampling Error vs Non-Sampling Error",
+        heading: "2. PPS, Blok Sensus (PSU) & Penimbang (Weight)",
         detail:
-          "Sampling error muncul karena hanya meneliti sampel bukan sensus (bisa diperkecil dengan memperbesar n). Non-sampling error muncul di sensus maupun survei (kesalahan kuesioner, responden berbohong, non-respons, salah input).",
+          "Survei BPS (Susenas/Sakernas) memakai multistage sampling: tahap pertama memilih Blok Sensus (BS) sebagai Primary Sampling Unit (PSU) memakai Probability Proportional to Size (PPS) sesuai muatan rumah tangga. Penimbang dasar wᵢ = 1 / πᵢ dan perlu disesuaikan jika terjadi non-respons.",
       },
       {
-        heading: "Alokasi Neyman / Proporsional & Weighting",
+        heading: "3. Kesalahan Kerangka & Kualitas Data",
         detail:
-          "Penimbang (weight) = kebalikan dari peluang terpilih (1 / πᵢ) agar estimasi populasi tidak bias saat probabilitas pemilihan antar-unit berbeda.",
-      },
-      {
-        heading: "Design Effect (Deff)",
-        detail:
-          "Rasio varians desain kompleks (misal cluster/multistage) dibanding SRS dengan ukuran sampel sama. Deff > 1 berarti butuh sampel n_efektif = n_SRS × Deff.",
+          "Sampling error muncul karena meneliti sampel (nol pada sensus). Non-sampling error terjadi di sensus maupun survei (kesalahan kuesioner, interviewer effect, non-respons). Kerangka sampel yang tak mencatat unit baru memicu undercoverage; unit di luar sasaran yang tercatat memicu overcoverage.",
       },
     ],
+    formulas: [
+      {
+        name: "Rumus Slovin",
+        formula: "n = N / (1 + N·e²)",
+        note: "N = ukuran populasi, e = batas toleransi kesalahan (misal 0,05).",
+      },
+      {
+        name: "Ukuran Sampel Proporsi Maksimum",
+        formula: "n₀ = z² · p(1 − p) / e²   (pakai p = 0,5 jika belum diketahui)",
+        note: "p = 0,5 memaksimumkan p(1 − p) = 0,25 sehingga n paling aman. Jika respons rate r, n_tarik = n / r.",
+      },
+      {
+        name: "Faktor Koreksi Populasi Terhingga (FPC)",
+        formula: "Var(x̄) = [(N − n) / (N − 1)] · (S² / n)",
+        note: "Digunakan pada SRS tanpa pengembalian bila fraksi sampling f = n/N > 5%.",
+      },
+      {
+        name: "Alokasi Strata & Design Effect",
+        formula: "Proporsional: nₕ = (Nₕ/N)·n | Neyman: nₕ ∝ Nₕ·Sₕ | n_klaster = n_SRS × Deff",
+        note: "Design weight wᵢ = 1 / πᵢ.",
+      },
+    ],
+    comparisonTable: {
+      title: "Stratified Sampling vs Cluster Sampling",
+      headers: ["Aspek", "Stratified Sampling", "Cluster Sampling"],
+      rows: [
+        ["Karakter Internal Kelompok", "Di dalam strata HOMOGEN", "Di dalam klaster HETEROGEN"],
+        ["Karakter Antar-Kelompok", "Antar-strata HETEROGEN", "Antar-klaster HOMOGEN"],
+        ["Pemilihan Kelompok", "SEMUA strata diambil sampelnya", "Hanya SEBAGIAN klaster dipilih acak"],
+        ["Tujuan Utama", "Meningkatkan presisi (memperkecil varians)", "Efisiensi biaya & cakupan wilayah luas"],
+      ],
+    },
+    workedExample: {
+      problem:
+        "Populasi N = 10.000 dengan e = 5%, lalu perkiraan response rate lapangan adalah 90%. Berapa sampel Slovin awal dan sampel yang harus dikunjungi?",
+      steps: [
+        "Slovin: n = 10.000 / (1 + 10.000 × 0,05²) = 10.000 / 26 ≈ 384,62 → 385 unit.",
+        "Penyesuaian non-respons (response rate 0,9): 385 / 0,9 ≈ 428 unit.",
+      ],
+      answer: "Slovin awal = 385; disesuaikan non-respons 90% = 428 unit.",
+    },
     quickTraps: [
-      "Sensus tetap memiliki non-sampling error, walaupun sampling error-nya 0!",
-      "Stratified meningkatkan presisi bila antar-strata heterogen dan di dalam strata homogen; Cluster kebalikannya (di dalam klaster heterogen, antar-klaster homogen).",
+      "Sensus memiliki sampling error = 0, tetapi TETAP berisiko mengalami non-sampling error!",
+      "Pada PPS, Blok Sensus yang muatan rumah tangganya lebih besar memiliki peluang terpilih lebih besar di tahap pertama.",
     ],
   },
   {
     category: "gsbpm",
-    title: "8 Fase GSBPM & Siklus Pengolahan Data BPS",
+    title: "8 Fase GSBPM, Moda Pendataan & Pengolahan Data BPS",
     summary:
-      "Standar internasional proses bisnis statistik (Generic Statistical Business Process Model) yang dipakai BPS — wajib hafal urutan 8 fasenya!",
+      "Standar proses bisnis statistik internasional (Generic Statistical Business Process Model) beserta moda pengumpulan data dan teknik pengolahan/pengamanan data mikro.",
     keyPoints: [
       {
-        heading: "Urutan Baku 8 Fase GSBPM",
+        heading: "1. Moda Pengumpulan Data (Fase Collect)",
         detail:
-          "1. Specify Needs (Identifikasi kebutuhan) → 2. Design (Perancangan) → 3. Build (Pembangunan sistem/instrumen) → 4. Collect (Pengumpulan data) → 5. Process (Pengolahan) → 6. Analyze (Analisis) → 7. Disseminate (Diseminasi) → 8. Evaluate (Evaluasi).",
+          "PAPI (kuesioner kertas), CAPI (tatap muka memakai tablet/smartphone seperti aplikasi FASIH), CATI (wawancara telepon berbantuan komputer), CAWI (isian web mandiri oleh responden), dan Kompromin (Kompilasi Produk Administrasi dari catatan instansi lain).",
       },
       {
-        heading: "Moda Pengumpulan Data (Fase 4: Collect)",
+        heading: "2. Pengolahan Data (Fase Process): Editing, Coding & Imputasi",
         detail:
-          "PAPI (Paper and Pencil Interviewing — kuesioner kertas), CAPI (Computer-Assisted Personal Interviewing — tatap muka pakai tablet/HP), CATI (via telepon), CAWI (kuesioner web mandiri), dan Kompilasi Produk Administrasi (Kompromin).",
+          "Editing memeriksa konsistensi logis isian (misal balita tercatat bekerja). Coding memberi kode baku klasifikasi: KBLI untuk lapangan usaha/industri dan KBJI untuk jenis pekerjaan/okupasi. Hot-deck imputation mengisi item missing value memakai data responden donor lain yang karakteristiknya mirip.",
       },
       {
-        heading: "Tahap Process (Fase 5)",
+        heading: "3. Analisis & Pengamanan Data (Analyze & Disseminate)",
         detail:
-          "Editing (cek konsistensi logis isian), Coding (pemberian kode klasifikasi misal KBLI/KBJI), Entry/Capture, Data Cleaning, Imputasi (mengisi missing value), Weighting (penimbang), serta Anonimisasi microdata.",
-      },
-      {
-        heading: "Tahap Analyze & Disseminate (Fase 6–7)",
-        detail:
-          "Validasi output terhadap referensi makro, pengendalian pengungkapan statistik (disclosure control agar individu responden tak terlacak), rilis BRS/publikasi, dan pengelolaan umpan balik pengguna.",
+          "Statistical Disclosure Control (SDC) dilakukan pada fase Analyze agar identitas individu/perusahaan tidak terlacak dari tabel rinci atau microdata. Fase Disseminate merilis BRS, tabel dinamis, serta melayani konsultasi pengguna; fase Evaluate mengumpulkan masukan seluruh fase untuk siklus berikutnya.",
       },
     ],
+    comparisonTable: {
+      title: "Ringkasan 8 Fase Baku GSBPM",
+      headers: ["No", "Fase GSBPM", "Fokus Aktivitas Utama"],
+      rows: [
+        ["1", "Specify Needs", "Identifikasi kebutuhan pengguna & cek ketersediaan data eksisting"],
+        ["2", "Design", "Merancang output, definisi variabel, metodologi sampling & alur pengolahan"],
+        ["3", "Build", "Membangun aplikasi/kuesioner digital & melakukan uji coba instrumen"],
+        ["4", "Collect", "Menyiapkan kerangka sampel & pencacahan lapangan (PAPI/CAPI/CATI/CAWI)"],
+        ["5", "Process", "Entri data, editing, coding (KBLI/KBJI), imputasi, cleaning & weighting"],
+        ["6", "Analyze", "Validasi output, interpretasi hasil & Statistical Disclosure Control (SDC)"],
+        ["7", "Disseminate", "Rilis BRS/publikasi, pembaruan tabel dinamis & layanan pengguna data"],
+        ["8", "Evaluate", "Evaluasi menyeluruh tiap fase & rencana perbaikan siklus berikutnya"],
+      ],
+    },
     quickTraps: [
-      "Uji coba kuesioner / pembangunan aplikasi FASIH masuk fase Build (fase 3), bukan Design (fase 2) ataupun Collect (fase 4).",
-      "Imputasi data hilang dan pemberian penimbang (weighting) masuk fase Process (fase 5), bukan Analyze.",
+      "Uji coba instrumen/aplikasi masuk fase Build (3), bukan Design (2) ataupun Collect (4).",
+      "Imputasi missing value dan penghitungan penimbang (weighting) masuk fase Process (5), bukan Analyze (6).",
     ],
   },
   {
     category: "regulasi-indikator",
-    title: "UU 16/1997, Satu Data Indonesia, SIRuSa & Indikator BPS",
+    title: "UU 16/1997, Satu Data Indonesia, Survei Inti & Indikator BPS",
     summary:
-      "Kombinasi regulasi kelembagaan BPS dan definisi resmi indikator sosial-ekonomi yang paling sering muncul di SKB Statistisi.",
+      "Landasan hukum penyelenggaraan statistik Indonesia, tata kelola SDI & SIRuSa/Romantik, daftar sensus & survei inti BPS, serta definisi indikator makro utama.",
     keyPoints: [
       {
-        heading: "UU No. 16 Tahun 1997 tentang Statistik",
+        heading: "1. UU No. 16 Tahun 1997 tentang Statistik",
         detail:
-          "3 jenis statistik: Statistik Dasar (oleh BPS, luas/lintas sektor), Statistik Sektoral (oleh instansi pemerintah sesuai tugasnya), Statistik Khusus (oleh masyarakat/swasta/perorangan). Pasal 21 menjamin kerahasiaan keterangan individu responden.",
+          "Membedakan 3 jenis statistik: Statistik Dasar (BPS), Statistik Sektoral (kementerian/dinas), dan Statistik Khusus (swasta/masyarakat). Pasal 8 menetapkan 3 sensus minimal 10 tahun sekali: Sensus Penduduk (tahun berakhiran 0), Pertanian (3), Ekonomi (6). Pasal 21 menjamin kerahasiaan data individu responden.",
       },
       {
-        heading: "Perpres No. 39 Tahun 2019 tentang Satu Data Indonesia (SDI)",
+        heading: "2. Satu Data Indonesia (Perpres 39/2019), SIRuSa & Romantik",
         detail:
-          "4 prinsip SDI: Standar Data, Metadata (kegiatan, variabel, indikator), Interoperabilitas Data, dan Kode Referensi/Data Induk. BPS berperan sebagai Pembina Data Statistik.",
+          "4 prinsip SDI: Standar Data, Metadata (Kegiatan, Variabel, Indikator), Interoperabilitas, serta Kode Referensi/Data Induk. BPS adalah Pembina Data Statistik. SIRuSa menghimpun metadata/standar konsep resmi; Romantik adalah layanan rekomendasi kegiatan survei statistik sektoral bagi instansi pemerintah.",
       },
       {
-        heading: "SIRuSa & Romantik",
+        heading: "3. Kemiskinan, Ketenagakerjaan & Ketimpangan",
         detail:
-          "SIRuSa (Sistem Rujukan Informasi Statistik) adalah portal rujukan metadata kegiatan, variabel, dan indikator statistik. Romantik adalah layanan rekomendasi penyelenggaraan survei statistik sektoral oleh instansi pemerintah.",
+          "Kemiskinan BPS memakai Basic Needs Approach (rata-rata pengeluaran per kapita di bawah Garis Kemiskinan makanan 2.100 kkal + non-makanan; P₀ = persentase miskin, P₁ = kedalaman kemiskinan, P₂ = keparahan). TPT = (Pengangguran Terbuka / Angkatan Kerja) × 100%. Rasio Gini: 0 (merata sempurna) s.d. 1 (ketimpangan sempurna).",
       },
       {
-        heading: "Indikator Utama BPS",
+        heading: "4. PDB/PDRB, Inflasi & IPM",
         detail:
-          "Kemiskinan BPS diukur berbasis pendekatan kebutuhan dasar (Basic Needs Approach / pengeluaran per kapita di bawah Garis Kemiskinan makanan + non-makanan). TPT = (Pengangguran Terbuka / Angkatan Kerja) × 100%. IPM = 3 dimensi (Umur panjang/kesehatan, Pengetahuan, Standar hidup layak/pengeluaran per kapita riil). Rasio Gini 0 (merata sempurna) s.d. 1 (ketimpangan sempurna).",
+          "PDB ADHB (harga berlaku) dipakai melihat nilai nominal & struktur/kontribusi sektor; PDB ADHK (harga konstan) dipakai mengukur laju pertumbuhan ekonomi riil. Inflasi mtm = [(IHK_t − IHK_{t-1}) / IHK_{t-1}] × 100%. IPM memuat 3 dimensi: Umur panjang/sehat, Pengetahuan (HLS & RLS), serta Standar hidup layak.",
       },
     ],
+    comparisonTable: {
+      title: "Survei & Pendataan Utama BPS",
+      headers: ["Nama Kegiatan", "Fokus Utama Data", "Indikator Kunci yang Dihasilkan"],
+      rows: [
+        ["SUSENAS", "Sosial ekonomi & konsumsi rumah tangga", "Angka kemiskinan (P₀, P₁, P₂), Rasio Gini, pendidikan/kesehatan"],
+        ["SAKERNAS", "Ketenagakerjaan (usia 15 tahun ke atas)", "TPT, TPAK, status pekerjaan formal/informal"],
+        ["PODES", "Potensi wilayah setingkat desa/kelurahan", "Infrastruktur desa, fasilitas pendidikan/kesehatan, IDM/IGD"],
+        ["SUPAS", "Demografi antar-sensus penduduk", "Proyeksi penduduk, fertilitas, mortalitas & migrasi"],
+      ],
+    },
+    workedExample: {
+      problem:
+        "Penduduk usia ≥15 tahun: Bekerja = 95 juta, Pengangguran Terbuka = 5 juta, Bukan Angkatan Kerja = 40 juta. Hitung TPT!",
+      steps: [
+        "Angkatan Kerja = Bekerja + Pengangguran Terbuka = 95 + 5 = 100 juta (Bukan Angkatan Kerja tidak ikut di penyebut).",
+        "TPT = (5 / 100) × 100% = 5,00%.",
+      ],
+      answer: "Tingkat Pengangguran Terbuka (TPT) = 5,00%.",
+    },
     quickTraps: [
-      "Survei instansi dinas daerah atau kementerian (Statistik Sektoral) wajib mendapat rekomendasi BPS (melalui Romantik), bukan izin komersial.",
-      "Dalam ketenagakerjaan Sakernas, penduduk usia kerja adalah penduduk berumur 15 tahun ke atas; yang masih sekolah/mengurus rumah tangga masuk 'Bukan Angkatan Kerja'.",
+      "Survei instansi pemerintah (Statistik Sektoral) wajib melapor untuk memperoleh rekomendasi BPS via Romantik.",
+      "Untuk menghitung pertumbuhan ekonomi riil pakai PDB ADHK, sedangkan untuk persentase pangsa sektor ekonomi pakai PDB ADHB.",
     ],
   },
 ];

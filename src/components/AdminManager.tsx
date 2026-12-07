@@ -256,116 +256,122 @@ export function AdminManager({
       )}
 
       <div className="grid gap-6 lg:grid-cols-12">
-        <form
-          onSubmit={handleAddSingle}
-          className="lg:col-span-5 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm space-y-3.5 h-fit"
-        >
-          <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-            <PlusCircle className="w-4 h-4 text-sky-900" />
-            Tambah Soal Baru
-          </h3>
-
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="block text-xs font-semibold text-slate-600 mb-1">
-                Kategori
-              </label>
-              <select
-                value={category}
-                onChange={(e) => setCategory(e.target.value as QuestionCategory)}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium bg-white"
-              >
-                {CATEGORIES.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.shortLabel}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-slate-600 mb-1">
-                Kesulitan
-              </label>
-              <select
-                value={difficulty}
-                onChange={(e) => setDifficulty(e.target.value as Difficulty)}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium bg-white"
-              >
-                <option value="mudah">Mudah</option>
-                <option value="sedang">Sedang</option>
-                <option value="sulit">Sulit</option>
-              </select>
-            </div>
-          </div>
-
-          <input
-            type="text"
-            placeholder="Subtopik (misal: Metode Sampling)"
-            value={subtopic}
-            onChange={(e) => setSubtopic(e.target.value)}
-            className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
-          />
-
-          <textarea
-            rows={3}
-            placeholder="Tulis pertanyaan..."
-            value={questionText}
-            onChange={(e) => setQuestionText(e.target.value)}
-            className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
-          />
-
-          <div className="space-y-2">
-            {["A", "B", "C", "D", "E"].map((letter, idx) => (
-              <div key={letter} className="flex items-center gap-2">
-                <input
-                  type="radio"
-                  name="correctIdx"
-                  checked={correctIndex === idx}
-                  onChange={() => setCorrectIndex(idx as 0 | 1 | 2 | 3 | 4)}
-                  title={`Kunci jawaban ${letter}`}
-                />
-                <span className="text-xs font-bold w-4">{letter}.</span>
-                <input
-                  type="text"
-                  placeholder={`Opsi ${letter}`}
-                  value={options[idx]}
-                  onChange={(e) => {
-                    const next = [...options] as Question["options"];
-                    next[idx] = e.target.value;
-                    setOptions(next);
-                  }}
-                  className="flex-1 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
-                />
-              </div>
-            ))}
-          </div>
-
-          <textarea
-            rows={2}
-            placeholder="Pembahasan jawaban..."
-            value={explanation}
-            onChange={(e) => setExplanation(e.target.value)}
-            className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
-          />
-
-          <input
-            type="text"
-            placeholder="Referensi (opsional)"
-            value={reference}
-            onChange={(e) => setReference(e.target.value)}
-            className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"
-          />
-
-          <button
-            type="submit"
-            disabled={busy || locked}
-            className="w-full rounded-xl bg-sky-900 py-2.5 text-sm font-semibold text-white hover:bg-sky-800 disabled:opacity-50"
+        {!locked && (
+          <form
+            onSubmit={handleAddSingle}
+            className="lg:col-span-5 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm space-y-3.5 h-fit"
           >
-            Simpan Soal
-          </button>
-        </form>
+            <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
+              <PlusCircle className="w-4 h-4 text-sky-900" />
+              Tambah Soal Baru
+            </h3>
 
-        <div className="lg:col-span-7 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm">
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block text-xs font-semibold text-slate-600 mb-1">
+                  Kategori
+                </label>
+                <select
+                  value={category}
+                  onChange={(e) => setCategory(e.target.value as QuestionCategory)}
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium bg-white"
+                >
+                  {CATEGORIES.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.shortLabel}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-600 mb-1">
+                  Kesulitan
+                </label>
+                <select
+                  value={difficulty}
+                  onChange={(e) => setDifficulty(e.target.value as Difficulty)}
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium bg-white"
+                >
+                  <option value="mudah">Mudah</option>
+                  <option value="sedang">Sedang</option>
+                  <option value="sulit">Sulit</option>
+                </select>
+              </div>
+            </div>
+
+            <input
+              type="text"
+              placeholder="Subtopik (misal: Metode Sampling)"
+              value={subtopic}
+              onChange={(e) => setSubtopic(e.target.value)}
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+            />
+
+            <textarea
+              rows={3}
+              placeholder="Tulis pertanyaan..."
+              value={questionText}
+              onChange={(e) => setQuestionText(e.target.value)}
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+            />
+
+            <div className="space-y-2">
+              {["A", "B", "C", "D", "E"].map((letter, idx) => (
+                <div key={letter} className="flex items-center gap-2">
+                  <input
+                    type="radio"
+                    name="correctIdx"
+                    checked={correctIndex === idx}
+                    onChange={() => setCorrectIndex(idx as 0 | 1 | 2 | 3 | 4)}
+                    title={`Kunci jawaban ${letter}`}
+                  />
+                  <span className="text-xs font-bold w-4">{letter}.</span>
+                  <input
+                    type="text"
+                    placeholder={`Opsi ${letter}`}
+                    value={options[idx]}
+                    onChange={(e) => {
+                      const next = [...options] as Question["options"];
+                      next[idx] = e.target.value;
+                      setOptions(next);
+                    }}
+                    className="flex-1 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
+                  />
+                </div>
+              ))}
+            </div>
+
+            <textarea
+              rows={2}
+              placeholder="Pembahasan jawaban..."
+              value={explanation}
+              onChange={(e) => setExplanation(e.target.value)}
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+            />
+
+            <input
+              type="text"
+              placeholder="Referensi (opsional)"
+              value={reference}
+              onChange={(e) => setReference(e.target.value)}
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"
+            />
+
+            <button
+              type="submit"
+              disabled={busy}
+              className="w-full rounded-xl bg-sky-900 py-2.5 text-sm font-semibold text-white hover:bg-sky-800 disabled:opacity-50"
+            >
+              Simpan Soal
+            </button>
+          </form>
+        )}
+
+        <div
+          className={`${
+            locked ? "lg:col-span-12" : "lg:col-span-7"
+          } rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm`}
+        >
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <h3 className="text-base font-bold text-slate-900">
               Daftar Soal ({filtered.length})

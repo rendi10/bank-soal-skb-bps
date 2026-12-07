@@ -17,13 +17,22 @@ export function IntegrationCalculator() {
   const skdContribution = skdScale100 * 0.4;
   const skbContribution = skbScale100 * 0.6;
   const totalFinal = skdContribution + skbContribution;
+  const pointPerQuestion = formatSoal === 80 ? "0,75" : "0,60";
 
-  const presets = [
-    { label: "Skala 70 (56/80)", q: 56 },
-    { label: "Skala 75 (60/80)", q: 60 },
-    { label: "Skala 80 (64/80)", q: 64 },
-    { label: "Skala 85 (68/80)", q: 68 },
-  ];
+  const presets =
+    formatSoal === 80
+      ? [
+          { label: "Skala 70 (56/80)", q: 56 },
+          { label: "Skala 75 (60/80)", q: 60 },
+          { label: "Skala 80 (64/80)", q: 64 },
+          { label: "Skala 85 (68/80)", q: 68 },
+        ]
+      : [
+          { label: "Skala 70 (70/100)", q: 70 },
+          { label: "Skala 75 (75/100)", q: 75 },
+          { label: "Skala 80 (80/100)", q: 80 },
+          { label: "Skala 85 (85/100)", q: 85 },
+        ];
 
   return (
     <div className="space-y-6">
@@ -37,7 +46,7 @@ export function IntegrationCalculator() {
               Kalkulator Nilai Akhir Integrasi BPS 2026
             </h2>
             <p className="text-xs text-slate-500">
-              Skema BPS: 40% SKD (maks 550) + 60% SKB CAT BKN (100% CAT tanpa tes tambahan).
+              Skema BPS: 40% SKD (maks 550) + 60% SKB CAT BKN.
             </p>
           </div>
         </div>
@@ -88,7 +97,7 @@ export function IntegrationCalculator() {
                 ))}
               </div>
               <p className="mt-1 text-xs text-slate-500">
-                KepmenPANRB 674/2026: 80 soal bila dominan hitungan, 100 soal bila umum.
+                80 soal bila dominan hitungan, 100 soal bila umum.
               </p>
             </div>
 
@@ -109,20 +118,18 @@ export function IntegrationCalculator() {
               />
             </div>
 
-            {formatSoal === 80 && (
-              <div className="flex flex-wrap gap-1.5">
-                {presets.map((p) => (
-                  <button
-                    key={p.label}
-                    type="button"
-                    onClick={() => setCorrectCount(p.q)}
-                    className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-sky-50 hover:border-sky-300"
-                  >
-                    {p.label}
-                  </button>
-                ))}
-              </div>
-            )}
+            <div className="flex flex-wrap gap-1.5">
+              {presets.map((p) => (
+                <button
+                  key={p.label}
+                  type="button"
+                  onClick={() => setCorrectCount(p.q)}
+                  className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-sky-50 hover:border-sky-300"
+                >
+                  {p.label}
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className="rounded-2xl bg-slate-900 text-white p-6 flex flex-col justify-between">
@@ -154,8 +161,9 @@ export function IntegrationCalculator() {
             </div>
 
             <div className="mt-5 rounded-xl bg-slate-800/90 p-3.5 text-xs text-slate-200 leading-relaxed">
-              Setiap tambahan <strong>1 soal benar (+5 poin)</strong> di format 80 soal
-              langsung menambah <strong>+0,75 poin</strong> di Nilai Akhir Integrasi.
+              Pada format {formatSoal} soal, setiap tambahan{" "}
+              <strong>1 soal benar (+5 poin)</strong> langsung menambah{" "}
+              <strong>+{pointPerQuestion} poin</strong> di Nilai Akhir Integrasi.
             </div>
           </div>
         </div>
