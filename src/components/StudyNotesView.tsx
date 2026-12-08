@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { STUDY_NOTES } from "@/data/studyNotes";
 import type { StudyModule } from "@/data/studyTypes";
@@ -775,17 +776,23 @@ export function StudyNotesView({ onPracticeCategory }: StudyNotesViewProps) {
             <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-xs space-y-6">
               {activeCard ? (
                 <>
-                  <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-slate-500">
                     <span>
                       Kartu Hafalan {safeCardIdx + 1} dari {flashcards.length}
                     </span>
-                    <span>Klik kartu untuk membalik</span>
+                    <Link
+                      href="/hafalan"
+                      className="inline-flex items-center gap-1 rounded-lg bg-amber-50 border border-amber-200 px-2.5 py-1 text-xs font-semibold text-amber-900 hover:bg-amber-100"
+                    >
+                      Mode Santai HP (Semua Bab)
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
                   </div>
 
                   <button
                     type="button"
                     onClick={() => setIsFlipped((prev) => !prev)}
-                    className={`w-full min-h-[240px] rounded-2xl border-2 p-6 sm:p-8 flex flex-col items-center justify-center text-center transition-all ${
+                    className={`w-full min-h-[260px] rounded-2xl border-2 p-6 sm:p-8 flex flex-col items-center justify-center text-center transition-all ${
                       isFlipped
                         ? "bg-indigo-50/60 border-indigo-300"
                         : "bg-slate-50 border-slate-200 hover:border-indigo-200"
@@ -798,20 +805,33 @@ export function StudyNotesView({ onPracticeCategory }: StudyNotesViewProps) {
                           : "bg-slate-200 text-slate-700"
                       }`}
                     >
-                      {isFlipped ? "Jawaban & Konsep Kunci" : "Pertanyaan Uji Ingatan"}
+                      {isFlipped ? "Jawaban & Penjelasan" : "Pertanyaan Uji Ingatan"}
                     </span>
                     <p
                       className={`whitespace-pre-line leading-relaxed max-w-2xl ${
                         isFlipped
-                          ? "text-sm sm:text-base font-medium text-slate-800"
+                          ? "text-sm sm:text-base font-bold text-slate-900"
                           : "text-base sm:text-lg font-bold text-slate-900"
                       }`}
                     >
                       {isFlipped ? activeCard.back : activeCard.front}
                     </p>
+                    {isFlipped && activeCard.formula && (
+                      <div className="mt-4 w-full max-w-xl rounded-xl bg-slate-900 text-white px-3.5 py-2.5 text-left font-mono text-xs sm:text-sm">
+                        {activeCard.formula}
+                      </div>
+                    )}
+                    {isFlipped && activeCard.explanation && (
+                      <div className="mt-3 w-full max-w-xl rounded-xl bg-white border border-indigo-200/80 px-4 py-3 text-left text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        <span className="font-semibold text-indigo-800">
+                          Penjelasan:{" "}
+                        </span>
+                        {activeCard.explanation}
+                      </div>
+                    )}
                     <span className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600">
                       <RotateCw className="w-3.5 h-3.5" />
-                      {isFlipped ? "Kembali ke pertanyaan" : "Tampilkan jawaban"}
+                      {isFlipped ? "Kembali ke pertanyaan" : "Tampilkan jawaban & penjelasan"}
                     </span>
                   </button>
 

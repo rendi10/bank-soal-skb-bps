@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { Bookmark, Clock, Play, RotateCcw } from "lucide-react";
+import { Bookmark, Clock, Layers, Play, RotateCcw } from "lucide-react";
 import { ALL_QUESTIONS } from "@/data/questions";
 import {
   deleteQuestionById,
@@ -232,6 +233,13 @@ export function AppShell() {
                     <Clock className="w-4 h-4" />
                     Latihan 30 Soal
                   </button>
+                  <Link
+                    href="/hafalan"
+                    className="inline-flex items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-4 py-2.5 text-sm font-semibold text-amber-900 hover:bg-amber-100 transition"
+                  >
+                    <Layers className="w-4 h-4" />
+                    Kartu Hafalan
+                  </Link>
                 </div>
               </div>
 

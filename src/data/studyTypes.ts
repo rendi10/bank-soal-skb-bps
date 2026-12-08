@@ -15,6 +15,9 @@ export interface Flashcard {
   id: string;
   front: string;
   back: string;
+  explanation?: string;
+  formula?: string;
+  priority?: boolean;
 }
 
 export interface StudyNote {
