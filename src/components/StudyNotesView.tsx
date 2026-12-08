@@ -17,10 +17,10 @@ import {
   Circle,
   Layers,
   Lightbulb,
-  RotateCw,
   Search,
   Table2,
   X,
+  XCircle,
 } from "lucide-react";
 
 interface StudyNotesViewProps {
@@ -133,7 +133,7 @@ export function StudyNotesView({ onPracticeCategory }: StudyNotesViewProps) {
   const [expandedIds, setExpandedIds] = useState<string[]>(["sd-1"]);
   const [searchQuery, setSearchQuery] = useState("");
   const [flashcardIndex, setFlashcardIndex] = useState(0);
-  const [isFlipped, setIsFlipped] = useState(false);
+  const [selectedChoice, setSelectedChoice] = useState<number | null>(null);
 
   const learnedIds = useSyncExternalStore(
     subscribeLearned,
@@ -199,7 +199,7 @@ export function StudyNotesView({ onPracticeCategory }: StudyNotesViewProps) {
       setExpandedIds([note.modules[0].id]);
     }
     setFlashcardIndex(0);
-    setIsFlipped(false);
+    setSelectedChoice(null);
   };
 
   const toggleModuleExpand = (id: string) => {
@@ -227,7 +227,7 @@ export function StudyNotesView({ onPracticeCategory }: StudyNotesViewProps) {
       prev.includes(moduleId) ? prev : [...prev, moduleId]
     );
     setFlashcardIndex(0);
-    setIsFlipped(false);
+    setSelectedChoice(null);
     setSearchQuery("");
   };
 
@@ -244,7 +244,7 @@ export function StudyNotesView({ onPracticeCategory }: StudyNotesViewProps) {
     setFlashcardIndex(
       (prev) => (prev + delta + flashcards.length) % flashcards.length
     );
-    setIsFlipped(false);
+    setSelectedChoice(null);
   };
 
   const renderCategoryButton = (cat: (typeof CATEGORIES)[number]) => {
@@ -486,7 +486,7 @@ export function StudyNotesView({ onPracticeCategory }: StudyNotesViewProps) {
                   }`}
                 >
                   <Layers className="w-3.5 h-3.5" />
-                  Kartu Hafalan ({activeNote.flashcards.length})
+                  Kuis Hafalan ({activeNote.flashcards.length})
                 </button>
               </div>
 
@@ -772,13 +772,13 @@ export function StudyNotesView({ onPracticeCategory }: StudyNotesViewProps) {
               </div>
             </>
           ) : (
-            /* Interactive Flashcards Mode */
-            <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-xs space-y-6">
+            /* Interactive Multiple-Choice Hafalan Mode */
+            <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-xs space-y-5">
               {activeCard ? (
                 <>
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-slate-500">
                     <span>
-                      Kartu Hafalan {safeCardIdx + 1} dari {flashcards.length}
+                      Soal Hafalan {safeCardIdx + 1} dari {flashcards.length}
                     </span>
                     <Link
                       href="/hafalan"
@@ -789,51 +789,83 @@ export function StudyNotesView({ onPracticeCategory }: StudyNotesViewProps) {
                     </Link>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => setIsFlipped((prev) => !prev)}
-                    className={`w-full min-h-[260px] rounded-2xl border-2 p-6 sm:p-8 flex flex-col items-center justify-center text-center transition-all ${
-                      isFlipped
-                        ? "bg-indigo-50/60 border-indigo-300"
-                        : "bg-slate-50 border-slate-200 hover:border-indigo-200"
-                    }`}
-                  >
-                    <span
-                      className={`text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-4 ${
-                        isFlipped
-                          ? "bg-indigo-600 text-white"
-                          : "bg-slate-200 text-slate-700"
-                      }`}
-                    >
-                      {isFlipped ? "Jawaban & Penjelasan" : "Pertanyaan Uji Ingatan"}
-                    </span>
-                    <p
-                      className={`whitespace-pre-line leading-relaxed max-w-2xl ${
-                        isFlipped
-                          ? "text-sm sm:text-base font-bold text-slate-900"
-                          : "text-base sm:text-lg font-bold text-slate-900"
-                      }`}
-                    >
-                      {isFlipped ? activeCard.back : activeCard.front}
-                    </p>
-                    {isFlipped && activeCard.formula && (
-                      <div className="mt-4 w-full max-w-xl rounded-xl bg-slate-900 text-white px-3.5 py-2.5 text-left font-mono text-xs sm:text-sm">
-                        {activeCard.formula}
+                  <div className="rounded-2xl border border-slate-200 bg-slate-50/50 p-4 sm:p-6 space-y-4">
+                    <h4 className="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+                      {activeCard.front}
+                    </h4>
+
+                    <div className="space-y-2">
+                      {activeCard.options.map((opt, idx) => {
+                        const letters = ["A", "B", "C", "D"] as const;
+                        const isAnswered = selectedChoice !== null;
+                        const isSelected = selectedChoice === idx;
+                        const isCorrect = activeCard.correctIndex === idx;
+
+                        let style =
+                          "bg-white border-slate-200 text-slate-800 hover:bg-slate-50 hover:border-indigo-300";
+                        let badge = "bg-slate-100 text-slate-700";
+
+                        if (isAnswered) {
+                          if (isCorrect) {
+                            style =
+                              "bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold";
+                            badge = "bg-emerald-600 text-white";
+                          } else if (isSelected) {
+                            style =
+                              "bg-rose-50 border-rose-400 text-rose-900";
+                            badge = "bg-rose-600 text-white";
+                          } else {
+                            style =
+                              "bg-white/60 border-slate-200/70 text-slate-400";
+                            badge = "bg-slate-100 text-slate-400";
+                          }
+                        }
+
+                        return (
+                          <button
+                            key={idx}
+                            type="button"
+                            disabled={isAnswered}
+                            onClick={() => setSelectedChoice(idx)}
+                            className={`w-full text-left rounded-xl border px-3.5 py-2.5 flex items-start gap-3 transition ${style}`}
+                          >
+                            <span
+                              className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${badge}`}
+                            >
+                              {letters[idx]}
+                            </span>
+                            <span className="text-xs sm:text-sm leading-relaxed flex-1">
+                              {opt}
+                            </span>
+                            {isAnswered && isCorrect && (
+                              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-1" />
+                            )}
+                            {isAnswered && isSelected && !isCorrect && (
+                              <XCircle className="w-4 h-4 text-rose-600 shrink-0 mt-1" />
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    {selectedChoice !== null && (
+                      <div className="space-y-2.5 pt-1">
+                        {activeCard.formula && (
+                          <div className="rounded-xl bg-slate-900 text-white px-3.5 py-2.5 font-mono text-xs sm:text-sm">
+                            {activeCard.formula}
+                          </div>
+                        )}
+                        {activeCard.explanation && (
+                          <div className="rounded-xl bg-white border border-indigo-200 px-4 py-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            <span className="font-semibold text-indigo-800">
+                              Penjelasan:{" "}
+                            </span>
+                            {activeCard.explanation}
+                          </div>
+                        )}
                       </div>
                     )}
-                    {isFlipped && activeCard.explanation && (
-                      <div className="mt-3 w-full max-w-xl rounded-xl bg-white border border-indigo-200/80 px-4 py-3 text-left text-xs sm:text-sm text-slate-700 leading-relaxed">
-                        <span className="font-semibold text-indigo-800">
-                          Penjelasan:{" "}
-                        </span>
-                        {activeCard.explanation}
-                      </div>
-                    )}
-                    <span className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600">
-                      <RotateCw className="w-3.5 h-3.5" />
-                      {isFlipped ? "Kembali ke pertanyaan" : "Tampilkan jawaban & penjelasan"}
-                    </span>
-                  </button>
+                  </div>
 
                   <div className="flex items-center justify-between gap-4">
                     <button
@@ -850,10 +882,10 @@ export function StudyNotesView({ onPracticeCategory }: StudyNotesViewProps) {
                         <button
                           key={fc.id}
                           type="button"
-                          aria-label={`Pilih kartu ${idx + 1}`}
+                          aria-label={`Pilih soal ${idx + 1}`}
                           onClick={() => {
                             setFlashcardIndex(idx);
-                            setIsFlipped(false);
+                            setSelectedChoice(null);
                           }}
                           className={`h-2 rounded-full transition-all ${
                             idx === safeCardIdx
@@ -876,7 +908,7 @@ export function StudyNotesView({ onPracticeCategory }: StudyNotesViewProps) {
                 </>
               ) : (
                 <p className="text-sm text-slate-500 text-center py-8">
-                  Belum ada kartu hafalan untuk bab ini.
+                  Belum ada soal hafalan untuk bab ini.
                 </p>
               )}
             </div>

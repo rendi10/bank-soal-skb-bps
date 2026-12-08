@@ -14,6 +14,8 @@ export interface StudyModule {
 export interface Flashcard {
   id: string;
   front: string;
+  options: [string, string, string, string];
+  correctIndex: 0 | 1 | 2 | 3;
   back: string;
   explanation?: string;
   formula?: string;
