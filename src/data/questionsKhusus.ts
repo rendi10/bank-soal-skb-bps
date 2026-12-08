@@ -903,4 +903,718 @@ export const QUESTIONS_KHUSUS: Question[] = [
       "Pada ukuran kemiskinan BPS: P₀ (Headcount Index) mengukur persentase penduduk di bawah Garis Kemiskinan; P₁ (Indeks Kedalaman Kemiskinan / Poverty Gap) mengukur rata-rata jarak pengeluaran penduduk miskin dari Garis Kemiskinan; dan P₂ (Indeks Keparahan) mengukur ketimpangan antar-penduduk miskin.",
     reference: "Statistik Kemiskinan BPS",
   },
+  // ================= TAMBAHAN FR SKB & KISI-KISI: SAMPLING (+13 = 30) =================
+  {
+    id: "samp-18",
+    category: "sampling",
+    subtopic: "Penanganan Non-Response Rate Tinggi di Lapangan",
+    difficulty: "sedang",
+    question:
+      "Saat melakukan survei rumah tangga, petugas menghadapi tingkat non-response yang tinggi di suatu klaster elit karena responden sering tidak berada di rumah. Tindakan metodologis paling tepat yang dilakukan statistisi BPS adalah...",
+    options: [
+      "Langsung mengganti sampel dengan rumah tangga tetangga terdekat tanpa prosedur khusus agar kuota penuh",
+      "Mengabaikan seluruh klaster tersebut agar rata-rata tidak bias",
+      "Melakukan kunjungan ulang (revisit/callback) pada jam berbeda, lalu bila tetap non-response melakukan penyesuaian penimbang (non-response weight adjustment)",
+      "Mengisi jawaban responden berdasarkan perkiraan pewawancara",
+      "Menggandakan bobot sampel dari wilayah perdesaan saja",
+    ],
+    correctIndex: 2,
+    explanation:
+      "Penggantian sembarangan (arbitrary substitution) memicu bias seleksi karena responden yang sulit ditemui punya karakteristik berbeda (misal pekerja kantoran berpendapatan tinggi). Prosedur standar adalah revisit maksimal beberapa kali, lalu mengoreksi penimbang untuk unit non-response (w_adj = wᵢ / RR_kelas).",
+    reference: "FR SKB BPS 2024: Penanganan Non-Response",
+  },
+  {
+    id: "samp-19",
+    category: "sampling",
+    subtopic: "Self-Weighting Design pada Survei Dua Tahap",
+    difficulty: "sulit",
+    question:
+      "Dalam survei rumah tangga dua tahap BPS, tahap pertama memilih Blok Sensus (PSU) secara Probability Proportional to Size (PPS) dengan ukuran muatan rumah tangga Mᵢ, dan tahap kedua memilih tepat sejumlah tetap m rumah tangga di setiap Blok Sensus terpilih secara sistematik. Desain ini menghasilkan sifat...",
+    options: [
+      "Non-probability convenience design",
+      "Self-weighting design (setiap rumah tangga memiliki peluang terpilih akhir yang sama)",
+      "Design effect (Deff) wajib bernilai nol",
+      "Sensus penuh tanpa sampling error",
+      "Kerangka sampel ganda otomatis",
+    ],
+    correctIndex: 1,
+    explanation:
+      "Peluang tahap 1 = (a · Mᵢ / M₀) dan peluang tahap 2 = (m / Mᵢ). Ketika dikalikan, Mᵢ saling mencoret sehingga πᵢⱼ = (a · m / M₀) konstan untuk semua rumah tangga — inilah yang disebut Self-Weighting Design.",
+    reference: "Sampling Dua Tahap & PPS",
+  },
+  {
+    id: "samp-20",
+    category: "sampling",
+    subtopic: "Alokasi Proporsional Stratified Sampling",
+    difficulty: "mudah",
+    question:
+      "Sebuah populasi usaha berjumlah N = 1.000 terbagi ke dalam 3 strata: Mikro (N₁ = 600), Kecil (N₂ = 300), dan Menengah-Besar (N₃ = 100). Jika diambil total n = 100 sampel menggunakan Alokasi Proporsional, jumlah sampel untuk masing-masing strata berturut-turut adalah...",
+    options: [
+      "34, 33, 33",
+      "50, 30, 20",
+      "60, 30, 10",
+      "70, 20, 10",
+      "40, 40, 20",
+    ],
+    correctIndex: 2,
+    explanation:
+      "Alokasi proporsional: nₕ = (Nₕ / N) × n. Maka n₁ = (600/1000)×100 = 60; n₂ = (300/1000)×100 = 30; n₃ = (100/1000)×100 = 10.",
+    reference: "Stratified Random Sampling",
+  },
+  {
+    id: "samp-21",
+    category: "sampling",
+    subtopic: "Hitungan Alokasi Neyman (Optimum)",
+    difficulty: "sulit",
+    question:
+      "Terdapat dua strata populasi: Strata A (N₁ = 200, simpangan baku S₁ = 10) dan Strata B (N₂ = 100, simpangan baku S₂ = 40). Jika total sampel yang diambil n = 60 memakai Alokasi Neyman, jumlah sampel untuk Strata B adalah...",
+    options: ["15", "20", "30", "40", "45"],
+    correctIndex: 3,
+    explanation:
+      "Bobot Neyman: N₁·S₁ = 200 × 10 = 2.000; N₂·S₂ = 100 × 40 = 4.000; Total = 6.000. Maka n_B = 60 × (4.000 / 6.000) = 40 sampel (meski populasinya separuh Strata A, keragamannya jauh lebih besar).",
+    reference: "Teori Sampling Neyman",
+  },
+  {
+    id: "samp-22",
+    category: "sampling",
+    subtopic: "Kerangka Sampel Area (Area Frame) vs List Frame",
+    difficulty: "sedang",
+    question:
+      "Dalam pengumpulan data luas panen padi melalui metode Kerangka Sampel Area (KSA), BPS menggunakan segmen petak lahan berbasis koordinat citra satelit alih-alih daftar nama petani (list frame). Keunggulan utama Area Frame pada kasus pertanian adalah...",
+    options: [
+      "Tidak membutuhkan pelatihan pengawas lapangan",
+      "Batas geografis segmen lahan relatif permanen sehingga tahan terhadap perubahan pengelola/pemilik lahan dan tidak mudah kedaluwarsa",
+      "Menghasilkan estimasi tanpa adanya varians sampling",
+      "Dapat dikerjakan sepenuhnya lewat telepon (CATI)",
+      "Menghilangkan kebutuhan koordinat GPS sama sekali",
+    ],
+    correctIndex: 1,
+    explanation:
+      "List frame nama petani cepat kedaluwarsa (pindah garapan, ganti penyewa), sedangkan Area Frame membagi wilayah geografis menjadi segmen area tetap sehingga cakupan lahan tetap utuh dan objektif.",
+    reference: "Metodologi Kerangka Sampel Area (KSA) BPS",
+  },
+  {
+    id: "samp-23",
+    category: "sampling",
+    subtopic: "Overcoverage & Duplikasi Kerangka Sampel",
+    difficulty: "mudah",
+    question:
+      "Dalam direktori survei perusahaan industri, ditemukan beberapa pabrik yang sebenarnya sudah tutup permanen sejak 2 tahun lalu masih tercatat dalam daftar kerangka sampel, serta ada 1 perusahaan tercatat dua kali dengan nama berbeda. Masalah kerangka sampel tersebut berturut-turut disebut...",
+    options: [
+      "Undercoverage dan Non-response",
+      "Overcoverage dan Duplikasi",
+      "Sampling error dan Bias instrumen",
+      "Recall bias dan Measurement error",
+      "Stratifikasi dan Clustering",
+    ],
+    correctIndex: 1,
+    explanation:
+      "Unit di luar populasi target (tutup/bukan sasaran) yang masih ada dalam frame adalah Overcoverage (cakupan berlebih). Pencatatan ganda unit yang sama adalah Duplikasi (menggandakan peluang terpilih unit tersebut).",
+    reference: "Evaluasi Kerangka Sampel",
+  },
+  {
+    id: "samp-24",
+    category: "sampling",
+    subtopic: "Mean Square Error (MSE = Varians + Bias²)",
+    difficulty: "sulit",
+    question:
+      "Jika estimator θ̂ memiliki Bias = 3 dan Varians = 16, berapakah nilai Mean Square Error (MSE) estimator tersebut?",
+    options: ["19", "25", "7", "13", "265"],
+    correctIndex: 1,
+    explanation:
+      "Hubungan akurasi estimator: MSE(θ̂) = Var(θ̂) + [Bias(θ̂)]² = 16 + 3² = 16 + 9 = 25.",
+    reference: "Teori Estimasi Survei",
+  },
+  {
+    id: "samp-25",
+    category: "sampling",
+    subtopic: "Small Area Estimation (SAE)",
+    difficulty: "sedang",
+    question:
+      "Suatu survei nasional dirancang untuk presisi level kabupaten/kota, namun pemerintah daerah meminta estimasi angka kemiskinan hingga level kecamatan yang ukuran sampel langsungnya sangat kecil (atau nol di beberapa kecamatan). Pendekatan statistik yang digunakan BPS untuk menghasilkan estimasi level kecamatan yang andal tanpa memperbesar sampel lapangan adalah...",
+    options: [
+      "Simple Random Sampling ulang dari awal",
+      "Convenience Sampling pada kantor kecamatan",
+      "Small Area Estimation (SAE) dengan meminjam kekuatan (borrowing strength) dari variabel penyerta Sensus/Podes/registrasi",
+      "Cold-deck Imputation seluruh populasi",
+      "Mengabaikan kecamatan berpenduduk sedikit",
+    ],
+    correctIndex: 2,
+    explanation:
+      "Small Area Estimation (SAE) adalah metode estimasi tidak langsung (indirect estimation) yang menggabungkan data survei sampel terbatas dengan variabel bantu (auxiliary data) dari sensus/Podes/data administrasi agar menghasilkan varians estimasi area kecil yang jauh lebih rendah.",
+    reference: "Metodologi Disagregasi Data BPS",
+  },
+  {
+    id: "samp-26",
+    category: "sampling",
+    subtopic: "Survei Panel Berputar (Rotating Panel)",
+    difficulty: "sedang",
+    question:
+      "Mengapa survei ketenagakerjaan atau harga berkala sering menggunakan desain Panel Berputar (Rotating Panel — sebagian blok sensus dipertahankan antar-periode dan sebagian diganti bertahap) daripada menarik sampel baru 100% setiap periode?",
+    options: [
+      "Agar kuesioner tidak perlu diedit lagi",
+      "Untuk menekan varians pengukuran PERUBAHAN antar-periode sekaligus menghindari kelelahan responden (respondent burden) jangka panjang",
+      "Supaya tidak perlu menghitung penimbang (weight)",
+      "Karena responden dilarang diwawancarai lebih dari satu pertanyaan",
+      "Agar non-sampling error sama persis dengan nol",
+    ],
+    correctIndex: 1,
+    explanation:
+      "Mempertahankan irisan sampel antar-waktu menimbulkan korelasi positif sehingga memperkecil standar galat estimasi selisih (perubahan antar-periode), sementara rotasi berkala mencegah responden jenuh atau drop-out.",
+    reference: "Desain Survei Longitudinal & Panel",
+  },
+  {
+    id: "samp-27",
+    category: "sampling",
+    subtopic: "Bias Pertanyaan Kuesioner (Double-Barreled & Leading)",
+    difficulty: "mudah",
+    question:
+      "Perhatikan butir pertanyaan kuesioner berikut: 'Apakah menurut Anda sistem pendataan digital baru cepat dan sangat membantu pekerjaan Anda?' Kesalahan desain utama pada pertanyaan tersebut adalah...",
+    options: [
+      "Terlalu pendek sehingga kurang informasi",
+      "Menggabungkan dua hal sekaligus (double-barreled) dan bersifat mengarahkan (leading question)",
+      "Hanya cocok untuk pertanyaan demografi",
+      "Menggunakan skala rasio secara keliru",
+      "Periode rujukan waktu terlalu panjang",
+    ],
+    correctIndex: 1,
+    explanation:
+      "Pertanyaan menanyakan dua konsep berbeda sekaligus ('cepat' DAN 'membantu' — responden bisa merasa cepat tapi tidak membantu) serta memakai kata bernada mengarahkan ('sangat membantu') sehingga berpotensi memicu bias respons.",
+    reference: "Desain Instrumen Kuesioner Survei",
+  },
+  {
+    id: "samp-28",
+    category: "sampling",
+    subtopic: "Recall Bias (Telescoping vs Memory Decay)",
+    difficulty: "sedang",
+    question:
+      "Dalam Susenas, konsumsi bahan makanan ditanyakan dengan periode rujukan (recall period) 1 minggu terakhir, sedangkan pembelian barang tahan lama (elektronik/kendaraan) ditanyakan 1 tahun terakhir. Alasan perbedaan periode rujukan tersebut adalah...",
+    options: [
+      "Pembelian makanan harian mudah lupa jika ditanyakan setahun (memory decay), sedangkan pembelian barang tahan lama jarang terjadi sehingga sebulan terlalu pendek",
+      "Barang tahan lama selalu dikonsumsi setiap hari",
+      "Makanan memiliki harga tetap sepanjang tahun",
+      "Untuk memaksa responden menebak pengeluaran tetangga",
+      "Karena aturan UU 16/1997 menetapkan 1 minggu untuk seluruh variabel",
+    ],
+    correctIndex: 0,
+    explanation:
+      "Kejadian rutin berfrekuensi tinggi rentan terlupa (memory decay) bila recall period panjang, sedangkan kejadian besar dan langka membutuhkan periode panjang agar tertangkap dan responden cenderung masih mengingatnya (diwaspadai telescoping error).",
+    reference: "Pengukuran Konsumsi Rumah Tangga (Susenas)",
+  },
+  {
+    id: "samp-29",
+    category: "sampling",
+    subtopic: "Validitas vs Reliabilitas Instrumen",
+    difficulty: "mudah",
+    question:
+      "Sebuah kuesioner uji coba selalu menghasilkan nilai yang sangat konsisten ketika diujikan berulang kali (Cronbach's Alpha = 0,91), namun setelah diperiksa ternyata pertanyaan-pertanyaannya mengukur konsep yang keliru dari definisi resmi survei. Instrumen tersebut bersifat...",
+    options: [
+      "Valid tetapi tidak reliabel",
+      "Reliabel tetapi tidak valid",
+      "Valid dan reliabel sekaligus",
+      "Tidak valid dan tidak reliabel",
+      "Bebas dari measurement error",
+    ],
+    correctIndex: 1,
+    explanation:
+      "Reliabilitas mengukur konsistensi/keajegan hasil pengukuran ulang, sedangkan Validitas mengukur ketepatan dalam mengukur konsep yang seharusnya diukur. Alat ukur dapat konsisten (reliabel) namun meleset dari sasaran (tidak valid).",
+    reference: "Pengujian Instrumen Survei",
+  },
+  {
+    id: "samp-30",
+    category: "sampling",
+    subtopic: "Unit Sampling vs Unit Observasi vs Unit Analisis",
+    difficulty: "sedang",
+    question:
+      "Dalam suatu survei ketenagakerjaan, peneliti menarik Blok Sensus pada tahap awal, mewawancarai kepala/anggota rumah tangga di rumah terpilih, lalu menghitung tingkat pengangguran menurut kelompok umur individu. Pada skenario ini, yang berperan sebagai Primary Sampling Unit (PSU) dan Unit Analisis secara berturut-turut adalah...",
+    options: [
+      "Individu dan Blok Sensus",
+      "Rumah Tangga dan Blok Sensus",
+      "Blok Sensus dan Individu",
+      "Kecamatan dan Rumah Tangga",
+      "Rumah Tangga dan Individu",
+    ],
+    correctIndex: 2,
+    explanation:
+      "Blok Sensus adalah unit yang dipilih pada tahap penarikan sampel pertama (PSU). Data dikumpulkan dari rumah tangga/ART, lalu indikator pengangguran dianalisis pada tingkat individu (anggota rumah tangga usia 15+ tahun).",
+    reference: "Konsep Dasar Metodologi Survei",
+  },
+  // ================= TAMBAHAN FR SKB & KISI-KISI: GSBPM (+13 = 30) =================
+  {
+    id: "gsbpm-18",
+    category: "gsbpm",
+    subtopic: "Overarching Processes GSBPM",
+    difficulty: "mudah",
+    question:
+      "Dalam arsitektur GSBPM versi 5.1, terdapat dua proses payung menyeluruh (Overarching Processes) yang berjalan terus-menerus di atas seluruh 8 fase dari Specify Needs hingga Evaluate, yaitu...",
+    options: [
+      "Coding dan Imputasi",
+      "Quality Management dan Metadata Management",
+      "Sampling dan Wawancara Lapangan",
+      "Diseminasi dan Publikasi BRS",
+      "Budgeting dan Pengadaan Tablet",
+    ],
+    correctIndex: 1,
+    explanation:
+      "GSBPM menempatkan Quality Management (manajemen mutu) dan Metadata Management (manajemen metadata) sebagai proses payung lintas-fase agar standar kualitas dan dokumentasi terjaga dari hulu ke hilir.",
+    reference: "UNECE / BPS GSBPM v5.1",
+  },
+  {
+    id: "gsbpm-19",
+    category: "gsbpm",
+    subtopic: "Subproses Design vs Collect (Kerangka & Sampel)",
+    difficulty: "sedang",
+    question:
+      "Di antara pasangan kegiatan berikut, pemetaan fase GSBPM yang PALING tepat untuk 'Merancang metodologi penarikan sampel & aturan pembobotan' dibanding 'Membentuk frame periode jalan dan memilih daftar sampel riil lapangan' adalah...",
+    options: [
+      "Keduanya berada di Fase 2 (Design)",
+      "Merancang metodologi di Fase 2 (Design); memilih daftar sampel riil di Fase 4 (Collect)",
+      "Merancang metodologi di Fase 1 (Specify Needs); memilih daftar sampel riil di Fase 3 (Build)",
+      "Merancang metodologi di Fase 3 (Build); memilih daftar sampel riil di Fase 5 (Process)",
+      "Keduanya berada di Fase 5 (Process)",
+    ],
+    correctIndex: 1,
+    explanation:
+      "Subproses 2.4 (Design frame and sample) merancang metode dan kerangka secara konseptual di Fase Design, sedangkan Subproses 4.1 (Create frame and select sample) mengeksekusi penarikan sampel aktual pada periode jalan di awal Fase Collect.",
+    reference: "Rincian Subproses GSBPM",
+  },
+  {
+    id: "gsbpm-20",
+    category: "gsbpm",
+    subtopic: "EPSS & Indeks Pembangunan Statistik (IPS)",
+    difficulty: "sedang",
+    question:
+      "Instrumen resmi BPS untuk menilai tingkat kematangan penyelenggaraan statistik sektoral di Kementerian/Lembaga dan Pemerintah Daerah guna menghasilkan Indeks Pembangunan Statistik (IPS) adalah...",
+    options: [
+      "FASIH (Flexible Authentically Synchronized Input Harmonic)",
+      "EPSS (Evaluasi Penyelenggaraan Statistik Sektoral)",
+      "KSA (Kerangka Sampel Area)",
+      "SBH (Survei Biaya Hidup)",
+      "SUPAS (Survei Penduduk Antar Sensus)",
+    ],
+    correctIndex: 1,
+    explanation:
+      "EPSS (diatur melalui Peraturan BPS No. 3 Tahun 2022) adalah proses penilaian sistematis oleh BPS terhadap tingkat kematangan penyelenggaraan statistik sektoral pada K/L/Pemda dengan keluaran berupa Indeks Pembangunan Statistik (IPS).",
+    reference: "Peraturan BPS No. 3 Tahun 2022 (EPSS)",
+  },
+  {
+    id: "gsbpm-21",
+    category: "gsbpm",
+    subtopic: "Fase Process: Integrate Data & Record Linkage",
+    difficulty: "sedang",
+    question:
+      "Menggabungkan microdata hasil survei dengan data registrasi kependudukan/administrasi menggunakan kunci unik (seperti NIK atau ID perusahaan) dalam siklus GSBPM termasuk aktivitas pada Fase...",
+    options: [
+      "Fase 2: Design",
+      "Fase 3: Build",
+      "Fase 5: Process (Subproses 5.1 Integrate data)",
+      "Fase 7: Disseminate",
+      "Fase 8: Evaluate",
+    ],
+    correctIndex: 2,
+    explanation:
+      "Subproses 5.1 (Integrate data) pada Fase Process bertanggung jawab menggabungkan data dari satu atau lebih sumber (survei dan/atau data administratif) melalui record linkage dan matching.",
+    reference: "GSBPM Fase 5 (Process)",
+  },
+  {
+    id: "gsbpm-22",
+    category: "gsbpm",
+    subtopic: "Fase Process: Derive New Variables & Units",
+    difficulty: "mudah",
+    question:
+      "Setelah seluruh isian kuesioner Sakernas bersih, petugas pengolahan menghitung variabel baru 'Status Pengangguran Terbuka' dengan mengombinasikan beberapa pertanyaan (bekerja, mencari kerja, mempersiapkan usaha, dan ketersediaan bekerja). Langkah ini dalam GSBPM berada pada fase...",
+    options: [
+      "Fase 1: Specify Needs",
+      "Fase 4: Collect",
+      "Fase 5: Process (Subproses 5.5 Derive new variables and units)",
+      "Fase 7: Disseminate",
+      "Fase 8: Evaluate",
+    ],
+    correctIndex: 2,
+    explanation:
+      "Pembentukan variabel turunan (derived variables) seperti pengeluaran per kapita, status miskin, atau status ketenagakerjaan dari variabel mentah terjadi pada Fase 5: Process (Subproses 5.5).",
+    reference: "GSBPM Fase 5 (Process)",
+  },
+  {
+    id: "gsbpm-23",
+    category: "gsbpm",
+    subtopic: "Aturan Validasi: Range, Skip & Consistency Check",
+    difficulty: "mudah",
+    question:
+      "Dalam validasi data sensus/survei ditemukan baris data responden berumur 6 tahun tetapi berstatus 'Cerai Hidup' dan tercatat 'Lulus S-2'. Pemeriksaan silang antar-variabel yang menangkap anomali logis ini disebut...",
+    options: [
+      "Range check tunggal",
+      "Consistency check (uji konsistensi antar-variabel)",
+      "Statistical Disclosure Control",
+      "Post-stratification check",
+      "Coverage adjustment",
+    ],
+    correctIndex: 1,
+    explanation:
+      "Range check memeriksa kewajaran batas satu variabel (misal umur > 150), Skip check memeriksa alur lompatan pertanyaan, sedangkan Consistency check memeriksa keselarasan logis antara dua atau lebih variabel (umur vs status kawin & pendidikan).",
+    reference: "Pengolahan & Validasi Data BPS",
+  },
+  {
+    id: "gsbpm-24",
+    category: "gsbpm",
+    subtopic: "Dampak Mean Imputation terhadap Varians Data",
+    difficulty: "sulit",
+    question:
+      "Mengisi seluruh nilai pendapatan yang hilang (missing value) menggunakan satu nilai rata-rata subkelompok (Mean Imputation) memiliki kelemahan utama secara statistik, yaitu...",
+    options: [
+      "Membuat ukuran sampel n menjadi nol",
+      "Memperkecil varians/simpangan baku data secara semu (artifisial) dan melemahkan korelasi antar-variabel",
+      "Selalu menaikkan rata-rata keseluruhan secara ekstrem",
+      "Mengubah skala rasio menjadi nominal",
+      "Menyebabkan autokorelasi positif pada seluruh baris",
+    ],
+    correctIndex: 1,
+    explanation:
+      "Karena banyak observasi hilang diisi dengan nilai yang sama persis (rata-rata), sebaran menyempit secara semu (underestimate varians) dan koefisien korelasi terdistorsi. Metode seperti Hot-Deck atau Multiple Imputation lebih menjaga struktur keragaman data.",
+    reference: "Metode Imputasi Data Survei",
+  },
+  {
+    id: "gsbpm-25",
+    category: "gsbpm",
+    subtopic: "Klasifikasi KBKI (CPC)",
+    difficulty: "mudah",
+    question:
+      "Jika KBLI digunakan untuk mengklasifikasikan lapangan usaha (ISIC) dan KBJI untuk jenis pekerjaan/jabatan (ISCO), maka klasifikasi baku BPS yang digunakan untuk menyandikan jenis barang dan jasa komoditas (mengacu pada Central Product Classification / CPC) adalah...",
+    options: ["KBLI", "KBJI", "KBKI", "KIP", "KSA"],
+    correctIndex: 2,
+    explanation:
+      "KBKI (Klasifikasi Baku Komoditas Indonesia) adalah klasifikasi standar untuk produk berupa barang dan jasa hasil kegiatan ekonomi, mengacu pada CPC PBB.",
+    reference: "Standar Klasifikasi Statistik BPS",
+  },
+  {
+    id: "gsbpm-26",
+    category: "gsbpm",
+    subtopic: "Teknik Statistical Disclosure Control (SDC)",
+    difficulty: "sedang",
+    question:
+      "Dalam tabulasi statistik industri menurut kabupaten dan jenis KBLI, terdapat satu sel yang hanya berisi 2 perusahaan manufaktur besar sehingga nilai produksinya berisiko membocorkan data rahasia masing-masing perusahaan. Tindakan SDC paling umum pada tabel publikasi tersebut adalah...",
+    options: [
+      "Membagi dua rata-rata produksi lalu menuliskan nama kedua perusahaannya di catatan kaki",
+      "Menyembunyikan sel sensitif tersebut beserta sel pasangannya agar tidak dapat dihitung balik dari total baris/kolom (Primary & Secondary Cell Suppression)",
+      "Mengubah nilai produksi menjadi angka negatif",
+      "Menghapus seluruh kabupaten tersebut dari peta Indonesia",
+      "Menunggu 10 tahun sebelum menghitung ulang",
+    ],
+    correctIndex: 1,
+    explanation:
+      "Menyembunyikan hanya sel sensitif (Primary Suppression) tidak cukup jika pembaca bisa mengurangkan Total Baris/Kolom dengan sel lain. Oleh sebab itu diterapkan Secondary Suppression pada sel pasangan agar angka sel sensitif tidak bisa direkonstruksi.",
+    reference: "GSBPM 6.4 Statistical Disclosure Control",
+  },
+  {
+    id: "gsbpm-27",
+    category: "gsbpm",
+    subtopic: "Advance Release Calendar (ARC) & BRS BPS",
+    difficulty: "mudah",
+    question:
+      "Dalam Fase 7 GSBPM (Disseminate), prinsip transparansi dan integritas statistik resmi BPS dalam mengumumkan tanggal rilis indikator strategis (seperti Inflasi, NTP, Ekspor-Impor, dan Pariwisata) sebelum data dirilis diwujudkan melalui publikasi jadwal baku bernama...",
+    options: [
+      "Sampling Frame Directory",
+      "Advance Release Calendar (ARC)",
+      "Imputation Logbook",
+      "Pilot Test Report",
+      "Internal Draft Memo",
+    ],
+    correctIndex: 1,
+    explanation:
+      "Advance Release Calendar (ARC) menetapkan tanggal dan jam rilis Berita Resmi Statistik (BRS) jauh sebelumnya (misal tiap tanggal 1 atau hari kerja pertama pukul 11.00 WIB) guna menjamin kesetaraan akses dan independensi dari intervensi pihak mana pun.",
+    reference: "Prinsip Fundamental Statistik Resmi & Diseminasi BPS",
+  },
+  {
+    id: "gsbpm-28",
+    category: "gsbpm",
+    subtopic: "Tugas PPL vs PML pada Pencacahan Lapangan",
+    difficulty: "mudah",
+    question:
+      "Dalam struktur organisasi lapangan survei berbasis CAPI (FASIH BPS), perbedaan peran mendasar antara PPL dan PML adalah...",
+    options: [
+      "PPL menyusun regulasi UU Statistik; PML menyusun APBN",
+      "PPL bertugas melakukan pendataan/wawancara langsung ke responden; PML bertugas mengawasi, memeriksa kualitas/konsistensi isian, spot-check, dan menyetujui (approve) hasil pendataan",
+      "PPL memeriksa dan menghapus data; PML melakukan wawancara ulang seluruh responden",
+      "PML hanya bekerja setelah BRS dirilis",
+      "Tidak ada pembedaan tugas; keduanya sama-sama hanya melakukan entri dokumen kertas",
+    ],
+    correctIndex: 1,
+    explanation:
+      "PPL (Petugas Pendataan Lapangan) adalah ujung tombak wawancara responden, sedangkan PML (Petugas Pemeriksa Lapangan) mengawal kualitas di lapangan termasuk pemeriksaan isian di FASIH, revisit bila ada error, dan approval.",
+    reference: "SOP Pengawasan Lapangan BPS",
+  },
+  {
+    id: "gsbpm-29",
+    category: "gsbpm",
+    subtopic: "Subproses Fase 3 (Build): Pilot / Uji Alur End-to-End",
+    difficulty: "sedang",
+    question:
+      "Sebelum survei berskala nasional diluncurkan, tim pengembang menguji apakah aplikasi kuesioner FASIH, sinkronisasi server, hingga skrip pengolahan awal dapat berjalan mulus dari awal hingga akhir melalui gladi bersih (pilot test). Dalam GSBPM, uji coba alur bisnis statistik ini termasuk fase...",
+    options: [
+      "Fase 1: Specify Needs",
+      "Fase 2: Design",
+      "Fase 3: Build (Subproses 3.5 & 3.6)",
+      "Fase 6: Analyse",
+      "Fase 8: Evaluate",
+    ],
+    correctIndex: 2,
+    explanation:
+      "Pada Fase Build, selain membangun instrumen (3.1) dan komponen proses (3.2), dilakukan pengujian komponen (3.4), uji alur proses bisnis statistik end-to-end termasuk pilot lapangan (3.5), dan finalisasi sistem produksi (3.6).",
+    reference: "GSBPM Fase 3 (Build)",
+  },
+  {
+    id: "gsbpm-30",
+    category: "gsbpm",
+    subtopic: "Sifat Fleksibel & Iteratif GSBPM",
+    difficulty: "mudah",
+    question:
+      "Pernyataan yang paling akurat mengenai cara kerja 8 fase dalam kerangka GSBPM adalah...",
+    options: [
+      "Merupakan alur air terjun (waterfall) kaku yang haram mengulang fase sebelumnya",
+      "Merupakan kerangka kerja matriks fleksibel yang memungkinkan iterasi (kembali ke fase sebelumnya bila ditemukan kendala) serta subproses dapat berjalan paralel",
+      "Hanya berlaku untuk sensus penduduk 10 tahunan dan tidak berlaku untuk survei bulanan",
+      "Mengharuskan fase Evaluate diselesaikan sebelum fase Collect",
+      "Diterbitkan secara eksklusif oleh Kementerian Keuangan",
+    ],
+    correctIndex: 1,
+    explanation:
+      "GSBPM menegaskan bahwa model ini bukan urutan linier kaku; apabila dalam tahap Process atau Build ditemukan kelemahan desain/kuesioner, tim dapat melakukan iterasi ke Design atau Collect sesuai kebutuhan proyek statistik.",
+    reference: "Prinsip Arsitektur GSBPM",
+  },
+  // ================= TAMBAHAN FR SKB & KISI-KISI: REGULASI & INDIKATOR (+13 = 30) =================
+  {
+    id: "reg-18",
+    category: "regulasi-indikator",
+    subtopic: "Standar Data Statistik Nasional (Peraturan BPS 10/2023)",
+    difficulty: "sedang",
+    question:
+      "Berdasarkan Peraturan BPS tentang Standar Data Statistik Nasional (Perban BPS No. 4/2021 yang diperbarui menjadi Peraturan BPS No. 10 Tahun 2023), lima komponen wajib pembentuk suatu Standar Data Statistik adalah...",
+    options: [
+      "Nama Survei, Anggaran, Petugas, Kuesioner, dan Publikasi",
+      "Konsep, Definisi, Klasifikasi, Ukuran, dan Satuan",
+      "Populasi, Sampel, Varians, Margin of Error, dan Bobot",
+      "Hardware, Software, Server, Jaringan, dan API",
+      "Judul, Abstrak, Metodologi, Tabel, dan Kesimpulan",
+    ],
+    correctIndex: 1,
+    explanation:
+      "Setiap Standar Data Statistik terdiri atas 5 unsur baku: (1) Konsep, (2) Definisi, (3) Klasifikasi, (4) Ukuran, dan (5) Satuan — sehingga istilah yang sama di dua kementerian berbeda memiliki makna yang persis seragam dalam Satu Data Indonesia.",
+    reference: "Peraturan BPS No. 10 Tahun 2023 tentang SDSN",
+  },
+  {
+    id: "reg-19",
+    category: "regulasi-indikator",
+    subtopic: "Petunjuk Teknis Metadata Statistik (Peraturan BPS 5/2020)",
+    difficulty: "sedang",
+    question:
+      "Regulasi teknis BPS yang menjadi pedoman baku penyusunan Metadata Kegiatan (MS-Keg), Metadata Variabel (MS-Var), dan Metadata Indikator (MS-Ind) dalam mendukung Sistem Statistik Nasional dan Satu Data Indonesia adalah...",
+    options: [
+      "Peraturan BPS No. 5 Tahun 2020",
+      "Peraturan Pemerintah No. 51 Tahun 1999",
+      "UU No. 23 Tahun 2014",
+      "Perpres No. 16 Tahun 2018",
+      "Peraturan BPS No. 1 Tahun 2000",
+    ],
+    correctIndex: 0,
+    explanation:
+      "Peraturan BPS No. 5 Tahun 2020 mengatur Petunjuk Teknis Metadata Statistik yang membakukan tiga instrumen metadata (MS-Keg, MS-Var, dan MS-Ind) bagi seluruh penyelenggara statistik nasional.",
+    reference: "Peraturan BPS No. 5 Tahun 2020",
+  },
+  {
+    id: "reg-20",
+    category: "regulasi-indikator",
+    subtopic: "Forum Masyarakat Statistik (UU No. 16/1997)",
+    difficulty: "sedang",
+    question:
+      "Menurut UU No. 16 Tahun 1997, wadah non-struktural dan independen yang beranggotakan para pakar, praktisi, dan wakil masyarakat untuk memberikan saran serta pertimbangan kepada Kepala BPS dalam pengembangan perstatistikan nasional adalah...",
+    options: [
+      "Dewan Statistik Nasional",
+      "Forum Masyarakat Statistik (FMS)",
+      "Komite Satu Data Daerah",
+      "Badan Pengawas Sensus Nasional",
+      "Asosiasi Survei Independen",
+    ],
+    correctIndex: 1,
+    explanation:
+      "UU No. 16 Tahun 1997 Pasal 28–30 mengamanatkan pembentukan Forum Masyarakat Statistik (FMS) untuk memberi masukan strategis kepada Kepala BPS terkait arah dan kebijakan Sistem Statistik Nasional.",
+    reference: "UU No. 16 Tahun 1997 Pasal 28",
+  },
+  {
+    id: "reg-21",
+    category: "regulasi-indikator",
+    subtopic: "Statistik Khusus & Penyampaian Sinopsis (PP 51/1999)",
+    difficulty: "sedang",
+    question:
+      "Jika sebuah lembaga riset swasta atau perguruan tinggi menyelenggarakan survei opini/ekonomi secara mandiri (Statistik Khusus) dan memublikasikan hasilnya kepada masyarakat, kewajiban utamanya menurut UU No. 16/1997 dan PP No. 51/1999 adalah...",
+    options: [
+      "Wajib meminta izin tertulis terlebih dahulu kepada Presiden",
+      "Wajib menyerahkan sinopsis kegiatan statistik tersebut kepada BPS setelah selesai",
+      "Dilarang memublikasikan angka persentase apa pun",
+      "Wajib memakai petugas pencacah ASN BPS",
+      "Wajib mengubah surveinya menjadi Statistik Dasar",
+    ],
+    correctIndex: 1,
+    explanation:
+      "Berbeda dengan Statistik Sektoral instansi pemerintah yang wajib memberitahukan rancangan untuk mendapat Rekomendasi sebelum berjalan (Romantik), penyelenggara Statistik Khusus yang memublikasikan hasilnya wajib menyerahkan sinopsis kepada BPS.",
+    reference: "UU 16/1997 & PP 51/1999",
+  },
+  {
+    id: "reg-22",
+    category: "regulasi-indikator",
+    subtopic: "Definisi Bekerja & TPAK dalam Sakernas",
+    difficulty: "mudah",
+    question:
+      "Berdasarkan konsep standar ILO yang digunakan BPS dalam Sakernas, penduduk usia kerja (15 tahun ke atas) dikategorikan 'Bekerja' apabila melakukan pekerjaan dengan maksud memperoleh/membantu memperoleh penghasilan atau keuntungan paling sedikit selama...",
+    options: [
+      "35 jam per minggu tanpa terputus",
+      "20 jam dalam sebulan terakhir",
+      "1 jam berturut-turut (atau tidak terputus) dalam seminggu terakhir",
+      "8 jam per hari selama 5 hari kerja",
+      "3 bulan berturut-turut dalam setahun",
+    ],
+    correctIndex: 2,
+    explanation:
+      "Definisi baku BPS/ILO mengklasifikasikan seseorang usia 15+ tahun sebagai Bekerja apabila ia bekerja paling sedikit 1 jam secara berturut-turut dalam seminggu terakhir (rujukan waktu seminggu yang lalu) untuk memperoleh penghasilan atau keuntungan.",
+    reference: "Konsep & Definisi Sakernas BPS",
+  },
+  {
+    id: "reg-23",
+    category: "regulasi-indikator",
+    subtopic: "Penghitungan TPAK & Angkatan Kerja",
+    difficulty: "sedang",
+    question:
+      "Diketahui di suatu wilayah terdapat 10 juta penduduk usia 15 tahun ke atas: 6,2 juta orang bekerja, 0,8 juta orang menganggur terbuka, dan 3 juta orang bersekolah/mengurus rumah tangga. Berapakah nilai Tingkat Partisipasi Angkatan Kerja (TPAK) wilayah tersebut?",
+    options: ["62%", "68%", "70%", "78%", "88%"],
+    correctIndex: 2,
+    explanation:
+      "Angkatan Kerja (AK) = Bekerja + Menganggur = 6,2 + 0,8 = 7,0 juta. TPAK = (AK / Penduduk Usia Kerja 15+) × 100% = (7,0 / 10,0) × 100% = 70%.",
+    reference: "Indikator Ketenagakerjaan (Sakernas)",
+  },
+  {
+    id: "reg-24",
+    category: "regulasi-indikator",
+    subtopic: "Nilai Tukar Petani (NTP)",
+    difficulty: "mudah",
+    question:
+      "Suatu provinsi mencatat Indeks Harga yang Diterima Petani (It) sebesar 120 dan Indeks Harga yang Dibayar Petani (Ib) sebesar 100 pada bulan berjalan. Berapakah Nilai Tukar Petani (NTP) dan maknanya?",
+    options: [
+      "NTP = 83,33; petani mengalami defisit daya beli",
+      "NTP = 120,00; petani mengalami surplus karena kenaikan harga jual hasil pertanian lebih cepat daripada kenaikan biaya konsumsi & produksi",
+      "NTP = 20,00; tingkat inflasi pedesaan sebesar 20%",
+      "NTP = 100,00; produksi padi naik 20%",
+      "NTP = 110,00; nilai tukar rupiah menguat terhadap dolar",
+    ],
+    correctIndex: 1,
+    explanation:
+      "NTP = (It / Ib) × 100 = (120 / 100) × 100 = 120. Nilai NTP > 100 menunjukkan petani mengalami surplus (daya beli hasil panen relatif meningkat dibanding barang/jasa yang dibeli petani).",
+    reference: "Statistik Nilai Tukar Petani BPS",
+  },
+  {
+    id: "reg-25",
+    category: "regulasi-indikator",
+    subtopic: "Kriteria Ketimpangan Bank Dunia",
+    difficulty: "sedang",
+    question:
+      "Selain Rasio Gini, BPS sering menyajikan ukuran ketimpangan Bank Dunia yang melihat persentase total pengeluaran yang dinikmati oleh 40% penduduk berpenghasilan terendah. Suatu wilayah dikategorikan memiliki tingkat ketimpangan 'Tinggi' apabila porsi pengeluaran kelompok 40% terbawah tersebut sebesar...",
+    options: [
+      "Lebih dari 25%",
+      "Antara 17% hingga 25%",
+      "Antara 12% hingga 17%",
+      "Kurang dari 12%",
+      "Tepat sama dengan 40%",
+    ],
+    correctIndex: 3,
+    explanation:
+      "Kriteria ketimpangan Bank Dunia atas porsi pengeluaran 40% penduduk terbawah: < 12% = Ketimpangan Tinggi; 12%–17% = Ketimpangan Sedang; > 17% = Ketimpangan Rendah.",
+    reference: "Statistik Ketimpangan Pengeluaran BPS",
+  },
+  {
+    id: "reg-26",
+    category: "regulasi-indikator",
+    subtopic: "Indeks Keparahan Kemiskinan (P₂)",
+    difficulty: "sedang",
+    question:
+      "Keunggulan Indeks Keparahan Kemiskinan (Poverty Severity Index / P₂) dibandingkan Headcount Index (P₀) dan Poverty Gap (P₁) adalah...",
+    options: [
+      "P₂ lebih mudah dihitung tanpa mengetahui Garis Kemiskinan",
+      "P₂ memberi bobot kuadrat pada jurang pengeluaran sehingga peka terhadap ketimpangan di antara sesama penduduk miskin (transfer dari sangat miskin ke agak miskin menaikkan P₂)",
+      "P₂ selalu bernilai lebih besar daripada P₀",
+      "P₂ hanya mengukur kemiskinan di perkotaan",
+      "P₂ menggunakan data pendapatan pajak perusahaan",
+    ],
+    correctIndex: 1,
+    explanation:
+      "Dalam indeks FGT P_α = (1/n)Σ[(z − yᵢ)/z]^α, ketika α = 2 (P₂), penduduk yang jatuh jauh di bawah garis kemiskinan mendapat bobot jauh lebih besar, sehingga P₂ sensitif menangkap ketimpangan internal antar-penduduk miskin.",
+    reference: "Analisis Kemiskinan FGT BPS",
+  },
+  {
+    id: "reg-27",
+    category: "regulasi-indikator",
+    subtopic: "Survei Biaya Hidup (SBH) & IHK",
+    difficulty: "mudah",
+    question:
+      "Survei khusus BPS yang diselenggarakan sekitar 5 tahun sekali untuk memperbarui paket komoditas konsumsi dan diagram timbang (bobot) dalam penghitungan Indeks Harga Konsumen (IHK) serta angka inflasi nasional adalah...",
+    options: [
+      "Survei Angkatan Kerja Nasional (Sakernas)",
+      "Survei Penduduk Antar Sensus (Supas)",
+      "Survei Biaya Hidup (SBH)",
+      "Pendataan Potensi Desa (Podes)",
+      "Kerangka Sampel Area (KSA)",
+    ],
+    correctIndex: 2,
+    explanation:
+      "SBH memotret pola konsumsi rinci rumah tangga di kota-kota sampel guna menentukan komoditas apa saja yang masuk keranjang IHK beserta bobot terbarunya (saat ini memakai dasar SBH 2022 = 100).",
+    reference: "Statistik Harga Konsumen & Inflasi BPS",
+  },
+  {
+    id: "reg-28",
+    category: "regulasi-indikator",
+    subtopic: "PDB 3 Pendekatan (Produksi — Nilai Tambah Bruto)",
+    difficulty: "sedang",
+    question:
+      "Dalam menghitung PDB melalui Pendekatan Produksi, BPS tidak menjumlahkan seluruh nilai output bruto setiap pabrik melainkan hanya Nilai Tambah Bruto (NTB = Output − Input Antara). Tujuan pengurangan Input Antara tersebut adalah...",
+    options: [
+      "Agar angka PDB terlihat lebih kecil setiap tahun",
+      "Mencegah penghitungan ganda (double counting) atas nilai bahan baku yang sudah dihitung pada sektor hulu",
+      "Karena Input Antara tidak dibeli dengan rupiah",
+      "Menghilangkan seluruh sektor jasa dari perhitungan PDB",
+      "Menyamakan nilai PDB ADHB dengan ADHK",
+    ],
+    correctIndex: 1,
+    explanation:
+      "Jika harga gandum di petani dan harga penuh roti di toko roti dijumlahkan mentah-mentah, nilai gandum terhitung dua kali. Dengan hanya menjumlahkan NTB (Output − Input Antara), hanya nilai tambah murni tiap tahap produksi yang dihitung.",
+    reference: "Neraca Produksi & PDB BPS",
+  },
+  {
+    id: "reg-29",
+    category: "regulasi-indikator",
+    subtopic: "Deflator PDB & Hubungannya dengan ADHB/ADHK",
+    difficulty: "sedang",
+    question:
+      "Jika nilai PDB Atas Dasar Harga Berlaku (ADHB) suatu tahun tercatat Rp22.000 triliun dan PDB Atas Dasar Harga Konstan (ADHK) pada tahun yang sama tercatat Rp12.500 triliun, berapakah nilai Deflator PDB tahun tersebut?",
+    options: ["56,8", "125,0", "176,0", "180,0", "220,0"],
+    correctIndex: 2,
+    explanation:
+      "Deflator PDB = (PDB ADHB / PDB ADHK) × 100 = (22.000 / 12.500) × 100 = 1,76 × 100 = 176,0 (mengukur perubahan tingkat harga seluruh barang dan jasa dalam PDB terhadap tahun dasar).",
+    reference: "Indikator Ekonomi Makro & Neraca Nasional",
+  },
+  {
+    id: "reg-30",
+    category: "regulasi-indikator",
+    subtopic: "Cakupan Sensus Ekonomi 2026 (SE2026)",
+    difficulty: "mudah",
+    question:
+      "Berdasarkan UU No. 16 Tahun 1997, Sensus Ekonomi yang dilaksanakan pada tahun berakhiran angka 6 (termasuk SE2026) mencakup pendataan lengkap atas seluruh unit usaha/perusahaan di Indonesia KECUALI...",
+    options: [
+      "Sektor perdagangan besar, eceran, dan e-commerce",
+      "Sektor industri pengolahan (manufaktur) dan konstruksi",
+      "Sektor pertanian (tanaman pangan, hortikultura, perkebunan, peternakan, kehutanan, perikanan) yang sudah dicakup Sensus Pertanian",
+      "Sektor akomodasi, penyediaan makan minum, dan transportasi",
+      "Sektor jasa informasi, komunikasi, keuangan, dan jasa pendidikan swasta",
+    ],
+    correctIndex: 2,
+    explanation:
+      "Sensus Ekonomi mendata seluruh kegiatan ekonomi non-pertanian (industri, perdagangan, jasa, UMKM, perusahaan besar, ekonomi digital/e-commerce), sedangkan sektor pertanian menjadi cakupan Sensus Pertanian (ST, tahun berakhiran 3).",
+    reference: "Penyelenggaraan Sensus Ekonomi BPS",
+  },
 ];

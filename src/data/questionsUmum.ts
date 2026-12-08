@@ -763,4 +763,678 @@ export const QUESTIONS_UMUM: Question[] = [
       "Statistik Durbin-Watson mendekati 2 (DW ≈ 2(1 − ρ) saat ρ ≈ 0) menandakan tidak ada autokorelasi. Nilai mendekati 0 mengindikasikan autokorelasi positif, sedangkan mendekati 4 mengindikasikan autokorelasi negatif.",
     reference: "Diagnostik Regresi Deret Waktu",
   },
+  // ================= TAMBAHAN FR SKB & KISI-KISI: STATISTIKA DASAR (+15 = 30) =================
+  {
+    id: "stat-16",
+    category: "statistika-dasar",
+    subtopic: "Z-Score & Perbandingan Antar-Distribusi",
+    difficulty: "sedang",
+    question:
+      "Di Provinsi A, rata-rata pengeluaran konsumsi per kapita adalah Rp1.400.000 dengan simpangan baku Rp200.000. Di Provinsi B, rata-ratanya Rp1.200.000 dengan simpangan baku Rp150.000. Jika Rumah Tangga X di Provinsi A berpenghasilan setara pengeluaran Rp1.700.000 dan Rumah Tangga Y di Provinsi B Rp1.500.000, pernyataan yang benar berdasarkan skor baku (Z-score) adalah...",
+    options: [
+      "Rumah Tangga X memiliki posisi relatif lebih tinggi (Z = 2,0 vs 1,5)",
+      "Rumah Tangga Y memiliki posisi relatif lebih tinggi (Z = 2,0 vs 1,5)",
+      "Keduanya memiliki posisi relatif yang sama persis (Z = 1,5)",
+      "Rumah Tangga X lebih tinggi karena selisih nominalnya lebih besar",
+      "Tidak dapat dibandingkan karena standar deviasinya berbeda",
+    ],
+    correctIndex: 1,
+    explanation:
+      "Z_X = (1.700.000 − 1.400.000) / 200.000 = 300.000 / 200.000 = 1,5. Z_Y = (1.500.000 − 1.200.000) / 150.000 = 300.000 / 150.000 = 2,0. Jadi posisi relatif Rumah Tangga Y di daerahnya lebih tinggi.",
+    reference: "Standarisasi Data & Z-Score",
+  },
+  {
+    id: "stat-17",
+    category: "statistika-dasar",
+    subtopic: "Desil & Kuintil Data Sosial Ekonomi",
+    difficulty: "mudah",
+    question:
+      "Dalam basis data pensasaran kemiskinan dan analisis distribusi pengeluaran Susenas, populasi rumah tangga diurutkan dari pengeluaran terendah ke tertinggi lalu dibagi menjadi 10 kelompok beranggotakan sama banyak (masing-masing 10%). Kelompok pertama (10% termiskin) disebut...",
+    options: [
+      "Kuartil 1",
+      "Kuintil 1",
+      "Desil 1",
+      "Persentil 1",
+      "Median Bawah",
+    ],
+    correctIndex: 2,
+    explanation:
+      "Desil membagi data terurut menjadi 10 bagian sama besar (masing-masing 10%). Kuintil membagi menjadi 5 bagian (masing-masing 20%), Kuartil menjadi 4 bagian (25%), dan Persentil menjadi 100 bagian (1%).",
+    reference: "Statistika Deskriptif & Distribusi Pengeluaran",
+  },
+  {
+    id: "stat-18",
+    category: "statistika-dasar",
+    subtopic: "Sifat Minimum Mean vs Median",
+    difficulty: "sedang",
+    question:
+      "Untuk suatu gugus data numerik x₁, x₂, ..., xₙ, nilai konstanta c yang meminimumkan jumlah kuadrat simpangan Σ(xᵢ − c)² dan nilai c yang meminimumkan jumlah simpangan mutlak Σ|xᵢ − c| secara berturut-turut adalah...",
+    options: [
+      "Median dan Mean",
+      "Modus dan Median",
+      "Mean dan Median",
+      "Mean dan Modus",
+      "Midrange dan Mean",
+    ],
+    correctIndex: 2,
+    explanation:
+      "Secara kalkulus dan optimasi, jumlah kuadrat deviasi Σ(xᵢ − c)² mencapai minimum pada c = Mean (rata-rata hitung), sedangkan jumlah jarak mutlak Σ|xᵢ − c| mencapai minimum pada c = Median.",
+    reference: "Sifat Matematis Ukuran Pemusatan",
+  },
+  {
+    id: "stat-19",
+    category: "statistika-dasar",
+    subtopic: "Histogram vs Diagram Batang",
+    difficulty: "mudah",
+    question:
+      "Perbedaan prinsip penyajian antara Histogram dan Diagram Batang (Bar Chart) adalah...",
+    options: [
+      "Batang-batang Histogram berhimpitan tanpa celah untuk data kontinu, sedangkan Diagram Batang memiliki celah untuk data kategorik.",
+      "Histogram hanya memakai persen, sedangkan Diagram Batang hanya memakai frekuensi absolut.",
+      "Diagram Batang wajib diurutkan dari nilai terkecil ke terbesar, sedangkan Histogram tidak.",
+      "Histogram untuk variabel nominal, sedangkan Diagram Batang untuk variabel rasio.",
+      "Tidak ada perbedaan; keduanya istilah yang dapat saling dipertukarkan.",
+    ],
+    correctIndex: 0,
+    explanation:
+      "Histogram menggambarkan distribusi frekuensi variabel numerik/kontinu berinterval kelas sehingga persegi panjang saling menempel (tepi kelas berlanjut). Diagram Batang menggambarkan frekuensi kategori terpisah (nominal/ordinal) sehingga antar-batang diberi jarak.",
+    reference: "Penyajian Data Statistika",
+  },
+  {
+    id: "stat-20",
+    category: "statistika-dasar",
+    subtopic: "Ogive & Frekuensi Kumulatif",
+    difficulty: "mudah",
+    question:
+      "Untuk menentukan persentase rumah tangga yang memiliki pengeluaran di bawah suatu ambang batas tertentu secara grafis dari tabel distribusi frekuensi berkelompok, grafik yang paling sesuai digunakan adalah...",
+    options: [
+      "Diagram Lingkaran (Pie Chart)",
+      "Poligon Frekuensi Relatif",
+      "Ogive (Kurva Frekuensi Kumulatif)",
+      "Scatter Plot",
+      "Diagram Dahan dan Daun",
+    ],
+    correctIndex: 2,
+    explanation:
+      "Ogive memplot tepi atas kelas terhadap frekuensi kumulatif (atau persentase kumulatif), sehingga sangat efektif untuk membaca proporsi observasi 'kurang dari' atau 'lebih dari' nilai tertentu.",
+    reference: "Penyajian Data Berkelompok",
+  },
+  {
+    id: "stat-21",
+    category: "statistika-dasar",
+    subtopic: "Kurtosis (Keruncingan Distribusi)",
+    difficulty: "sedang",
+    question:
+      "Suatu distribusi data memiliki ekor yang lebih tebal dan puncak lebih runcing daripada distribusi Normal baku (excess kurtosis > 0). Bentuk distribusi tersebut dinamakan...",
+    options: [
+      "Platikurtik",
+      "Mesokurtik",
+      "Leptokurtik",
+      "Simetris Bimodal",
+      "Negatively Skewed",
+    ],
+    correctIndex: 2,
+    explanation:
+      "Mesokurtik adalah keruncingan normal (kurtosis = 3, excess = 0). Leptokurtik berarti lebih runcing dan berekor tebal (excess > 0). Platikurtik berarti lebih datar dan berekor tipis (excess < 0).",
+    reference: "Momen Keempat & Bentuk Distribusi",
+  },
+  {
+    id: "stat-22",
+    category: "statistika-dasar",
+    subtopic: "Mean Data Berkelompok",
+    difficulty: "mudah",
+    question:
+      "Tabel usia pekerja menunjukkan kelas 20–29 tahun (f = 10), 30–39 tahun (f = 20), dan 40–49 tahun (f = 10). Taksiran nilai rata-rata (mean) usia pekerja tersebut adalah...",
+    options: [
+      "30,0 tahun",
+      "33,5 tahun",
+      "34,5 tahun",
+      "35,0 tahun",
+      "36,5 tahun",
+    ],
+    correctIndex: 2,
+    explanation:
+      "Titik tengah tiap kelas berturut-turut: 24,5; 34,5; dan 44,5. Mean = (10×24,5 + 20×34,5 + 10×44,5) / 40 = (245 + 690 + 445) / 40 = 1380 / 40 = 34,5 tahun.",
+    reference: "Ukuran Pemusatan Data Berkelompok",
+  },
+  {
+    id: "stat-23",
+    category: "statistika-dasar",
+    subtopic: "Modus Data Berkelompok",
+    difficulty: "sedang",
+    question:
+      "Pada tabel distribusi frekuensi pendapatan berkelompok: kelas 2–4 juta (f = 8), kelas 4–6 juta (f = 18), dan kelas 6–8 juta (f = 10) dengan batas kelas kontinu. Taksiran nilai Modus adalah...",
+    options: [
+      "Rp4,89 juta",
+      "Rp5,11 juta",
+      "Rp5,25 juta",
+      "Rp5,33 juta",
+      "Rp5,50 juta",
+    ],
+    correctIndex: 1,
+    explanation:
+      "Kelas modus berada pada frekuensi terbesar yaitu 4–6 juta (L = 4, p = 2, d₁ = 18 − 8 = 10, d₂ = 18 − 10 = 8). Mo = L + p × [d₁ / (d₁ + d₂)] = 4 + 2 × (10 / 18) = 4 + 1,111 = Rp5,11 juta.",
+    reference: "Ukuran Pemusatan Data Berkelompok",
+  },
+  {
+    id: "stat-24",
+    category: "statistika-dasar",
+    subtopic: "Hubungan Empiris Skewness Pearson",
+    difficulty: "sedang",
+    question:
+      "Pada distribusi yang sedikit miring (moderately skewed), berlaku hubungan empiris Pearson: Mean − Modus ≈ 3 × (Mean − Median). Jika diketahui Mean = 60 dan Median = 57, maka taksiran Modus distribusi tersebut adalah...",
+    options: ["51", "53", "54", "55", "58"],
+    correctIndex: 0,
+    explanation:
+      "Mean − Modus ≈ 3 × (60 − 57) = 9, sehingga Modus ≈ 60 − 9 = 51.",
+    reference: "Hubungan Empiris Pemusatan Data",
+  },
+  {
+    id: "stat-25",
+    category: "statistika-dasar",
+    subtopic: "Rata-rata Tertimbang (Weighted Mean)",
+    difficulty: "mudah",
+    question:
+      "Sebuah kabupaten memiliki 3 wilayah: Wilayah Barat (rata-rata pengeluaran Rp1,2 juta; bobot populasi 50%), Wilayah Tengah (Rp1,5 juta; bobot 30%), dan Wilayah Timur (Rp2,0 juta; bobot 20%). Rata-rata pengeluaran kabupaten tersebut adalah...",
+    options: [
+      "Rp1,42 juta",
+      "Rp1,45 juta",
+      "Rp1,50 juta",
+      "Rp1,55 juta",
+      "Rp1,57 juta",
+    ],
+    correctIndex: 1,
+    explanation:
+      "Weighted Mean = (0,50 × 1,2) + (0,30 × 1,5) + (0,20 × 2,0) = 0,60 + 0,45 + 0,40 = Rp1,45 juta.",
+    reference: "Ukuran Pemusatan Tertimbang",
+  },
+  {
+    id: "stat-26",
+    category: "statistika-dasar",
+    subtopic: "Indeks Rantai (Chain Index)",
+    difficulty: "sulit",
+    question:
+      "Jika Indeks Harga tahun 2024 terhadap 2023 adalah 105, dan Indeks Harga tahun 2025 terhadap 2024 adalah 110, maka Indeks Berantai tahun 2025 dengan tahun dasar 2023 = 100 adalah...",
+    options: ["107,5", "115,0", "115,5", "116,0", "121,0"],
+    correctIndex: 2,
+    explanation:
+      "Indeks berantai dihitung dengan mengalikan indeks tautan: I_(2025/2023) = (105 × 110) / 100 = 115,5.",
+    reference: "Angka Indeks Ekonomi",
+  },
+  {
+    id: "stat-27",
+    category: "statistika-dasar",
+    subtopic: "Bias Indeks Laspeyres vs Paasche",
+    difficulty: "sedang",
+    question:
+      "Ketika harga suatu komoditas melonjak tajam, konsumen cenderung mengurangi pembelian komoditas tersebut dan beralih ke barang substitusi yang lebih murah. Akibat mengabaikan perubahan keranjang konsumsi tersebut, Indeks Harga Laspeyres cenderung bersifat...",
+    options: [
+      "Underestimate terhadap kenaikan biaya hidup sebenarnya",
+      "Overestimate terhadap kenaikan biaya hidup sebenarnya",
+      "Selalu sama persis dengan Indeks Paasche",
+      "Selalu bernilai lebih kecil dari 100",
+      "Bebas dari pengaruh tahun dasar",
+    ],
+    correctIndex: 1,
+    explanation:
+      "Indeks Laspeyres mengunci bobot kuantitas pada tahun dasar (Q₀) sebelum harga naik. Karena tidak memperhitungkan substitusi konsumen ke barang lebih murah, Laspeyres cenderung melebih-lebihkan (overestimate) kenaikan biaya hidup, sedangkan Paasche cenderung underestimate.",
+    reference: "Teori Angka Indeks",
+  },
+  {
+    id: "stat-28",
+    category: "statistika-dasar",
+    subtopic: "Identifikasi Skala Pengukuran (Kasus Khusus)",
+    difficulty: "mudah",
+    question:
+      "Dalam kuesioner evaluasi layanan statistik BPS, responden diminta memilih tingkat kepuasan: 1 = Sangat Tidak Puas, 2 = Tidak Puas, 3 = Cukup, 4 = Puas, 5 = Sangat Puas (Skala Likert murni), serta mengisi Kode Wilayah Provinsi (misal '33' untuk Jawa Tengah). Skala pengukuran kedua data tersebut berturut-turut adalah...",
+    options: [
+      "Interval dan Nominal",
+      "Ordinal dan Nominal",
+      "Ordinal dan Ordinal",
+      "Rasio dan Nominal",
+      "Interval dan Interval",
+    ],
+    correctIndex: 1,
+    explanation:
+      "Pilihan kategori kepuasan memiliki urutan tingkatan namun jarak antar-kategori belum tentu identik secara kuantitatif sehingga berskala Ordinal. Kode wilayah '33' hanya sebagai label identitas geografis tanpa makna urutan besaran sehingga berskala Nominal.",
+    reference: "Klasifikasi Skala Data Survei",
+  },
+  {
+    id: "stat-29",
+    category: "statistika-dasar",
+    subtopic: "Trimmed Mean untuk Mengatasi Outlier",
+    difficulty: "sedang",
+    question:
+      "Diketahui 10 data terurut: 2, 5, 6, 7, 8, 9, 10, 11, 12, 80. Untuk meredam pengaruh nilai ekstrem tanpa langsung memakainya atau menebak median saja, seorang statistisi menghitung 10% Trimmed Mean (memangkas 10% data terendah dan 10% tertinggi). Nilai 10% Trimmed Mean tersebut adalah...",
+    options: ["7,5", "8,0", "8,5", "9,0", "15,0"],
+    correctIndex: 2,
+    explanation:
+      "10% dari 10 data adalah 1 observasi di ujung kiri (2) dan 1 observasi di ujung kanan (80). Sisa 8 data: 5 + 6 + 7 + 8 + 9 + 10 + 11 + 12 = 68. Maka Trimmed Mean = 68 / 8 = 8,5.",
+    reference: "Statistika Robust & Pemusatan Data",
+  },
+  {
+    id: "stat-30",
+    category: "statistika-dasar",
+    subtopic: "Transformasi Koefisien Variasi",
+    difficulty: "sulit",
+    question:
+      "Sebuah gugus data positif memiliki rata-rata 40 dan simpangan baku 8 (sehingga Koefisien Variasi = 20%). Jika seluruh nilai data dikalikan 2 (tanpa ditambah konstanta), maka Koefisien Variasi yang baru adalah...",
+    options: ["10%", "20%", "40%", "80%", "Tidak dapat ditentukan"],
+    correctIndex: 1,
+    explanation:
+      "Ketika seluruh data dikali konstanta positif a = 2, rata-rata menjadi 2×40 = 80 dan simpangan baku juga menjadi 2×8 = 16. Akibatnya KV baru = (16 / 80) × 100% = 20% (invarian terhadap perubahan skala satuan!).",
+    reference: "Sifat Ukuran Penyebaran",
+  },
+  // ================= TAMBAHAN FR SKB & KISI-KISI: PROBABILITAS (+14 = 30) =================
+  {
+    id: "prob-17",
+    category: "probabilitas",
+    subtopic: "Distribusi Hipergeometrik (Hitung Eksak)",
+    difficulty: "sulit",
+    question:
+      "Sebuah kotak arsip berisi 8 dokumen survei: 3 dokumen berkategori 'Belum Lengkap' dan 5 dokumen 'Lengkap'. Jika petugas pengawas mengambil 2 dokumen secara acak TANPA pengembalian, peluang tepat 1 dokumen berkategori 'Belum Lengkap' adalah...",
+    options: ["15/56", "15/28", "3/8", "9/64", "21/28"],
+    correctIndex: 1,
+    explanation:
+      "Menggunakan Distribusi Hipergeometrik: P(X=1) = [C(3,1) × C(5,1)] / C(8,2) = (3 × 5) / 28 = 15/28.",
+    reference: "Distribusi Peluang Diskrit",
+  },
+  {
+    id: "prob-18",
+    category: "probabilitas",
+    subtopic: "Distribusi Geometrik",
+    difficulty: "sedang",
+    question:
+      "Peluang seorang petugas lapangan berhasil menemui kepala rumah tangga pada satu kali kunjungan adalah p = 0,4 (independen antar-kunjungan). Peluang petugas tersebut BARU berhasil pada kunjungan ke-3 adalah...",
+    options: ["0,064", "0,096", "0,144", "0,216", "0,432"],
+    correctIndex: 2,
+    explanation:
+      "Menggunakan Distribusi Geometrik: gagal pada kunjungan 1 dan 2, lalu berhasil pada ke-3. P(X = 3) = (1 − 0,4)² × 0,4 = (0,6)² × 0,4 = 0,36 × 0,4 = 0,144.",
+    reference: "Distribusi Geometrik",
+  },
+  {
+    id: "prob-19",
+    category: "probabilitas",
+    subtopic: "Peluang Bersyarat Tabel Kontingensi",
+    difficulty: "sedang",
+    question:
+      "Dari 200 responden survei: 120 berdomisili di perkotaan (30 di antaranya bekerja di sektor pertanian) dan 80 di perdesaan (50 bekerja di sektor pertanian). Jika seorang responden dipilih acak dan diketahui bekerja di sektor pertanian, peluang ia berdomisili di perdesaan adalah...",
+    options: ["3/8", "5/8", "5/20", "3/5", "8/20"],
+    correctIndex: 1,
+    explanation:
+      "Total pekerja pertanian = 30 + 50 = 80 orang. Dari 80 orang tersebut, yang tinggal di perdesaan berjumlah 50. Maka P(Perdesaan | Pertanian) = 50 / 80 = 5/8.",
+    reference: "Peluang Bersyarat",
+  },
+  {
+    id: "prob-20",
+    category: "probabilitas",
+    subtopic: "Teorema Bayes (Kontrol Kualitas Data)",
+    difficulty: "sulit",
+    question:
+      "Proses entri data dilakukan oleh Tim A (60% berkas, tingkat salah entri 2%) dan Tim B (40% berkas, tingkat salah entri 5%). Jika ditemukan 1 berkas yang salah entri, peluang berkas tersebut dikerjakan oleh Tim B adalah...",
+    options: ["10/32", "12/32", "20/32", "22/32", "2/5"],
+    correctIndex: 2,
+    explanation:
+      "P(Salah) = (0,60 × 0,02) + (0,40 × 0,05) = 0,012 + 0,020 = 0,032. Dengan Teorema Bayes, P(Tim B | Salah) = 0,020 / 0,032 = 20 / 32 (atau 5/8 = 0,625).",
+    reference: "Teorema Bayes",
+  },
+  {
+    id: "prob-21",
+    category: "probabilitas",
+    subtopic: "Aturan Empiris Distribusi Normal",
+    difficulty: "mudah",
+    question:
+      "Nilai skor ujian berdistribusi Normal dengan rata-rata 75 dan simpangan baku 5. Persentase peserta yang memperoleh skor antara 65 hingga 85 (rentang μ ± 2σ) mendekati...",
+    options: ["68,3%", "80,0%", "90,0%", "95,4%", "99,7%"],
+    correctIndex: 3,
+    explanation:
+      "Rentang 65 sampai 85 sama dengan 75 ± 2(5) yaitu μ ± 2σ. Berdasarkan aturan empiris Normal (68–95–99,7), sekitar 95,44% observasi berada di dalam μ ± 2σ.",
+    reference: "Sifat Kurva Normal",
+  },
+  {
+    id: "prob-22",
+    category: "probabilitas",
+    subtopic: "Kovarians & Varians Tak Bebas",
+    difficulty: "sulit",
+    question:
+      "Diketahui dua peubah acak X dan Y TIDAK saling bebas, dengan Var(X) = 9, Var(Y) = 16, dan Cov(X, Y) = 6. Berapakah nilai Var(X − Y)?",
+    options: ["7", "13", "25", "31", "37"],
+    correctIndex: 1,
+    explanation:
+      "Untuk peubah tak bebas: Var(X − Y) = Var(X) + Var(Y) − 2·Cov(X, Y) = 9 + 16 − 2(6) = 25 − 12 = 13.",
+    reference: "Aljabar Peubah Acak Multivariat",
+  },
+  {
+    id: "prob-23",
+    category: "probabilitas",
+    subtopic: "Pendekatan Poisson terhadap Binomial",
+    difficulty: "sedang",
+    question:
+      "Peluang sebuah halaman kuesioner memiliki salah cetak sangat kecil yakni p = 0,005. Dalam satu bundel berisi n = 400 halaman, parameter rata-rata λ yang tepat untuk mengaproksimasi jumlah halaman salah cetak dengan Distribusi Poisson adalah...",
+    options: ["0,5", "1,0", "2,0", "4,0", "20,0"],
+    correctIndex: 2,
+    explanation:
+      "Ketika n besar dan p sangat kecil (np moderat), Binomial(n, p) dapat didekati dengan Poisson(λ = n × p). Di sini λ = 400 × 0,005 = 2,0.",
+    reference: "Aproksimasi Distribusi Peluang",
+  },
+  {
+    id: "prob-24",
+    category: "probabilitas",
+    subtopic: "Sifat Aditif Distribusi Poisson",
+    difficulty: "sedang",
+    question:
+      "Banyaknya kesalahan input dari Petugas 1 berdistribusi X₁ ~ Poisson(3) dan dari Petugas 2 berdistribusi X₂ ~ Poisson(5) secara independen. Distribusi jumlah total kesalahan X₁ + X₂ adalah...",
+    options: [
+      "Poisson(4)",
+      "Poisson(8)",
+      "Poisson(15)",
+      "Normal(8, 15)",
+      "Binomial(8, 0,5)",
+    ],
+    correctIndex: 1,
+    explanation:
+      "Berdasarkan sifat reproduktif (aditif) distribusi Poisson: jika X₁ ~ Poisson(λ₁) dan X₂ ~ Poisson(λ₂) independen, maka X₁ + X₂ ~ Poisson(λ₁ + λ₂) = Poisson(3 + 5) = Poisson(8).",
+    reference: "Sifat Reproduktif Distribusi",
+  },
+  {
+    id: "prob-25",
+    category: "probabilitas",
+    subtopic: "Distribusi Eksponensial (Memoryless)",
+    difficulty: "sedang",
+    question:
+      "Jika banyaknya kedatangan responden ke posko pendataan per jam mengikuti proses Poisson dengan laju rata-rata λ = 4 orang/jam, maka rata-rata waktu tunggu antar-kedatangan mengikuti Distribusi Eksponensial dengan nilai harapan...",
+    options: [
+      "4 jam",
+      "2 jam",
+      "1 jam",
+      "15 menit (0,25 jam)",
+      "10 menit (0,17 jam)",
+    ],
+    correctIndex: 3,
+    explanation:
+      "Jika laju kedatangan Poisson adalah λ = 4 per jam, maka waktu antar-kejadian X ~ Eksponensial(λ) memiliki nilai harapan E(X) = 1/λ = 1/4 jam = 15 menit.",
+    reference: "Proses Poisson & Distribusi Eksponensial",
+  },
+  {
+    id: "prob-26",
+    category: "probabilitas",
+    subtopic: "Distribusi Uniform Kontinu",
+    difficulty: "mudah",
+    question:
+      "Waktu keterlambatan pengiriman berkas berdistribusi Seragam Kontinu X ~ Uniform(0, 20) menit. Peluang berkas mengalami keterlambatan antara 6 hingga 11 menit adalah...",
+    options: ["0,20", "0,25", "0,30", "0,40", "0,55"],
+    correctIndex: 1,
+    explanation:
+      "Pada Uniform(a, b), P(c < X < d) = (d − c) / (b − a) = (11 − 6) / (20 − 0) = 5 / 20 = 0,25.",
+    reference: "Distribusi Kontinu",
+  },
+  {
+    id: "prob-27",
+    category: "probabilitas",
+    subtopic: "Hubungan Z², Chi-Square, t, dan F",
+    difficulty: "sulit",
+    question:
+      "Jika Z adalah peubah acak Normal Baku N(0, 1) dan t adalah peubah Student-t dengan derajat bebas ν = 10, pernyataan yang selalu benar secara teoretis adalah...",
+    options: [
+      "Z² ~ χ² dengan df = 1, dan t² ~ F dengan df₁ = 1, df₂ = 10",
+      "Z² ~ χ² dengan df = 2, dan t² ~ χ² dengan df = 10",
+      "Z ~ F(1, 1) dan t ~ N(0, 10)",
+      "Z² berdistribusi Normal Baku N(0, 1)",
+      "t² tidak pernah bernilai positif",
+    ],
+    correctIndex: 0,
+    explanation:
+      "Kuadrat dari satu peubah Normal Baku berdistribusi Chi-Square dengan df = 1 (Z² ~ χ²₁). Sedangkan kuadrat dari statistik t dengan df = ν identik dengan distribusi F dengan df pembilang = 1 dan df penyebut = ν (t²_ν ~ F_(1,ν)).",
+    reference: "Distribusi Sampling Turunan",
+  },
+  {
+    id: "prob-28",
+    category: "probabilitas",
+    subtopic: "Kombinatorika Pembentukan Tim Lapangan",
+    difficulty: "sedang",
+    question:
+      "Tersedia 5 kandidat PML dan 6 kandidat PPL. Akan dibentuk satu tim survei yang terdiri atas tepat 1 PML dan 3 PPL. Berapa banyak variasi susunan tim berbeda yang dapat dibentuk?",
+    options: ["25", "60", "80", "100", "120"],
+    correctIndex: 3,
+    explanation:
+      "Banyak cara memilih 1 PML dari 5 = C(5,1) = 5. Banyak cara memilih 3 PPL dari 6 = C(6,3) = (6×5×4)/(3×2×1) = 20. Total kombinasi = 5 × 20 = 100.",
+    reference: "Kombinatorika Terapan",
+  },
+  {
+    id: "prob-29",
+    category: "probabilitas",
+    subtopic: "Hukum Peluang Total",
+    difficulty: "sedang",
+    question:
+      "Sebuah survei didistribusikan ke 30% rumah tangga kota dan 70% rumah tangga desa. Tingkat keberhasilan wawancara pada kunjungan pertama di kota adalah 60% dan di desa 80%. Peluang seorang responden terpilih acak berhasil diwawancarai pada kunjungan pertama adalah...",
+    options: ["0,66", "0,70", "0,72", "0,74", "0,78"],
+    correctIndex: 3,
+    explanation:
+      "Menggunakan Hukum Peluang Total: P(Berhasil) = P(Kota)·P(Berhasil|Kota) + P(Desa)·P(Berhasil|Desa) = (0,30 × 0,60) + (0,70 × 0,80) = 0,18 + 0,56 = 0,74.",
+    reference: "Hukum Peluang Total",
+  },
+  {
+    id: "prob-30",
+    category: "probabilitas",
+    subtopic: "Peluang Gabungan Dua Kejadian Umum",
+    difficulty: "mudah",
+    question:
+      "Diketahui peluang seorang peserta lulus subtes Teori adalah P(A) = 0,70, peluang lulus subtes Praktik adalah P(B) = 0,60, dan peluang lulus keduanya P(A ∩ B) = 0,45. Berapakah peluang peserta tersebut TIDAK lulus satu pun dari kedua subtes itu?",
+    options: ["0,10", "0,15", "0,20", "0,25", "0,85"],
+    correctIndex: 1,
+    explanation:
+      "P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = 0,70 + 0,60 − 0,45 = 0,85. Maka peluang tidak lulus keduanya adalah komplemennya: 1 − 0,85 = 0,15.",
+    reference: "Aksioma Peluang",
+  },
+  // ================= TAMBAHAN FR SKB & KISI-KISI: INFERENSIAL & MULTIVARIAT (+12 = 30) =================
+  {
+    id: "inf-19",
+    category: "inferensial",
+    subtopic: "Analisis Jalur (Path Analysis — Pengaruh Tidak Langsung)",
+    difficulty: "sedang",
+    question:
+      "Dalam model Analisis Jalur (Path Analysis) dengan variabel eksogen Pendidikan (X), variabel mediasi Produktivitas (M), dan variabel endogen Pendapatan (Y), diketahui koefisien jalur p_(MX) = 0,60 dan p_(YM) = 0,50, serta jalur langsung p_(YX) = 0,25. Berapakah besar pengaruh TIDAK LANGSUNG (indirect effect) dan pengaruh TOTAL dari X terhadap Y?",
+    options: [
+      "Tidak langsung = 0,30; Total = 0,55",
+      "Tidak langsung = 0,15; Total = 0,40",
+      "Tidak langsung = 1,10; Total = 1,35",
+      "Tidak langsung = 0,30; Total = 0,30",
+      "Tidak langsung = 0,25; Total = 0,85",
+    ],
+    correctIndex: 0,
+    explanation:
+      "Pengaruh tidak langsung X → M → Y = p_(MX) × p_(YM) = 0,60 × 0,50 = 0,30. Pengaruh total = Pengaruh langsung + Pengaruh tidak langsung = 0,25 + 0,30 = 0,55.",
+    reference: "FR SKB BPS: Path Analysis",
+  },
+  {
+    id: "inf-20",
+    category: "inferensial",
+    subtopic: "Analisis Jalur (Mediasi Penuh vs Parsial)",
+    difficulty: "sulit",
+    question:
+      "Dalam analisis jalur, sebelum memasukkan variabel mediasi M, pengaruh X terhadap Y signifikan. Setelah M dimasukkan ke dalam model, pengaruh tidak langsung X → M → Y menjadi signifikan, sedangkan pengaruh langsung X → Y turun hingga TIDAK signifikan secara statistik. Kondisi ini menunjukkan peran M sebagai...",
+    options: [
+      "Variabel moderator murni",
+      "Variabel mediasi penuh (full mediation)",
+      "Variabel mediasi parsial (partial mediation)",
+      "Variabel pengganggu (confounding tanpa efek mediasi)",
+      "Pelanggaran asumsi identifikasi model",
+    ],
+    correctIndex: 1,
+    explanation:
+      "Mediasi penuh (full mediation) terjadi apabila seluruh efek X ke Y bekerja lewat M sehingga koefisien jalur langsung X → Y menjadi tidak signifikan saat M dikontrol. Jika jalur langsung masih signifikan namun nilainya mengecil, disebut mediasi parsial.",
+    reference: "Analisis Jalur & Pemodelan Struktural",
+  },
+  {
+    id: "inf-21",
+    category: "inferensial",
+    subtopic: "Uji t Berpasangan (Paired t-Test)",
+    difficulty: "mudah",
+    question:
+      "Untuk menguji efektivitas pelatihan metode CAPI terhadap kecepatan wawancara petugas yang SAMA (diukur waktu pengerjaan sebelum pelatihan dan sesudah pelatihan pada 25 petugas yang identik), uji parametrik yang paling tepat adalah...",
+    options: [
+      "Independent Samples t-Test",
+      "Paired Samples t-Test (Uji t Berpasangan)",
+      "One-Way ANOVA",
+      "Chi-Square Independensi",
+      "Korelasi Rank Spearman",
+    ],
+    correctIndex: 1,
+    explanation:
+      "Karena dua pengukuran (sebelum dan sesudah) berasal dari subjek yang sama sehingga saling berpasangan/tidak independen, uji parametrik yang tepat adalah Paired t-Test pada selisih dᵢ = Sesudah − Sebelum.",
+    reference: "Pengujian Hipotesis Dua Sampel",
+  },
+  {
+    id: "inf-22",
+    category: "inferensial",
+    subtopic: "Dampak Heteroskedastisitas pada Regresi OLS",
+    difficulty: "sedang",
+    question:
+      "Seorang statistisi mendeteksi adanya masalah heteroskedastisitas pada model regresi OLS melalui uji Breusch-Pagan / Glejser. Konsekuensi teoretis yang paling akurat atas kondisi tersebut adalah...",
+    options: [
+      "Koefisien dugaan OLS menjadi bias dan tidak konsisten",
+      "Nilai R² otomatis menjadi nol",
+      "Estimator OLS tetap tak bias dan konsisten, tetapi Standard Error tidak valid sehingga uji t dan uji F menyesatkan",
+      "Menyebabkan multikolinearitas sempurna antar-variabel X",
+      "Model hanya dapat diselesaikan dengan mengganti Y menjadi variabel biner",
+    ],
+    correctIndex: 2,
+    explanation:
+      "Ketika varian galat tidak konstan (heteroskedastisitas), taksiran koefisien β̂ OLS tetap tak bias (unbiased) dan konsisten, tetapi tidak lagi efisien (bukan BLUE) dan rumus standard error standar menjadi salah sehingga t-hitung/p-value tidak valid.",
+    reference: "Ekonometrika & Asumsi Klasik OLS",
+  },
+  {
+    id: "inf-23",
+    category: "inferensial",
+    subtopic: "R² vs Adjusted R² dalam Regresi Berganda",
+    difficulty: "sedang",
+    question:
+      "Mengapa dalam regresi linear berganda yang membandingkan model dengan jumlah variabel independen (k) berbeda, peneliti lebih disarankan melihat Adjusted R² dibandingkan R² biasa?",
+    options: [
+      "Karena R² biasa nilainya dapat menjadi negatif",
+      "Karena R² biasa selalu naik (atau minimal tetap) setiap ada penambahan variabel X baru meski tidak relevan, sedangkan Adjusted R² memberi penalti atas penambahan variabel yang tidak informatif",
+      "Karena Adjusted R² tidak memerlukan asumsi linearitas",
+      "Karena Adjusted R² mengukur koefisien korelasi biner",
+      "Karena R² biasa hanya berlaku jika k = 1",
+    ],
+    correctIndex: 1,
+    explanation:
+      "Nilai R² tidak pernah turun saat variabel bebas baru ditambahkan, bahkan jika variabel tersebut acak. Adjusted R² memperhitungkan derajat bebas (n − k − 1) sehingga akan turun jika tambahan variabel baru tidak menaikkan daya jelas model secara sepadan.",
+    reference: "Analisis Regresi Berganda",
+  },
+  {
+    id: "inf-24",
+    category: "inferensial",
+    subtopic: "Regresi Logistik Biner & Odds Ratio",
+    difficulty: "sulit",
+    question:
+      "Dalam pemodelan status kemiskinan rumah tangga (Y = 1 jika Miskin, Y = 0 jika Tidak Miskin) dengan Regresi Logistik Biner, diperoleh koefisien untuk variabel 'Kepala RT Tidak Tamat SD' sebesar β = 0,693 (dengan e^(0,693) ≈ 2,0). Interpretasi paling tepat adalah...",
+    options: [
+      "Rumah tangga tersebut pasti miskin dengan probabilitas 200%",
+      "Peluang (probability) miskin meningkat persis sebesar 69,3 poin persentase",
+      "Odds rumah tangga tersebut untuk berada dalam status miskin adalah sekitar 2 kali lipat dibandingkan kelompok pembanding (ceteris paribus)",
+      "Pengeluaran rumah tangga turun sebesar Rp2 juta",
+      "Model mengalami multikolinearitas karena Odds Ratio > 1",
+    ],
+    correctIndex: 2,
+    explanation:
+      "Pada regresi logistik, exp(β) = e^β menyatakan Odds Ratio (OR). Nilai OR = 2,0 berarti kecenderungan/odds terjadinya Y = 1 pada kategori tersebut adalah 2 kali lipat kategori referensi.",
+    reference: "Analisis Peubah Ganda & Regresi Logistik",
+  },
+  {
+    id: "inf-25",
+    category: "inferensial",
+    subtopic: "Membaca Tabel ANOVA",
+    difficulty: "sedang",
+    question:
+      "Suatu eksperimen RAL membandingkan 4 perlakuan (k = 4) pada total 24 unit percobaan (N = 24). Diketahui Jumlah Kuadrat Perlakuan (JKP) = 90 dan Jumlah Kuadrat Galat (JKG) = 100. Berapakah nilai F-hitung pada tabel ANOVA tersebut?",
+    options: ["3,00", "4,50", "6,00", "9,00", "18,00"],
+    correctIndex: 2,
+    explanation:
+      "df Perlakuan = k − 1 = 4 − 1 = 3, sehingga KTP = 90 / 3 = 30. df Galat = N − k = 24 − 4 = 20, sehingga KTG = 100 / 20 = 5. Maka F-hitung = KTP / KTG = 30 / 5 = 6,00.",
+    reference: "Analysis of Variance (ANOVA)",
+  },
+  {
+    id: "inf-26",
+    category: "inferensial",
+    subtopic: "Rancangan Bujur Sangkar Latin (RBSL)",
+    difficulty: "sedang",
+    question:
+      "Berbeda dari Rancangan Acak Kelompok (RAK) yang mengendalikan keragaman dari 1 arah, Rancangan Bujur Sangkar Latin (RBSL) digunakan apabila unit percobaan memiliki sumber keragaman luar dari...",
+    options: [
+      "Tidak ada sumber keragaman sama sekali (homogen penuh)",
+      "2 arah sekaligus (misal perbedaan arah baris dan arah kolom)",
+      "3 atau lebih faktor perlakuan yang diinteraksikan",
+      "Data yang hanya berskala nominal",
+      "Pengamatan berulang pada waktu yang tidak beraturan",
+    ],
+    correctIndex: 1,
+    explanation:
+      "RBSL membentuk blok 2 arah (baris dan kolom) dengan syarat jumlah perlakuan = jumlah baris = jumlah kolom, sehingga setiap perlakuan muncul tepat satu kali di tiap baris dan tiap kolom.",
+    reference: "Rancangan Percobaan (RAL, RAK, RBSL)",
+  },
+  {
+    id: "inf-27",
+    category: "inferensial",
+    subtopic: "Rancangan Faktorial & Efek Interaksi",
+    difficulty: "sulit",
+    question:
+      "Dalam penelitian yang menguji kombinasi 3 jenis moda survei (Faktor A) dan 2 skema insentif (Faktor B) secara bersamaan, keuntungan utama menggunakan Rancangan Faktorial dibanding menguji Faktor A dan B secara terpisah adalah...",
+    options: [
+      "Membutuhkan jumlah total ulangan yang jauh lebih sedikit untuk tiap sel",
+      "Menghapus kebutuhan akan kelompok kontrol",
+      "Dapat mendeteksi dan mengukur Efek Interaksi antara Faktor A dan Faktor B",
+      "Tidak memerlukan asumsi homogenitas varians galat",
+      "Selalu menghasilkan p-value yang lebih kecil dari 0,01",
+    ],
+    correctIndex: 2,
+    explanation:
+      "Percobaan faktor tunggal sekaligus tidak bisa mengetahui apakah pengaruh Faktor A berubah ketika level Faktor B berubah. Rancangan Faktorial memungkinkan pengujian Efek Utama (main effects) sekaligus Efek Interaksi (A × B).",
+    reference: "Rancangan Percobaan Faktorial",
+  },
+  {
+    id: "inf-28",
+    category: "inferensial",
+    subtopic: "Uji Non-Parametrik Berpasangan & k-Sampel Terkait",
+    difficulty: "sedang",
+    question:
+      "Pada data berskala ordinal atau ketika sebaran data melanggar asumsi normalitas berat, uji non-parametrik yang menjadi padanan bagi Paired t-Test (2 pengukuran berpasangan) dan Repeated Measures ANOVA (>2 pengukuran berulang pada subjek sama) berturut-turut adalah...",
+    options: [
+      "Mann-Whitney U dan Kruskal-Wallis",
+      "Wilcoxon Signed-Rank dan Uji Friedman",
+      "Spearman Rho dan Chi-Square",
+      "Kolmogorov-Smirnov dan Levene Test",
+      "Uji Friedman dan Wilcoxon Signed-Rank",
+    ],
+    correctIndex: 1,
+    explanation:
+      "Untuk sampel berpasangan/berulang non-parametrik: 2 kondisi memakai Wilcoxon Signed-Rank Test, sedangkan 3 atau lebih kondisi memakai Uji Friedman. (Untuk sampel independen memakai Mann-Whitney U dan Kruskal-Wallis).",
+    reference: "Statistika Non-Parametrik",
+  },
+  {
+    id: "inf-29",
+    category: "inferensial",
+    subtopic: "Chi-Square Goodness of Fit",
+    difficulty: "sedang",
+    question:
+      "Seorang peneliti menguji apakah distribusi persentase mata pencaharian penduduk di suatu kecamatan masih sesuai dengan proporsi standar sensus 10 tahun lalu yang terdiri atas k = 5 kategori sektor usaha (tanpa menaksir parameter tambahan dari sampel). Derajat bebas (df) uji Chi-Square Goodness of Fit adalah...",
+    options: ["1", "3", "4", "5", "8"],
+    correctIndex: 2,
+    explanation:
+      "Pada uji Goodness of Fit (kecocokan distribusi) dengan k kategori dan 0 parameter yang ditaksir dari sampel, derajat bebasnya adalah df = k − 1 − 0 = 5 − 1 = 4.",
+    reference: "Uji Kecocokan Distribusi",
+  },
+  {
+    id: "inf-30",
+    category: "inferensial",
+    subtopic: "Single Exponential Smoothing (Peramalan)",
+    difficulty: "sedang",
+    question:
+      "Pada metode Single Exponential Smoothing dengan konstanta pemulusan α = 0,2, diketahui nilai peramalan periode ke-t adalah Fₜ = 100 dan nilai aktual periode ke-t adalah Yₜ = 115. Nilai peramalan untuk periode ke-(t+1) adalah...",
+    options: ["102", "103", "105", "112", "115"],
+    correctIndex: 1,
+    explanation:
+      "Rumus Exponential Smoothing: F_(t+1) = Fₜ + α(Yₜ − Fₜ) = 100 + 0,2 × (115 − 100) = 100 + 0,2 × 15 = 100 + 3 = 103.",
+    reference: "Peramalan Deret Waktu",
+  },
 ];

@@ -19,7 +19,7 @@ const all = [...umum, ...khusus];
 const esc = (s) => `'${String(s).replace(/'/g, "''")}'`;
 
 const lines = [
-  "-- Seed otomatis 80 soal SKB Statistisi Ahli Pertama BPS",
+  `-- Seed otomatis ${all.length} soal SKB Statistisi Ahli Pertama BPS`,
   "-- Jalankan setelah supabase/schema.sql di Supabase SQL Editor",
   "",
   "insert into public.bps_skb_questions (id, category, subtopic, difficulty, question, options, correct_index, explanation, reference)",
