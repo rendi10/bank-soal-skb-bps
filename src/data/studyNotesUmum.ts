@@ -1,0 +1,437 @@
+import type { StudyNote } from "./studyTypes";
+
+export const STUDY_NOTES_UMUM: StudyNote[] = [
+  {
+    category: "statistika-dasar",
+    title: "Statistika Dasar, Ukuran Data, Pencilan & Angka Indeks",
+    summary:
+      "Materi fondasi Kemampuan Umum: skala pengukuran NOIR, jenis grafik, pemusatan & penyebaran data tunggal/berkelompok, sifat aljabar transformasi linear, kemencengan distribusi, dan angka indeks ekonomi.",
+    modules: [
+      {
+        id: "sd-1",
+        title: "Modul 1.1 — Pengertian Dasar & 4 Skala Pengukuran (NOIR)",
+        summary: "Membedakan statistik vs statistika serta menentukan skala pengukuran variabel survei.",
+        concepts: [
+          {
+            heading: "Statistik vs Statistika & Datum vs Data",
+            body: "Statistika adalah ilmu pengetahuan yang mempelajari cara pengumpulan, pengolahan, penyajian, analisis, hingga penarikan kesimpulan data. Statistik adalah nilai ringkas yang dihitung dari sampel (misal rata-rata sampel x̄), sedangkan ukuran dari populasi disebut parameter (misal μ). Fakta tunggal disebut datum, kumpulan datum disebut data.",
+          },
+          {
+            heading: "4 Skala Pengukuran (Nominal, Ordinal, Interval, Rasio)",
+            body: "Nominal hanya mengklasifikasi kategori tanpa urutan (jenis kelamin, kode wilayah, agama). Ordinal memiliki tingkatan urutan namun selisih antar-tingkat tidak seragam (ranking, kepuasan, jenjang pendidikan). Interval memiliki jarak satuan seragam tanpa titik nol mutlak (suhu °C/°F, tahun kalender). Rasio memiliki jarak seragam sekaligus titik nol mutlak sehingga operasi perbandingan kelipatan sah (pendapatan, usia, produksi padi).",
+          },
+        ],
+        table: {
+          title: "Ringkasan Sifat Skala Pengukuran (NOIR)",
+          headers: ["Skala", "Membedakan", "Urutan", "Jarak Sama", "Nol Mutlak", "Statistik yang Sah"],
+          rows: [
+            ["Nominal", "Ya", "Tidak", "Tidak", "Tidak", "Modus, frekuensi, persentase"],
+            ["Ordinal", "Ya", "Ya", "Tidak", "Tidak", "Modus, Median, Kuartil, Spearman"],
+            ["Interval", "Ya", "Ya", "Ya", "Tidak", "Mean, SD, Korelasi Pearson"],
+            ["Rasio", "Ya", "Ya", "Ya", "Ya", "Semua (+ Koefisien Variasi, Rata-rata Ukur)"],
+          ],
+        },
+        tips: [
+          "Suhu 0 °C bukan berarti tidak ada panas/energi sehingga berskala Interval; sedangkan 0 Kelvin adalah nol mutlak (Rasio).",
+        ],
+      },
+      {
+        id: "sd-2",
+        title: "Modul 1.2 — Penyajian Data & Pemilihan Grafik",
+        summary: "Menentukan tabel dan diagram yang tepat sesuai jenis variabel dan tujuan analisis.",
+        concepts: [
+          {
+            heading: "Diagram Data Kategorik vs Numerik",
+            body: "Diagram batang dan diagram lingkaran (pie chart) digunakan untuk data kategorik/diskrit (nominal/ordinal). Histogram dan poligon frekuensi digunakan untuk data numerik kontinu berkelompok (batang histogram saling menempel tanpa celah).",
+          },
+          {
+            heading: "Ogive, Boxplot & Scatter Plot",
+            body: "Ogive menggambarkan distribusi frekuensi kumulatif (kurang dari / lebih dari). Boxplot (diagram kotak-garis) menampilkan 5 ringkasan angka (Min, Q₁, Median, Q₃, Maks) sekaligus pencilan. Diagram pencar (scatter plot) memetakan hubungan dua variabel numerik (X, Y) beserta arah dan pola korelasinya.",
+          },
+        ],
+      },
+      {
+        id: "sd-3",
+        title: "Modul 1.3 — Ukuran Pemusatan (Tunggal, Berkelompok, Ukur & Harmonik)",
+        summary: "Penghitungan Mean, Median, Modus, Rata-rata Gabungan, Rata-rata Ukur, dan Harmonik.",
+        concepts: [
+          {
+            heading: "Mean, Median & Modus",
+            body: "Mean (rata-rata hitung) sensitif terhadap nilai ekstrem (pencilan). Median adalah nilai tengah data terurut sehingga tahan (robust) terhadap pencilan. Modus adalah nilai dengan frekuensi terbanyak dan satu-satunya ukuran pemusatan yang sah untuk skala nominal.",
+          },
+          {
+            heading: "Kapan Memakai Rata-rata Ukur vs Harmonik?",
+            body: "Rata-rata Ukur (Geometric Mean) dipakai untuk menghitung rata-rata laju pertumbuhan atau rasio indeks antar-periode. Rata-rata Harmonik dipakai untuk menghitung rata-rata kecepatan/laju apabila jarak atau beban tiap segmen sama.",
+          },
+        ],
+        formulas: [
+          {
+            name: "Rata-rata Gabungan",
+            formula: "x̄_gab = (n₁·x̄₁ + n₂·x̄₂) / (n₁ + n₂)",
+            note: "Menggabungkan rata-rata dari dua atau lebih subkelompok dengan ukuran berbeda.",
+          },
+          {
+            name: "Median Data Berkelompok",
+            formula: "Me = b + [((n/2 − F) / fₘ) × p]",
+            note: "b = tepi bawah kelas median, F = frek. kumulatif sebelum kelas median, fₘ = frek. kelas median, p = panjang kelas.",
+          },
+          {
+            name: "Rata-rata Ukur & Harmonik (2 nilai)",
+            formula: "G = √(a·b)   |   H = 2ab / (a + b)",
+            note: "Urutan umum untuk bilangan positif tak sama: H < G < x̄.",
+          },
+        ],
+        example: {
+          problem: "Kecepatan pergi 40 km/jam dan pulang 60 km/jam pada rute yang sama. Berapa rata-rata kecepatannya?",
+          steps: [
+            "Karena jarak pulang dan pergi sama, gunakan Rata-rata Harmonik.",
+            "H = (2 × 40 × 60) / (40 + 60) = 4.800 / 100 = 48.",
+          ],
+          answer: "48 km/jam (bukan 50 km/jam).",
+        },
+      },
+      {
+        id: "sd-4",
+        title: "Modul 1.4 — Ukuran Penyebaran, Transformasi Linear, Skewness & Pencilan",
+        summary: "Varians sampel vs populasi, koefisien variasi, efek pergeseran/skala, kemencengan, dan pagar Tukey.",
+        concepts: [
+          {
+            heading: "Varians Sampel, Simpangan Baku & Koefisien Variasi",
+            body: "Range = Maks − Min. Simpangan kuartil Qd = (Q₃ − Q₁)/2. Varians sampel membagi jumlah kuadrat simpangan dengan (n − 1) agar menjadi penduga tak bias bagi varians populasi σ². Koefisien Variasi (CV) mengukur keragaman relatif dalam persen sehingga dapat membandingkan dua data berbeda satuan (misal tinggi badan vs berat badan).",
+          },
+          {
+            heading: "Sifat Transformasi Linear Y = aX + b & Kemencengan",
+            body: "Menambah seluruh data dengan konstanta b menggeser Mean, Median, Modus, dan Kuartil sebesar +b, tetapi TIDAK mengubah Range, IQR, SD, maupun Varians. Mengali seluruh data dengan a mengubah SD(Y) = |a|·SD(X) dan Var(Y) = a²·Var(X). Pada distribusi menceng kanan (ekor panjang ke kanan), berlaku Modus < Median < Mean; pada distribusi menceng kiri berlaku Mean < Median < Modus.",
+          },
+        ],
+        formulas: [
+          {
+            name: "Varians Sampel & Koefisien Variasi",
+            formula: "s² = Σ(xᵢ − x̄)² / (n − 1)   |   CV = (s / x̄) × 100%",
+            note: "Data dengan CV lebih kecil berarti lebih seragam/homogen.",
+          },
+          {
+            name: "Deteksi Pencilan Pagar Tukey",
+            formula: "Pagar Bawah = Q₁ − 1,5·IQR   |   Pagar Atas = Q₃ + 1,5·IQR",
+            note: "IQR = Q₃ − Q₁. Pengamatan di luar pagar dikategorikan outlier.",
+          },
+        ],
+      },
+      {
+        id: "sd-5",
+        title: "Modul 1.5 — Angka Indeks Ekonomi",
+        summary: "Indeks harga sederhana serta indeks tertimbang Laspeyres, Paasche, Drobisch, dan Fisher.",
+        concepts: [
+          {
+            heading: "Laspeyres vs Paasche",
+            body: "Indeks Laspeyres menggunakan kuantitas tahun dasar (Q₀) sebagai penimbang tetap — praktis karena tidak perlu menyurvei ulang kuantitas tiap periode, tetapi cenderung melebih-lebihkan inflasi (overestimate) saat konsumen beralih ke barang substitusi lebih murah. Indeks Paasche menggunakan kuantitas tahun berjalan (Qₜ) sehingga cenderung underestimate.",
+          },
+          {
+            heading: "Indeks Drobisch & Indeks Ideal Fisher",
+            body: "Untuk meredam bias Laspeyres dan Paasche, Drobisch mengambil rata-rata aritmetik (L + P)/2, sedangkan Fisher Ideal mengambil rata-rata geometris √(L × P) yang dipakai luas dalam statistik harga dan PDB.",
+          },
+        ],
+        formulas: [
+          {
+            name: "Indeks Laspeyres & Paasche",
+            formula: "L = [Σ(Pₜ·Q₀)/Σ(P₀·Q₀)] × 100  |  P = [Σ(Pₜ·Qₜ)/Σ(P₀·Qₜ)] × 100",
+            note: "Fisher Ideal: F = √(L × P).",
+          },
+        ],
+      },
+    ],
+    flashcards: [
+      { id: "fc-sd-1", front: "Beda skala Interval vs Rasio?", back: "Interval tidak punya nol mutlak (suhu °C); Rasio punya nol mutlak sehingga kelipatan sah (rupiah, berat)." },
+      { id: "fc-sd-2", front: "Pembagi varians sampel (s²) vs populasi (σ²)?", back: "Sampel membagi dengan (n − 1); Populasi membagi dengan N." },
+      { id: "fc-sd-3", front: "Jika semua data ditambah 15, apa efek ke Mean & SD?", back: "Mean ikut bertambah 15; Simpangan Baku & Varians TETAP (tidak berubah)." },
+      { id: "fc-sd-4", front: "Urutan Mean, Median, Modus pada distribusi menceng kanan?", back: "Modus < Median < Mean (Mean tertarik oleh nilai besar di kanan)." },
+      { id: "fc-sd-5", front: "Rumus batas atas pencilan (Tukey fence)?", back: "Q₃ + 1,5 × IQR, dengan IQR = Q₃ − Q₁." },
+      { id: "fc-sd-6", front: "Bobot Indeks Laspeyres vs Paasche?", back: "Laspeyres pakai kuantitas tahun dasar (Q₀); Paasche pakai kuantitas tahun berjalan (Qₜ); Fisher = √(L × P)." },
+    ],
+    quickTraps: [
+      "Jangan tertukar antara varians populasi (pembagi N) dengan varians sampel (pembagi n − 1).",
+      "Pada kecepatan pulang-pergi jarak sama, gunakan Rata-rata Harmonik, bukan rata-rata aritmetik.",
+    ],
+  },
+  {
+    category: "probabilitas",
+    title: "Probabilitas, Teorema Bayes, Distribusi Peluang & CLT",
+    summary:
+      "Mencakup kombinatorika, hukum peluang, peluang bersyarat & Bayes, peubah acak diskrit/kontinu, distribusi diskrit & kontinu utama, hingga Teorema Limit Pusat.",
+    modules: [
+      {
+        id: "pr-1",
+        title: "Modul 2.1 — Kombinatorika & Hukum Dasar Peluang",
+        summary: "Permutasi vs kombinasi serta pembedaan kejadian saling bebas dan saling lepas.",
+        concepts: [
+          {
+            heading: "Permutasi (Urutan Penting) vs Kombinasi (Urutan Bebas)",
+            body: "Gunakan Permutasi P(n, r) = n! / (n − r)! jika urutan pemilihan menentukan jabatan berbeda (misal Ketua & Sekretaris). Gunakan Kombinasi C(n, r) = n! / [r!(n − r)!] jika hanya memilih anggota tim tanpa melihat urutan.",
+          },
+          {
+            heading: "Saling Bebas (Independen) vs Saling Lepas (Mutually Exclusive)",
+            body: "Dua kejadian A dan B saling bebas bila terjadinya A tidak memengaruhi peluang B: P(A ∩ B) = P(A)·P(B). Saling lepas berarti A dan B tidak mungkin terjadi bersamaan: P(A ∩ B) = 0 (sehingga dua kejadian berpeluang positif yang saling lepas justru TIDAK saling bebas).",
+          },
+          {
+            heading: "Hukum Komplemen",
+            body: "Untuk menghitung peluang 'minimal satu sukses' dari n kejadian independen, paling mudah menghitung 1 − P(semuanya gagal).",
+          },
+        ],
+        formulas: [
+          {
+            name: "Hukum Penjumlahan Umum",
+            formula: "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)",
+            note: "Jika saling lepas P(A ∩ B) = 0; jika saling bebas P(A ∩ B) = P(A)·P(B).",
+          },
+        ],
+      },
+      {
+        id: "pr-2",
+        title: "Modul 2.2 — Peluang Bersyarat & Teorema Bayes",
+        summary: "Menghitung peluang terbalik setelah suatu informasi/bukti baru diketahui.",
+        concepts: [
+          {
+            heading: "Peluang Bersyarat & Hukum Total Peluang",
+            body: "Peluang A terjadi setelah diketahui B pasti terjadi adalah P(A | B) = P(A ∩ B) / P(B). Apabila ruang sampel terpartisi oleh himpunan saling lepas A₁, A₂, ..., Aₖ, maka peluang total kejadian B adalah P(B) = Σ P(B | Aᵢ)·P(Aᵢ).",
+          },
+          {
+            heading: "Teorema Bayes",
+            body: "Bayes membalik arah kondisi: dari informasi awal P(Aᵢ) (prior) dan peluang bukti P(B | Aᵢ) (likelihood), kita menghitung peluang penyebab P(Aᵢ | B) (posterior).",
+          },
+        ],
+        formulas: [
+          {
+            name: "Teorema Bayes",
+            formula: "P(Aᵢ | B) = [P(B | Aᵢ) · P(Aᵢ)] / Σⱼ [P(B | Aⱼ) · P(Aⱼ)]",
+            note: "Langkah paling mudah: hitung dulu seluruh P(Aⱼ ∩ B), jumlahkan sebagai penyebut.",
+          },
+        ],
+        example: {
+          problem: "Mesin 1 (60% produksi, cacat 2%) & Mesin 2 (40%, cacat 3%). Diambil 1 barang ternyata cacat. Peluang berasal dari Mesin 1?",
+          steps: [
+            "P(M1 ∩ Cacat) = 0,60 × 0,02 = 0,012.",
+            "P(M2 ∩ Cacat) = 0,40 × 0,03 = 0,012.",
+            "Total P(Cacat) = 0,024 → P(M1 | Cacat) = 0,012 / 0,024 = 0,50.",
+          ],
+          answer: "0,50 (50%).",
+        },
+      },
+      {
+        id: "pr-3",
+        title: "Modul 2.3 — Peubah Acak Diskrit/Kontinu & Aljabar Ekspektasi-Varians",
+        summary: "PMF, PDF, CDF, nilai harapan, dan sifat linearitas ekspektasi vs varians.",
+        concepts: [
+          {
+            heading: "Fungsi Massa Peluang (PMF) vs Fungsi Padat Peluang (PDF)",
+            body: "Pada peubah acak diskrit, jumlah seluruh peluang Σ P(X = x) = 1. Pada peubah acak kontinu, f(x) ≥ 0 dan luas di bawah kurva ∫ f(x) dx = 1; peluang tepat satu nilai titik P(X = c) selalu bernilai 0, dan peluang berada di interval [a, b] adalah integral ∫ₐᵇ f(x) dx = F(b) − F(a).",
+          },
+          {
+            heading: "Aljabar Ekspektasi & Varians",
+            body: "E(aX ± bY) = a·E(X) ± b·E(Y) selalu berlaku. Untuk X dan Y saling bebas, Var(aX ± bY) = a²Var(X) + b²Var(Y) — perhatikan koefisien minus tetap dikuadratkan menjadi positif (+). Jika tidak independen, ada suku tambahan ±2ab·Cov(X, Y).",
+          },
+        ],
+        formulas: [
+          {
+            name: "Ekspektasi & Varians Dasar",
+            formula: "E(X) = Σ x·p(x)   |   Var(X) = E(X²) − [E(X)]²",
+            note: "Untuk X, Y independen: Var(3X − 2Y) = 9·Var(X) + 4·Var(Y).",
+          },
+        ],
+      },
+      {
+        id: "pr-4",
+        title: "Modul 2.4 — Distribusi Peluang Diskrit Utama",
+        summary: "Bernoulli, Binomial, Hipergeometrik, Poisson, Geometrik, dan Seragam Diskrit.",
+        concepts: [
+          {
+            heading: "Bernoulli & Binomial vs Hipergeometrik",
+            body: "Bernoulli memodelkan 1 kali percobaan sukses/gagal (Mean = p, Var = p(1 − p)). Binomial mengulang n kali percobaan independen dengan p konstan (atau penarikan DENGAN pengembalian). Jika penarikan dilakukan dari populasi terbatas berukuran N TANPA pengembalian sehingga peluang berubah tiap tarikan, gunakan Distribusi Hipergeometrik.",
+          },
+          {
+            heading: "Poisson & Geometrik",
+            body: "Poisson(λ) memodelkan banyaknya kejadian langka per satuan waktu/ruang (misal jumlah cacat per 100 dokumen) dengan sifat unik Mean = Varians = λ. Geometrik menghitung jumlah percobaan hingga sukses pertama terjadi (Mean = 1/p).",
+          },
+        ],
+        table: {
+          title: "Ringkasan Distribusi Diskrit",
+          headers: ["Distribusi", "Syarat Penggunaan", "Mean E(X)", "Varians Var(X)"],
+          rows: [
+            ["Seragam Diskrit (1..k)", "Semua k hasil berpeluang sama 1/k", "(k + 1) / 2", "(k² − 1) / 12"],
+            ["Binomial(n, p)", "n tetap, p konstan (dengan pengembalian)", "n·p", "n·p·(1 − p)"],
+            ["Hipergeometrik(N, K, n)", "Populasi N terbatas, TANPA pengembalian", "n·(K/N)", "n·(K/N)(1 − K/N)(N−n)/(N−1)"],
+            ["Poisson(λ)", "Kejadian acak per interval waktu/area", "λ", "λ"],
+            ["Geometrik(p)", "Menghitung uji coba sampai sukses ke-1", "1 / p", "(1 − p) / p²"],
+          ],
+        },
+      },
+      {
+        id: "pr-5",
+        title: "Modul 2.5 — Distribusi Kontinu & Teorema Limit Pusat (CLT)",
+        summary: "Uniform, Eksponensial, Normal/Z, t, Chi-Square, F, serta distribusi sampling rata-rata.",
+        concepts: [
+          {
+            heading: "Normal Baku (Z), Eksponensial & Distribusi Uji (t, χ², F)",
+            body: "Distribusi Normal simetris berbentuk lonceng (aturan empiris: ~68% data di μ ± 1σ, ~95% di μ ± 2σ, ~99,7% di μ ± 3σ). Distribusi Eksponensial memodelkan waktu tunggu antar-kejadian Poisson dan memiliki sifat memoryless. Distribusi t, Chi-Square (χ²), dan F adalah turunan Normal yang dipakai pada inferensi rata-rata, varians/kategori, dan ANOVA.",
+          },
+          {
+            heading: "Teorema Limit Pusat (Central Limit Theorem)",
+            body: "Untuk ukuran sampel cukup besar (umumnya n ≥ 30) dari populasi dengan bentuk distribusi apa pun asal memiliki mean μ dan varians σ² terhingga, distribusi rata-rata sampel X̄ akan menghampiri Normal dengan rata-rata μ dan varians σ² / n (Standard Error = σ / √n).",
+          },
+        ],
+        formulas: [
+          {
+            name: "Transformasi Normal Baku Z",
+            formula: "Z = (X − μ) / σ   |   Z_mean = (X̄ − μ) / (σ / √n)",
+            note: "Gunakan σ/√n apabila yang ditanya adalah rata-rata dari sampel berukuran n.",
+          },
+        ],
+      },
+    ],
+    flashcards: [
+      { id: "fc-pr-1", front: "Beda P(A ∩ B) saat saling bebas vs saling lepas?", back: "Saling bebas: P(A)·P(B). Saling lepas: 0." },
+      { id: "fc-pr-2", front: "Ciri khas utama Distribusi Poisson(λ)?", back: "Nilai harapan (Mean) dan Varians keduanya sama persis dengan λ." },
+      { id: "fc-pr-3", front: "Jika sampel diambil TANPA pengembalian dari kotak berisi 20 dokumen?", back: "Gunakan Distribusi Hipergeometrik (bukan Binomial)." },
+      { id: "fc-pr-4", front: "Berapa Var(3X − 2Y) bila X, Y saling bebas?", back: "9·Var(X) + 4·Var(Y) (tanda minus menjadi plus)." },
+      { id: "fc-pr-5", front: "Apa yang dinyatakan Teorema Limit Pusat (CLT)?", back: "Untuk n besar, distribusi X̄ menghampiri Normal dengan mean μ dan varians σ²/n." },
+      { id: "fc-pr-6", front: "Nilai P(X = 5) tepat di 1 titik untuk peubah acak kontinu?", back: "Selalu 0 (peluang kontinu hanya dihitung pada selang/interval luas kurva)." },
+    ],
+    quickTraps: [
+      "Var(X − Y) = Var(X) + Var(Y) bila independen — jangan sekali-kali dikurangi!",
+      "Baca teliti apakah soal menanyakan Z dari 1 individu (bagi σ) atau Z dari rata-rata sampel n (bagi σ/√n).",
+    ],
+  },
+  {
+    category: "inferensial",
+    title: "Inferensial, ANOVA, Regresi, Rancangan Percobaan & Deret Waktu",
+    summary:
+      "Mencakup estimasi parameter & selang kepercayaan, uji hipotesis & p-value, ANOVA, regresi OLS & uji asumsi klasik, uji non-parametrik, Rancangan Percobaan (RAL/RAK/Faktorial), dan Deret Waktu.",
+    modules: [
+      {
+        id: "in-1",
+        title: "Modul 3.1 — Estimasi Titik, Selang Kepercayaan & Hubungan Ukuran Sampel",
+        summary: "Sifat penduga baik (BLUE), interval kepercayaan rata-rata/proporsi, dan margin of error.",
+        concepts: [
+          {
+            heading: "Kriteria Penduga (Estimator) yang Baik",
+            body: "Sebuah penduga θ̂ disebut: (1) Tak Bias (Unbiased) jika E(θ̂) = θ; (2) Efisien jika memiliki varians terkecil di antara semua penduga tak bias; (3) Konsisten jika semakin besar n, θ̂ semakin mendekati nilai parameter θ sebenarnya.",
+          },
+          {
+            heading: "Selang Kepercayaan & Margin of Error (MOE)",
+            body: "Selang kepercayaan = Estimasi Titik ± Margin of Error. Pada taraf kepercayaan 95% nilai z = 1,96 (atau 90% → 1,645; 99% → 2,576). Jika σ populasi tidak diketahui, ganti z dengan t_(α/2, df = n − 1). Memperkecil MOE menjadi 1/k kali semula membutuhkan ukuran sampel k² kali lebih besar (MOE setengah → sampel 4× lipat).",
+          },
+        ],
+        formulas: [
+          {
+            name: "Selang Kepercayaan Rata-rata",
+            formula: "CI = x̄ ± z_(α/2) · (σ / √n)",
+            note: "Semakin tinggi taraf kepercayaan (misal 95% → 99%), selang makin lebar.",
+          },
+        ],
+      },
+      {
+        id: "in-2",
+        title: "Modul 3.2 — Pengujian Hipotesis, Galat I/II & Uji Chi-Square",
+        summary: "Aturan keputusan p-value, kuasa uji, uji Z, uji t 1/2 sampel, dan uji Chi-Square.",
+        concepts: [
+          {
+            heading: "Galat Tipe I, Tipe II & Kuasa Uji",
+            body: "Galat Tipe I (α) terjadi saat menolak H₀ padahal H₀ benar. Galat Tipe II (β) terjadi saat gagal menolak H₀ padahal H₀ salah. Kuasa Uji (Power = 1 − β) adalah peluang berhasil menolak H₀ yang memang salah. Dengan aturan p-value: Tolak H₀ jika p-value ≤ α.",
+          },
+          {
+            heading: "Uji Rata-rata & Uji Chi-Square",
+            body: "Uji t dua sampel independen (ragam sama) memakai df = n₁ + n₂ − 2; uji t berpasangan memakai df = n_pasangan − 1. Uji Chi-Square independensi pada tabel kontingensi r × c memakai df = (r − 1)(c − 1).",
+          },
+        ],
+        formulas: [
+          {
+            name: "Statistik Uji Z & Uji t",
+            formula: "Z = (x̄ − μ₀) / (σ / √n)   |   t_regresi = b₁ / SE(b₁)",
+            note: "Pada uji Chi-Square independensi: df = (r − 1)(c − 1).",
+          },
+        ],
+      },
+      {
+        id: "in-3",
+        title: "Modul 3.3 — ANOVA, Korelasi, Regresi Linear & Asumsi Klasik OLS",
+        summary: "One-Way ANOVA, koefisien determinasi R², interpretasi slope, dan uji diagnostik OLS.",
+        concepts: [
+          {
+            heading: "One-Way ANOVA & Korelasi/Regresi",
+            body: "One-Way ANOVA membandingkan rata-rata k kelompok (total N observasi): df antar-kelompok = k − 1, df galat/dalam-kelompok = N − k, F = MSB / MSW. Pada regresi linear Ŷ = b₀ + b₁X, b₁ adalah rata-rata perubahan Ŷ tiap kenaikan 1 satuan X, dan Koefisien Determinasi R² = r² menunjukkan proporsi keragaman Y yang dijelaskan model.",
+          },
+          {
+            heading: "4 Asumsi Klasik OLS (Gauss-Markov / BLUE)",
+            body: "(1) Multikolinearitas: prediktor berkorelasi tinggi, dideteksi via VIF (> 10 bermasalah) atau Tolerance (< 0,1). (2) Heteroskedastisitas: ragam residual tidak konstan, diuji via Glejser / Breusch-Pagan / White. (3) Autokorelasi: korelasi residual antar-periode, diuji via Durbin-Watson (DW ≈ 2 bebas autokorelasi; dekat 0 positif; dekat 4 negatif). (4) Normalitas residual: diuji via Kolmogorov-Smirnov / Shapiro-Wilk / Jarque-Bera.",
+          },
+        ],
+        table: {
+          title: "Ringkasan Diagnostik Asumsi Klasik OLS",
+          headers: ["Masalah Asumsi", "Arti", "Cara Deteksi", "Indikasi Aman"],
+          rows: [
+            ["Multikolinearitas", "Antar-X saling berkorelasi kuat", "VIF & Tolerance", "VIF < 10 (Tolerance > 0,1)"],
+            ["Heteroskedastisitas", "Ragam residual berubah-ubah", "Uji Glejser / Breusch-Pagan", "p-value > α (0,05)"],
+            ["Autokorelasi", "Residual periode t & t−1 berkorelasi", "Uji Durbin-Watson (DW)", "Nilai DW mendekati 2"],
+            ["Non-normalitas", "Residual tidak berdistribusi normal", "Shapiro-Wilk / Jarque-Bera", "p-value > α (0,05)"],
+          ],
+        },
+      },
+      {
+        id: "in-4",
+        title: "Modul 3.4 — Statistika Non-Parametrik",
+        summary: "Alternatif uji statistik saat asumsi normalitas dilanggar atau data berskala ordinal.",
+        concepts: [
+          {
+            heading: "Padanan Non-Parametrik Berdasarkan Desain",
+            body: "Uji non-parametrik bekerja memakai peringkat (rank) sehingga tidak mensyaratkan distribusi normal. Gunakan Mann-Whitney U untuk 2 kelompok independen; Wilcoxon Signed-Rank untuk 2 kelompok berpasangan; Kruskal-Wallis untuk >2 kelompok independen; Friedman untuk >2 kelompok berpasangan/blok; serta Spearman/Kendall untuk korelasi.",
+          },
+        ],
+        table: {
+          title: "Tabel Padanan Parametrik vs Non-Parametrik",
+          headers: ["Kasus / Desain", "Parametrik", "Non-Parametrik"],
+          rows: [
+            ["2 Sampel Independen", "Independent t-test", "Mann-Whitney U"],
+            ["2 Sampel Berpasangan", "Paired t-test", "Wilcoxon Signed-Rank"],
+            [">2 Sampel Independen", "One-Way ANOVA", "Kruskal-Wallis"],
+            [">2 Sampel Berpasangan / Blok", "ANOVA RAK / Repeated", "Uji Friedman"],
+            ["Korelasi Dua Variabel", "Korelasi Pearson r", "Spearman ρ / Kendall τ"],
+          ],
+        },
+      },
+      {
+        id: "in-5",
+        title: "Modul 3.5 — Rancangan Percobaan (RAL/RAK/Faktorial) & Deret Waktu",
+        summary: "Materi kisi-kisi eksperimen pertanian/lapangan serta komponen dan peramalan time series.",
+        concepts: [
+          {
+            heading: "RAL, RAK, RBSL & Rancangan Faktorial",
+            body: "RAL (Rancangan Acak Lengkap / CRD) dipakai bila satuan percobaan seragam/homogen dan hanya ada 1 faktor perlakuan (df galat = N − p). RAK (Rancangan Acak Kelompok / RCBD) mengelompokkan unit heterogen 1 arah menjadi k blok (df perlakuan = p − 1, df blok = k − 1, df galat = (p − 1)(k − 1)). RBSL (Bujur Sangkar Latin) mengendalikan heterogenitas 2 arah (baris & kolom). Faktorial menguji efek utama & interaksi ≥ 2 faktor sekaligus.",
+          },
+          {
+            heading: "Analisis Deret Waktu (Time Series)",
+            body: "Pergerakan deret waktu dipecah menjadi 4 komponen: Tren Sekuler (arah jangka panjang), Musiman/Seasonal (berulang periodik dalam ≤ 1 tahun, misal Ramadan/panen raya), Siklis/Cyclical (fluktuasi ekonomi multi-tahun > 1 tahun), dan Acak/Irregular. Peramalan dasar memakai Moving Average (MA-k = rata-rata k periode terakhir) atau Exponential Smoothing.",
+          },
+        ],
+        example: {
+          problem: "Diketahui data produksi 5 bulan berurutan: 10, 12, 14, 16, 18. Hitung ramalan bulan ke-6 dengan MA-3, dan tentukan df galat RAK dengan 4 perlakuan & 5 blok!",
+          steps: [
+            "MA-3 mengambil 3 bulan terakhir (bulan 3, 4, 5): (14 + 16 + 18) / 3 = 16.",
+            "df galat RAK = (p − 1)(k − 1) = (4 − 1)(5 − 1) = 3 × 4 = 12.",
+          ],
+          answer: "Ramalan MA-3 = 16 dan df galat RAK = 12.",
+        },
+      },
+    ],
+    flashcards: [
+      { id: "fc-in-1", front: "Agar Margin of Error jadi 1/2-nya, ukuran sampel n jadi berapa kali?", back: "4 kali lipat (karena MOE ∝ 1/√n)." },
+      { id: "fc-in-2", front: "Galat Tipe I (α) vs Galat Tipe II (β)?", back: "α = menolak H₀ yang benar; β = gagal menolak H₀ yang salah. Power = 1 − β." },
+      { id: "fc-in-3", front: "df uji Chi-Square tabel kontingensi 3 × 4?", back: "(3 − 1)(4 − 1) = 6." },
+      { id: "fc-in-4", front: "Nilai Durbin-Watson (DW) yang menunjukkan bebas autokorelasi?", back: "Mendekati 2 (0 = autokorelasi positif, 4 = negatif)." },
+      { id: "fc-in-5", front: "Uji non-parametrik pengganti One-Way ANOVA?", back: "Uji Kruskal-Wallis." },
+      { id: "fc-in-6", front: "Kapan memakai RAL vs RAK?", back: "RAL saat unit percobaan homogen; RAK saat ada keragaman 1 arah sehingga dibentuk blok." },
+    ],
+    quickTraps: [
+      "Korelasi negatif kuat (r = −0,80) tetap memiliki R² tinggi sebesar 0,64 (64%).",
+      "Musiman (Seasonal) berulang dalam 1 tahun kalender; Siklis berulang antar beberapa tahun.",
+    ],
+  },
+];

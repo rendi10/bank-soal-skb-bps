@@ -210,7 +210,8 @@ export function AppShell() {
                   </h1>
                   <p className="mt-2 text-sm text-slate-600 leading-relaxed">
                     {statsSummary.totalBank} soal pilihan ganda dengan pembahasan,
-                    simulasi CAT 90 menit, dan ringkasan materi uji.
+                    simulasi CAT 90 menit, serta 30 modul materi kisi-kisi &amp;
+                    kartu hafalan.
                   </p>
                 </div>
 
